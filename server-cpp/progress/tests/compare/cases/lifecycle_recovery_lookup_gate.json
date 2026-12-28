@@ -1,0 +1,48 @@
+[
+  {
+    "name": "registration and placement",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('user',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('user','auth-v3:11111111-2222-3333-4444-555555555555',1,'2026-01-01Z','11111111-2222-3333-4444-555555555555');\nINSERT INTO trade_proof.player_zone_placement(user_id,placement_id,session_epoch,zone_id,zone_name,state) VALUES ('user','11111111-2222-3333-4444-555555555555',1,'11111111-2222-3333-4444-555555555555','zone-name','Prepared');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('user',1,'11111111-2222-3333-4444-555555555555',2,'11111111-2222-3333-4444-555555555555','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_progress_consumer_epoch VALUES ('user',2,'2026-01-01Z');"
+  },
+  {
+    "withLock": {
+      "sql": "SELECT 1 FROM trade_proof.player_progress_consumer WHERE user_id='user' FOR UPDATE;",
+      "blocked": {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/current-consumer",
+        "name": "ordinary consumer",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "ProtocolVersion": 2,
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        },
+        "capture": {
+          "gateOutcome": "Outcome",
+          "gateUser": "UserId"
+        }
+      },
+      "whileHeld": [
+        {
+          "name": "freeze gate after lookup locks",
+          "sql": "UPDATE trade_proof.progress_cutover_operation SET phase='Frozen' WHERE id=1;"
+        }
+      ],
+      "finish": "ROLLBACK"
+    }
+  },
+  {
+    "name": "must withhold authority",
+    "sql": "SELECT 1/(${gateOutcome}='Unavailable' AND ${gateUser}='')::int; SELECT 1/(count(*)=1)::int FROM trade_proof.player_progress_consumer; SELECT 1/(count(*)=0)::int FROM trade_proof.player_lifecycle_recovery_claim;"
+  }
+]

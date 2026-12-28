@@ -1,0 +1,11 @@
+{
+  "trade_proof.guild_state": {
+    "guild_id": "social-guild"
+  },
+  "trade_proof.guild_member": {
+    "guild_id": "social-guild"
+  },
+  "trade_proof.guild_command_result": {
+    "payload.GuildId": "social-guild"
+  }
+}

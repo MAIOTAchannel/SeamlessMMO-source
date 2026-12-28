@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="frontend" class="frost-frontend">
+        <ui:VisualElement name="sky-host" class="frost-frontend__sky" />
+        <ui:VisualElement name="left" class="frost-frontend__left">
+            <ui:Label name="title" class="frost-frontend__logo" />
+            <ui:Label name="subtitle" class="frost-frontend__subtitle" />
+            <ui:VisualElement name="menu" class="frost-frontend__menu">
+                <ui:Button name="start" class="frost-frontend__menu-button" />
+                <ui:Button name="quit" class="frost-frontend__menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="build-info" class="frost-frontend__build" />
+        <ui:VisualElement name="panel" class="frost-frontend__panel frost-glass frost-hidden">
+            <ui:Label name="panel-title" class="frost-frontend__panel-title" />
+            <ui:Label name="username-label" class="frost-note" />
+            <ui:TextField name="username" class="frost-frontend__field" />
+            <ui:Label name="password-label" class="frost-note" />
+            <ui:TextField name="password" class="frost-frontend__field" password="true" />
+            <ui:VisualElement name="status-row" class="frost-frontend__status">
+                <ui:VisualElement name="spinner" class="frost-frontend__spinner frost-hidden" />
+                <ui:Label name="status" class="frost-frontend__status-text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="actions" class="frost-frontend__actions">
+                <ui:Button name="submit" class="frost-frontend__action" />
+                <ui:Button name="register" class="frost-frontend__action" />
+                <ui:Button name="back" class="frost-frontend__action" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

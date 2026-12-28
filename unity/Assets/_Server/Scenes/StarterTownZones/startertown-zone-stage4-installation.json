@@ -1,0 +1,31 @@
+{
+    "schemaVersion": 1,
+    "catalogFingerprint": "2EC5329E987BA8BEDACF4CC102F68C948B6BB56C359BD0A3AF915DF12BAA119F",
+    "gatherPointCount": 15,
+    "servicePointCount": 5,
+    "gatherPointIds": [
+        "startertown-crystal-vein-01",
+        "startertown-fiber-bush-01",
+        "startertown-herb-patch-01",
+        "startertown-iron-vein-01",
+        "startertown-forest-tree-01",
+        "startertown-crystal-vein-02",
+        "startertown-crystal-vein-03",
+        "startertown-fiber-bush-02",
+        "startertown-fiber-bush-03",
+        "startertown-herb-patch-02",
+        "startertown-herb-patch-03",
+        "startertown-iron-vein-02",
+        "startertown-iron-vein-03",
+        "startertown-forest-tree-02",
+        "startertown-forest-tree-03"
+    ],
+    "servicePointIds": [
+        "startertown-service-crafting-01",
+        "startertown-service-quest-01",
+        "startertown-service-guild-01",
+        "startertown-service-quest-02",
+        "startertown-service-shop-01"
+    ],
+    "enterableHouseCount": 6
+}

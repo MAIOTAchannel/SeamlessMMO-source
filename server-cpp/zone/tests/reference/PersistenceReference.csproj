@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Nullable>annotations</Nullable>
+    <TargetFramework>net10.0</TargetFramework>
+    <SourceRootPath>../../../../unity/Assets/_Server/Scripts/Progress</SourceRootPath>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="PersistenceReference.cs" />
+    <Compile Include="$(SourceRootPath)/../GuardianKillOutbox.cs;$(SourceRootPath)/ZoneDurableOutbox.cs;$(SourceRootPath)/ZoneProgressEvent.cs;$(SourceRootPath)/ZoneLifecycleRecoveryDiscovery.cs;$(SourceRootPath)/ZoneLifecycleAuthoritySidecar.cs;$(SourceRootPath)/ZoneLifecycleAuthorityRecord.cs;$(SourceRootPath)/ZoneOutboxLeaseClient.cs;$(SourceRootPath)/ZoneOutboxStorageLocator.cs" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,122 @@
+{
+  "status": "pass_scoped_implementation_and_faults",
+  "calibration": "not_run",
+  "tests": {
+    "controller": 26,
+    "probe": 45,
+    "fault": 6,
+    "failed_final": 0
+  },
+  "fault_case_count": 4,
+  "fault_case_statuses": [
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+  ],
+  "protected_count": 408,
+  "protected_changed": [],
+  "head_same": true,
+  "cleanup_exit_code": 0,
+  "unrelated_container_set_unchanged": true,
+  "fixed_manifest_sha256": "d28e61ec98970b837179efdbedf7c09ffe45de44e59cc6fdaffedefb4d268f64",
+  "snapshot": {
+    "source_input_sha256": "c63d5204acbdea1a122bc37c9351ecf679f63594afef95e8391c4c5514dbcaff",
+    "build_closure_sha256": "f9a6381bdfca7975fdf7acb998a45f95726a637fe45e09ca2c66a9f2135036d8",
+    "archive_sha256": "a77a54f556ee7460a698807f0e6078530962e1be20c89f1d93e963b65967c970",
+    "source_count": 918,
+    "artifact_count": 504
+  },
+  "review": {
+    "status": "approve",
+    "scope": "v6 limited diagnostic fault/reconciliation evidence; calibration not_run determination only",
+    "reviewer": "w0_review",
+    "read_only": true,
+    "source_input_sha256": "c63d5204acbdea1a122bc37c9351ecf679f63594afef95e8391c4c5514dbcaff",
+    "build_closure_sha256": "f9a6381bdfca7975fdf7acb998a45f95726a637fe45e09ca2c66a9f2135036d8",
+    "fault_result_sha256": "5c0e53563a2b770ad686d3bfb04a5c39de62e7104ba7f95dc0d2b11104ab23bd",
+    "fault_provenance_sha256": "6eac2b5047b372b31046ef837461f118e45951e2d86123fa32127f012f6da960",
+    "qualification_resource_sha256": "72ce02d29d780fbc8bff08c3e19af64eaefd7096516b5c6477403f14190810ab",
+    "whole_sep05_06_accepted": false,
+    "w0_accepted": false,
+    "calibration": "not_run",
+    "remaining_gate_reasons": [
+      "wsl_vm_cpu_memory_attribution_unavailable",
+      "container_memory_disk_and_cpu_residual_unattributed",
+      "process_residency_or_pid_reuse_changed",
+      "owned_volume_disk_size_unobserved",
+      "quiet_window_invalid"
+    ]
+  },
+  "committed": false,
+  "pushed": false,
+  "timed_runs": 0,
+  "existing_service_stop": false,
+  "normal_adapter_rerun": false,
+  "post_runtime_resource": {
+    "attributed": false,
+    "wsl_container_attributed": false,
+    "background_cpu_p95": 0.7914751307610467,
+    "background_cpu_mean": 0.37002519873831197,
+    "preflight_available_memory_bytes": 4885979136,
+    "min_available_memory_bytes": 3302215680,
+    "memory_drop_bytes": 1583763456,
+    "effective_rss_budget_bytes": 1221494784,
+    "peak_rss_bytes": 124628992,
+    "attributed_cpu_time_per_second": 0.0667726579467657,
+    "timer_resolution_seconds": 1e-07,
+    "invalid_reasons": [
+      "wsl_vm_cpu_memory_attribution_unavailable",
+      "container_memory_disk_and_cpu_residual_unattributed",
+      "process_residency_or_pid_reuse_changed",
+      "owned_volume_disk_size_unobserved",
+      "quiet_window_invalid"
+    ],
+    "container_resources_observed": true,
+    "disk_peak_observed": false,
+    "db_lock_attribution_observed": false,
+    "nonfixture_database_connections": 0,
+    "fixture_disk_bytes": null,
+    "artifact_bytes": 834,
+    "log_bytes_per_process": null,
+    "network_dispatch_bytes_per_second": null,
+    "metric_series": 56,
+    "cpu_saturated_seconds": null,
+    "runner_peak_rss_bytes": 124628992,
+    "quiet_window_samples": 30,
+    "observation_samples": 30,
+    "layers": {
+      "windows_process_count": 888,
+      "windows_cpu": {
+        "HostNormalized": null,
+        "FixtureProcessNormalized": null,
+        "OtherProcessesNormalized": null,
+        "VirtualMachineNormalized": null,
+        "KernelResidualNormalized": null,
+        "ResidencyStable": false,
+        "Complete": false,
+        "Reason": "process_residency_or_pid_reuse_changed"
+      },
+      "vm_host_working_set_bytes": 2622656512,
+      "vm_host_private_working_set_bytes": 2617978880,
+      "owned_cgroup_memory_current_bytes": 137449472,
+      "other_cgroup_memory_current_bytes": 173436928,
+      "owned_writable_layer_disk_bytes": 20480,
+      "owned_volume_disk_observed": false,
+      "container_count": 5,
+      "container_series": 56,
+      "guest_charged_cpu_and_network": {
+        "OwnedChargedCpuNormalized": 3.770998092756497e-05,
+        "OtherChargedCpuNormalized": 0.0013300685740494735,
+        "OwnedNetworkBytesPerSecond": 1112.68930736919,
+        "OtherNetworkBytesPerSecond": 445033.93179998134,
+        "Complete": true,
+        "Reason": null
+      },
+      "database_connection_samples": 36,
+      "database_connection_coverage": "sampled_current_database",
+      "max_collection_seconds": 0.2545442,
+      "vm_guest_overlap": "unknown; host VM resident working set and guest cgroup charged pages are different scopes; never added together"
+    }
+  }
+}

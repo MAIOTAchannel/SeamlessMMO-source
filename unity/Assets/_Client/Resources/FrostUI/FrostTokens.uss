@@ -1,0 +1,47 @@
+:root {
+    /* 面と文字 */
+    --frost-glass: rgba(246, 249, 252, 0.88);
+    --frost-glass-soft: rgba(246, 249, 252, 0.45);
+    --frost-paper: #FFFFFF;
+    --frost-ink: #1B2A3D;
+    --frost-ink-2: #4B5C71;
+    --frost-ink-3: #7F8EA0;
+    --frost-line: rgba(27, 42, 61, 0.12);
+    --frost-stripe: rgba(27, 42, 61, 0.05);
+    --frost-scrim: rgba(27, 42, 61, 0.55);
+
+    /* 強調と状態 */
+    --frost-accent: #1C95D4;
+    --frost-hp: #3FA45B;
+    --frost-hp-low: #D9473F;
+    --frost-mp: #2F7FD0;
+    --frost-exp-hud: #FFE08A;
+    --frost-ok: #2E7D46;
+    --frost-warn: #9A6A12;
+
+    /* 暗いタイル。USS はグラデーション不可のため、上端色と下端色の中間色を塗りに使う */
+    --frost-tile-top: #2B3D55;
+    --frost-tile-bottom: #1A2638;
+    --frost-tile: #22324A;
+    --frost-tile-consumable: #3A2430;
+    --frost-tile-material: #233A2E;
+    --frost-tile-empty: rgba(27, 42, 61, 0.07);
+    --frost-tile-ring: rgba(255, 255, 255, 0.18);
+
+    /* 空。上から下へ。FrostSkyBackground が Painter2D で描く */
+    --frost-sky-top: #8FA3B9;
+    --frost-sky-mid: #B7C5D4;
+    --frost-sky-bottom: #D9E1EA;
+
+    /* 文字サイズ（1080p 基準） */
+    --frost-size-title: 46px;
+    --frost-size-body: 18px;
+    --frost-size-note: 14px;
+
+    /* 寸法 */
+    --frost-key-size: 30px;
+    --frost-radius-tile: 4px;
+    --frost-radius-key: 5px;
+    --frost-orb-size: 84px;
+    --frost-tile-size: 98px;
+}

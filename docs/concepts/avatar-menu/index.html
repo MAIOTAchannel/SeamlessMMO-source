@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Avatar Space Menu</title>
+<style>
+@font-face { font-family: "NSJ"; src: url("NotoSansJP-Regular.otf"); font-weight: 400; }
+@font-face { font-family: "NSJ"; src: url("NotoSansJP-Bold.otf"); font-weight: 700; }
+:root {
+  --ink:#0B1118; --glass:rgba(14,22,32,.72); --glass-soft:rgba(14,22,32,.55); --glass-deep:rgba(14,22,32,.82);
+  --well:rgba(11,17,24,.60); --line:rgba(var(--line-rgb),.14); --paper:#F4EEDF; --paper-2:#A9B4C0; --muted:#6B7785;
+  --seam-rgb:242,181,74; --line-rgb:244,238,223; --on-accent:#0B1118;
+  --seam:#F2B54A; --hp:#E5484D; --mp:#3FB8E8; --ok:#5BD19A; --party:#7FD1B9; --global:#C9A7FF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); font-family: "NSJ", sans-serif; color: var(--paper); }
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.abs { position: absolute; }
+.b { font-weight: 700; }
+#dim { left:0; top:0; width:1920px; height:1080px; background:#000; opacity:0; }
+#vignette { left:0; top:0; width:1920px; height:1080px; opacity:0;
+  background: radial-gradient(ellipse 70% 80% at 38% 55%, rgba(11,17,24,0) 40%, rgba(11,17,24,.85) 100%); }
+#danger { left:0; top:0; width:1920px; height:1080px; opacity:0;
+  box-shadow: inset 0 0 160px 30px rgba(229,72,77,.55); }
+.seamline { height:2px; background: var(--seam); box-shadow: 0 0 18px rgba(var(--seam-rgb),.8); }
+
+/* world HUD */
+#hud { left:0; top:0; width:1920px; height:1080px; }
+.hudpanel { background: var(--glass-soft); border:1px solid var(--line); border-radius:12px; }
+#hpbox { left:714px; top:968px; width:492px; }
+.bar { height:10px; border-radius:5px; background: rgba(11,17,24,.6); overflow:hidden; }
+.bar > i { display:block; height:100%; border-radius:5px; }
+#mini { left:1692px; top:38px; width:196px; height:196px; border-radius:50%; background: rgba(14,22,32,.55); border:1px solid var(--line); }
+#chat { left:32px; top:800px; width:500px; height:232px; padding:14px 18px; font-size:16px; line-height:28px; }
+#esckey { left:900px; top:880px; width:120px; text-align:center; font-size:15px; color:var(--paper-2); }
+.key { display:inline-block; min-width:44px; padding:4px 10px; border:1px solid rgba(var(--line-rgb),.35); border-radius:8px; font-size:14px; color:var(--paper); margin-right:8px; }
+
+/* menu */
+#rail { left:64px; top:96px; width:300px; }
+#rail .title { font-size:16px; color: var(--muted); letter-spacing:.1em; padding-left:20px; }
+#rail .div { height:1px; background: var(--line); margin:14px 0 10px; }
+#rail .item { height:56px; line-height:56px; font-size:22px; padding-left:20px; color: var(--paper-2); position:relative; }
+#rail .item.on { color: var(--paper); }
+#railsel { left:0; width:300px; height:56px; background: rgba(var(--seam-rgb),.10); border-left:3px solid var(--seam); border-radius:0 8px 8px 0; }
+#panel { left:1100px; top:96px; width:756px; height:888px; background: var(--glass-deep); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+#panel .seamtop { position:absolute; left:40px; right:40px; top:0; height:2px; background: var(--seam); }
+.page { position:absolute; left:40px; top:36px; width:676px; height:816px; }
+.ph { font-size:36px; font-weight:700; }
+.psum { position:absolute; right:0; top:14px; font-size:17px; color: var(--paper-2); }
+.psum b { color: var(--seam); font-weight:700; }
+.hint { left:1100px; top:1000px; width:756px; text-align:right; font-size:15px; color: var(--muted); }
+.sep { height:1px; background: var(--line); margin:18px 0; }
+.stats { display:grid; grid-template-columns: 1fr 1fr; column-gap:32px; row-gap:6px; font-size:18px; }
+.stats div { display:flex; justify-content:space-between; height:40px; align-items:center; border-bottom:1px solid rgba(var(--line-rgb),.06); }
+.stats span:first-child { color: var(--paper-2); }
+.slots { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+.slot { height:74px; background: var(--well); border-radius:12px; padding:10px 14px; border:1px solid transparent; }
+.slot .k { font-size:13px; color: var(--muted); }
+.slot .v { font-size:17px; margin-top:4px; }
+.tabs { display:flex; gap:28px; font-size:18px; color: var(--paper-2); margin-top:18px; position:relative; }
+.tabs .on { color: var(--paper); }
+.tabs .u { position:absolute; bottom:-8px; height:3px; background: var(--seam); border-radius:2px; }
+.grid { display:grid; grid-template-columns: repeat(8, 76px); gap:8px; margin-top:30px; }
+.cell { width:76px; height:76px; background: var(--well); border-radius:10px; position:relative; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700; color: var(--paper-2); border:1px solid rgba(var(--line-rgb),.06); }
+.cell i { position:absolute; left:14px; right:14px; bottom:7px; height:3px; border-radius:2px; }
+.cell em { position:absolute; right:6px; top:3px; font-size:12px; font-style:normal; color: var(--muted); font-weight:400; }
+.cursor { width:84px; height:84px; border:2px solid var(--seam); border-radius:13px; box-shadow: 0 0 16px rgba(var(--seam-rgb),.45); }
+.detail { margin-top:26px; background: var(--well); border-radius:14px; padding:22px 26px; height:250px; position:relative; }
+.btn { display:inline-block; height:48px; line-height:48px; padding:0 30px; border-radius:10px; font-size:18px; font-weight:700; }
+.btn.pri { background: var(--seam); color: var(--on-accent); }
+.btn.sec { color: var(--paper-2); border:1px solid var(--line); }
+.tree { position:relative; height:430px; margin-top:24px; }
+.node { position:absolute; width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; }
+.node.got { background: var(--seam); color: var(--on-accent); }
+.node.can { border:2px solid var(--seam); color: var(--seam); background: rgba(var(--seam-rgb),.06); }
+.node.lock { border:1px solid var(--line); color: var(--muted); }
+.node small { position:absolute; top:70px; width:120px; left:-28px; text-align:center; font-size:13px; font-weight:400; color: var(--muted); }
+#toast { color: var(--paper); left:760px; top:112px; width:400px; height:46px; border-radius:999px; background: rgba(14,22,32,.85); border:1px solid rgba(229,72,77,.5); display:flex; align-items:center; justify-content:center; gap:12px; font-size:17px; }
+#toast .dot { width:10px; height:10px; border-radius:50%; background: var(--hp); }
+#caption { left:0; top:0; width:1920px; text-align:center; }
+#nameplate { left:450px; top:940px; width:560px; text-align:center; }
+#delta { font-size:28px; font-weight:700; color: var(--ok); }
+#flash { left:0; top:0; width:1920px; height:1080px; background: radial-gradient(circle at 38% 50%, rgba(var(--seam-rgb),.35), rgba(var(--seam-rgb),0) 45%); opacity:0; }
+/* ワールド HUD は従来の暗いガラスのまま */
+#hud { --paper:#F4EEDF; --paper-2:#A9B4C0; --muted:#6B7785; --line-rgb:244,238,223; --line:rgba(244,238,223,.14); --ok:#5BD19A; --global:#C9A7FF; --party:#7FD1B9; --on-accent:#0B1118; --seam:#F2B54A; --seam-rgb:242,181,74; }
+/* 明るい面に濃い文字の UI（Frost: 白いガラス＋紺＋空色 / Ivory: 生成り＋灰紺＋真鍮） */
+body.ui-frost {
+  --glass-deep: rgba(246,249,252,.88); --line-rgb: 30,43,60; --line: rgba(30,43,60,.12); --well: rgba(30,43,60,.055);
+  --paper:#1B2A3D; --paper-2:#4B5C71; --muted:#7F8EA0; --seam:#1C95D4; --seam-rgb:28,149,212; --on-accent:#FFFFFF;
+  --ok:#14915B; --global:#7450C4; --hp:#D8404A;
+}
+body.ui-ivory {
+  --glass-deep: rgba(238,232,220,.95); --line-rgb: 59,67,84; --line: rgba(59,67,84,.14); --well: rgba(59,67,84,.07);
+  --paper:#3B4354; --paper-2:#666C7A; --muted:#9A968B; --seam:#A8844F; --seam-rgb:168,132,79; --on-accent:#FFFFFF;
+  --ok:#3C8A57; --global:#7656B3; --hp:#C8454B;
+}
+body.light #panel { box-shadow: 0 24px 70px rgba(20,32,48,.22); border-color: rgba(255,255,255,.7); }
+body.light .page .bar { background: rgba(var(--line-rgb),.12); }
+body.light #railsel { background: rgba(255,255,255,.82); box-shadow: 0 6px 18px rgba(20,32,48,.12); }
+body.light #rail .item.on { font-weight:700; }
+body.light #toast { background: rgba(250,252,255,.94); box-shadow: 0 8px 24px rgba(20,32,48,.18); }
+body.light .cell { border-color: rgba(var(--line-rgb),.08); }
+body.light .node.lock { background: rgba(255,255,255,.4); }
+body.light #hint { width:auto; left:auto; right:64px; padding:8px 16px; border-radius:999px; background: rgba(250,252,255,.78); color: var(--paper-2); }
+body.light #nameplate > div { text-shadow: 0 0 12px rgba(255,255,255,.9), 0 0 3px rgba(255,255,255,.9); }
+body.ui-ivory #panel .seamtop { left:0; right:0; height:4px; }
+
+/* ===== ゲーム型メニュー ===== */
+.g-top { left:0; top:0; width:1920px; height:150px; background: linear-gradient(180deg, rgba(236,242,248,.9) 0%, rgba(236,242,248,.55) 55%, rgba(236,242,248,0) 100%); }
+.g-tabs { left:64px; top:34px; display:flex; align-items:center; gap:30px; font-size:19px; color: var(--muted); }
+.g-tabs .t { position:relative; padding-bottom:10px; letter-spacing:.04em; }
+.g-tabs .t.on { color: var(--paper); font-weight:700; }
+.g-tabs .t.on::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background: var(--seam); }
+.g-tabs .t.on::before { content:""; position:absolute; left:50%; bottom:-7px; margin-left:-5px; border:5px solid transparent; border-top-color: var(--seam); }
+.kc { display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:30px; padding:0 8px; border-radius:6px; background:#FFFFFF; color:#1B2A3D; font-size:14px; font-weight:700; box-shadow: 0 2px 0 rgba(20,32,48,.25), 0 0 0 1px rgba(20,32,48,.12); }
+.g-cur { right:64px; top:30px; display:flex; gap:14px; }
+.g-cur .c { display:flex; align-items:center; gap:10px; height:38px; padding:0 18px 0 8px; border-radius:19px; background: rgba(255,255,255,.72); box-shadow: 0 0 0 1px rgba(20,32,48,.08); font-size:18px; font-weight:700; color: var(--paper); }
+.coin { width:24px; height:24px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #FFE8A8, #D9A23A 60%, #A87520); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+.gem { width:18px; height:18px; margin:0 3px; transform: rotate(45deg); background: linear-gradient(135deg, #BFE9FF, #5AA8F0 55%, #7B5BE0); border-radius:3px; }
+.g-sheet { left:1110px; top:0; width:810px; height:1080px; background: linear-gradient(90deg, rgba(238,243,248,0) 0px, rgba(238,243,248,.86) 110px, rgba(240,245,250,.93) 100%); }
+.g-page { position:absolute; left:1230px; top:128px; width:626px; height:880px; }
+.sec { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:.2em; color: var(--paper-2); margin: 26px 0 10px; }
+.sec b { width:4px; height:14px; background: var(--seam); }
+.sec i { flex:1; height:1px; background: linear-gradient(90deg, rgba(var(--line-rgb),.25), rgba(var(--line-rgb),0)); }
+.g-name { font-size:46px; font-weight:700; line-height:1.1; color: var(--paper); }
+.g-sub { display:flex; align-items:center; gap:12px; margin-top:10px; font-size:17px; color: var(--paper-2); }
+.lv { background: var(--paper); color:#fff; font-weight:700; font-size:15px; padding:2px 10px; border-radius:3px; }
+.power { margin-left:auto; text-align:right; }
+.power small { display:block; font-size:12px; letter-spacing:.2em; color: var(--muted); }
+.power span { font-size:30px; font-weight:700; color: var(--paper); font-variant-numeric: tabular-nums; }
+.xp { margin-top:14px; height:4px; background: rgba(var(--line-rgb),.14); }
+.xp i { display:block; height:100%; width:68.4%; background: var(--seam); }
+.xpt { display:flex; justify-content:space-between; font-size:13px; color: var(--muted); margin-top:6px; }
+.srow { display:flex; align-items:center; height:46px; padding:0 14px; font-size:18px; }
+.srow:nth-child(odd) { background: rgba(var(--line-rgb),.045); }
+.srow .ic { width:22px; height:22px; margin-right:14px; display:flex; align-items:center; justify-content:center; }
+.srow .ic u { display:block; width:12px; height:12px; }
+.srow .lb { color: var(--paper-2); }
+.srow .v { margin-left:auto; font-weight:700; font-size:20px; color: var(--paper); font-variant-numeric: tabular-nums; }
+.srow .d { width:52px; text-align:right; font-size:15px; font-weight:700; color: var(--ok); }
+.tile { position:relative; width:88px; height:88px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:700; color:#fff; text-shadow: 0 1px 3px rgba(0,0,0,.35); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 2px 6px rgba(20,32,48,.15); }
+.tile::after { content:""; position:absolute; left:0; right:0; bottom:0; height:40%; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.12)); }
+.tile em { position:absolute; right:6px; bottom:3px; font-size:14px; font-style:normal; }
+.tile .eq { position:absolute; left:4px; top:4px; font-size:11px; line-height:16px; padding:0 4px; background: rgba(255,255,255,.9); color:#1B2A3D; border-radius:2px; text-shadow:none; }
+.tile.empty { background: rgba(var(--line-rgb),.06); box-shadow: inset 0 0 0 1px rgba(var(--line-rgb),.08); }
+.r-c { --rc:154,165,179; }
+.r-u { --rc:87,181,138; }
+.r-r { --rc:92,156,230; }
+.r-e { --rc:160,123,230; }
+.r-l { --rc:240,172,82; }
+.cats { display:flex; gap:8px; align-items:center; }
+.cat { width:52px; height:52px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color: var(--paper-2); background: rgba(var(--line-rgb),.06); }
+.cat.on { background: var(--paper); color:#fff; }
+.cat svg { width:34px; height:34px; }
+.cat:not(.on) svg { opacity:.75; }
+.g-grid { position:relative; display:grid; grid-template-columns: repeat(6, 88px); gap:10px; margin-top:18px; }
+.g-cursor { position:absolute; width:98px; height:98px; }
+.g-cursor s { position:absolute; width:18px; height:18px; border-color: var(--seam); border-style:solid; border-width:0; }
+.g-cursor s:nth-child(1) { left:0; top:0; border-left-width:3px; border-top-width:3px; }
+.g-cursor s:nth-child(2) { right:0; top:0; border-right-width:3px; border-top-width:3px; }
+.g-cursor s:nth-child(3) { left:0; bottom:0; border-left-width:3px; border-bottom-width:3px; }
+.g-cursor s:nth-child(4) { right:0; bottom:0; border-right-width:3px; border-bottom-width:3px; }
+.g-cursor b { position:absolute; left:5px; top:5px; right:5px; bottom:5px; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(var(--seam-rgb),.7); border-radius:4px; }
+.tip { margin-top:22px; background: rgba(255,255,255,.7); box-shadow: 0 10px 30px rgba(20,32,48,.12); }
+.tip .hd { height:66px; display:flex; align-items:center; padding:0 22px; gap:14px; color:#fff; }
+.tip .hd b { font-size:24px; }
+.tip .hd span { font-size:14px; opacity:.85; }
+.tip .bd { padding:18px 22px 20px; font-size:17px; color: var(--paper); }
+.tip .ln { display:flex; justify-content:space-between; height:32px; align-items:center; }
+.tip .ln span:last-child { font-weight:700; color: var(--ok); }
+.tip .cmp { font-size:14px; color: var(--muted); margin-top:4px; }
+.tip .fl { margin-top:12px; font-size:15px; line-height:1.7; color: var(--paper-2); font-style:italic; }
+.acts { display:flex; gap:24px; align-items:center; margin-top:16px; font-size:17px; font-weight:700; color: var(--paper); }
+.acts .a { display:flex; align-items:center; gap:10px; }
+.g-eq { position:absolute; width:88px; text-align:center; font-size:13px; color: var(--paper-2); }
+.g-eq .tile { width:88px; height:88px; margin-bottom:6px; }
+.g-eq .tile.empty { font-size:13px; color: var(--muted); text-shadow:none; }
+.dnode { position:absolute; width:62px; height:62px; transform: rotate(45deg); border-radius:6px; display:flex; align-items:center; justify-content:center; }
+.dnode span { transform: rotate(-45deg); font-size:24px; font-weight:700; }
+.dnode.got { background: linear-gradient(160deg, #3FA9E6, #1C74B8); color:#fff; box-shadow: 0 4px 12px rgba(28,116,184,.35); }
+.dnode.can { background:#fff; box-shadow: inset 0 0 0 3px var(--seam); color: var(--seam); }
+.dnode.lock { background: rgba(var(--line-rgb),.07); color: var(--muted); }
+.dlab { position:absolute; width:120px; text-align:center; font-size:13px; color: var(--muted); }
+.tags { display:flex; gap:8px; margin-top:10px; }
+.tags span { font-size:13px; padding:2px 10px; border-radius:3px; background: rgba(var(--line-rgb),.08); color: var(--paper-2); }
+.load { display:flex; gap:10px; }
+.load .tile { width:68px; height:68px; font-size:26px; }
+.load .n { position:absolute; left:4px; top:2px; font-size:12px; text-shadow:none; color: rgba(255,255,255,.9); }
+.g-prompts { right:64px; top:1024px; display:flex; gap:26px; align-items:center; font-size:16px; font-weight:700; color: var(--paper); }
+.g-prompts .a { display:flex; align-items:center; gap:8px; }
+.tile svg.ico { width:74%; height:74%; position:relative; z-index:1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.tile.empty svg.ico { filter:none; opacity:.22; }
+.tile em, .tile .eq { z-index:2; }
+.tip .hd { height:84px; }
+.tip .hd .big { width:64px; height:64px; border-radius:4px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); display:flex; align-items:center; justify-content:center; }
+.tip .hd .big svg { width:52px; height:52px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.tip .hd .nm { display:flex; flex-direction:column; gap:2px; }
+.r-c, .r-u, .r-r, .r-e, .r-l { background: radial-gradient(circle at 50% 36%, rgba(var(--rc),.5), rgba(var(--rc),.14) 55%, rgba(16,22,30,0) 100%), linear-gradient(180deg, #232c38, #141a22); }
+.tile.r-c, .tile.r-u, .tile.r-r, .tile.r-e, .tile.r-l { box-shadow: inset 0 0 0 1px rgba(var(--rc),.85), inset 0 0 0 3px rgba(0,0,0,.45), 0 3px 8px rgba(20,32,48,.22); }
+.tile::after { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 40%); top:0; height:100%; }
+.tile img.ico3 { position:relative; z-index:1; width:92%; height:92%; }
+.tile img.ico3.ghost { filter: brightness(0) invert(1); opacity:.2; }
+.tip .hd.r-e { background: linear-gradient(90deg, rgba(160,123,230,.55), rgba(160,123,230,.15) 60%, rgba(0,0,0,0)), linear-gradient(180deg, #252d3a, #161c25); }
+.tip .hd .big { background: radial-gradient(circle at 50% 36%, rgba(160,123,230,.5), rgba(20,26,34,.9)); box-shadow: inset 0 0 0 1px rgba(160,123,230,.85); }
+.tip .hd .big img { width:60px; height:60px; }
+.cat svg { color: inherit; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<div id="vignette" class="abs"></div>
+<div id="dim" class="abs"></div>
+<div id="flash" class="abs"></div>
+<div id="danger" class="abs"></div>
+
+<!-- ワールド HUD -->
+<div id="hud" class="abs">
+  <div id="mini" class="abs"></div>
+  <div id="chat" class="abs hudpanel">
+    <div style="color:var(--paper)">ルカ: 北の遺跡、誰か行く？</div>
+    <div style="color:var(--party)">[PT] ミナ: 回復薬あと3つ</div>
+    <div style="color:var(--global)">[全体] 夜の鐘が鳴りました</div>
+    <div style="color:var(--ok)">スライムを倒した　EXP +42</div>
+    <div style="color:var(--paper-2)">ゾーン 2 に入りました</div>
+  </div>
+  <div id="hpbox" class="abs">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="b" style="font-size:22px">アリシア <span style="font-weight:400;font-size:15px;color:var(--paper-2)">剣士　Lv 24</span></span><span style="font-size:15px;color:var(--paper-2)">HP 1,820 / 1,820</span></div>
+    <div class="bar" style="margin-top:8px"><i style="width:100%;background:#E86A5A"></i></div>
+    <div class="bar" style="margin-top:6px;height:6px"><i style="width:72%;background:var(--mp)"></i></div>
+  </div>
+  <div id="esckey" class="abs"><span class="key" id="esccap">Esc</span>メニュー</div>
+</div>
+
+<!-- 境界線 -->
+<div id="seamC" class="abs seamline" style="left:0;top:539px;width:1920px"></div>
+<div id="seamT" class="abs seamline" style="left:0;width:1920px"></div>
+<div id="seamB" class="abs seamline" style="left:0;width:1920px"></div>
+
+<!-- メニュー -->
+<div id="menu" class="abs" style="left:0;top:0;width:1920px;height:1080px">
+  <div class="abs g-sheet" id="sheet"></div>
+  <div class="abs g-top" id="gtop"></div>
+  <div class="abs g-tabs" id="gtabs"><span class="kc">Q</span>
+    <span class="t" data-i="0">キャラクター</span><span class="t" data-i="1">バッグ</span><span class="t" data-i="2">スキル</span><span class="t">クエスト</span><span class="t">パーティ</span><span class="t">フレンド</span><span class="t">ギルド</span><span class="t">ハウジング</span><span class="t">設定</span>
+    <span class="kc">E</span></div>
+  <div class="abs g-cur" id="gcur"><div class="c"><i class="coin"></i>12,480</div><div class="c"><i class="gem"></i>320</div></div>
+
+  <div id="eqslots" class="abs" style="left:0;top:0">
+    <div class="g-eq" style="left:400px;top:250px"><div class="tile r-r" id="eqW"></div>武器</div>
+    <div class="g-eq" style="left:400px;top:390px"><div class="tile empty" id="eqH"></div>頭</div>
+    <div class="g-eq" style="left:400px;top:530px"><div class="tile r-c" id="eqBody"></div>胴</div>
+    <div class="g-eq" style="left:930px;top:250px"><div class="tile r-u" id="eqA"></div>腕</div>
+    <div class="g-eq" style="left:930px;top:390px"><div class="tile r-c" id="eqL"></div>脚</div>
+    <div class="g-eq" style="left:930px;top:530px"><div class="tile empty" id="eqX"></div>装飾</div>
+  </div>
+  <div id="nameplate" class="abs">
+    <div style="display:inline-block;font-size:15px;color:var(--paper);letter-spacing:.1em;padding:6px 18px;border-radius:999px;background:rgba(250,252,255,.8);text-shadow:none">◀　ドラッグで回転　▶</div>
+  </div>
+  <div id="deltaWrap" class="abs" style="left:500px;top:560px;width:240px;text-align:left"><div id="delta">防御力 +12</div></div>
+
+  <div class="g-page" id="pg0">
+    <div class="g-name">アリシア</div>
+    <div class="g-sub"><span class="lv">Lv 24</span>剣士<div class="power"><small>戦闘力</small><span id="power">3,482</span></div></div>
+    <div class="xp"><i></i></div>
+    <div class="xpt"><span>EXP 68.4%</span><span>次のレベルまで 1,284</span></div>
+    <div class="sec"><b></b>ステータス<i></i></div>
+    <div id="stats"></div>
+    <div class="sec"><b></b>属性耐性<i></i></div>
+    <div style="display:flex;gap:10px">
+      <div class="srow" style="flex:1;background:rgba(var(--line-rgb),.045)"><span class="lb">炎</span><span class="v" style="font-size:17px">12%</span></div>
+      <div class="srow" style="flex:1;background:rgba(var(--line-rgb),.045)"><span class="lb">氷</span><span class="v" style="font-size:17px">8%</span></div>
+      <div class="srow" style="flex:1;background:rgba(var(--line-rgb),.045)"><span class="lb">雷</span><span class="v" style="font-size:17px">5%</span></div>
+    </div>
+  </div>
+
+  <div class="g-page" id="pg1">
+    <div style="display:flex;align-items:center">
+      <div class="cats"><div class="cat" id="c0"></div><div class="cat" id="c1"></div><div class="cat" id="c2"></div><div class="cat" id="c3"></div><div class="cat" id="c4"></div></div>
+      <div style="margin-left:auto;font-size:16px;color:var(--paper-2)">所持 <b style="color:var(--paper)">27</b> / 64</div>
+    </div>
+    <div class="g-grid" id="grid"></div>
+    <div class="tip">
+      <div class="hd r-e"><div class="big" id="tipIcon"></div><div class="nm"><b>蒼鉄の外套</b><span>胴　·　希少</span></div></div>
+      <div class="bd">
+        <div class="ln"><span>防御力</span><span>+12</span></div>
+        <div class="ln"><span>魔力耐性</span><span>+8</span></div>
+        <div class="cmp">現在の装備: 旅人の外套（防御力 +0）</div>
+        <div class="fl">北方の鍛冶が青鉄を織り込んだ外套。縁に走る細い光は、夜道でも持ち主を見失わない。</div>
+        <div class="acts"><div class="a"><span class="kc">F</span><span id="equipLbl">装備する</span></div><div class="a"><span class="kc">R</span>売却<span style="display:flex;align-items:center;gap:6px;font-weight:400;color:var(--paper-2)"><i class="coin" style="width:16px;height:16px"></i>820</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-page" id="pg2">
+    <div style="display:flex;align-items:flex-end"><div class="g-name" style="font-size:38px">剣士のスキル</div><div style="margin-left:auto;display:flex;align-items:center;gap:10px;font-size:16px;color:var(--paper-2)">残り SP<span class="lv" style="background:var(--seam);font-size:18px">3</span></div></div>
+    <div id="tree" style="position:relative;height:360px;margin-top:20px"></div>
+    <div class="tip" style="margin-top:6px">
+      <div class="bd">
+        <div style="display:flex;align-items:baseline;gap:12px"><b style="font-size:26px">月閃</b><span style="font-size:15px;color:var(--muted)">必要 Lv 20</span></div>
+        <div class="tags"><span>範囲攻撃</span><span>物理</span><span>再使用 8 秒</span><span>SP 2</span></div>
+        <div class="fl" style="font-style:normal">剣に月光を宿し、前方を弧状に薙ぎ払う。命中した敵の防御力を 6 秒間 15% 下げる。</div>
+        <div class="acts"><div class="a"><span class="kc">F</span>習得する</div><div class="a" id="preview"><span class="kc">Space</span>プレビュー再生中</div></div>
+      </div>
+    </div>
+    <div class="sec"><b></b>ショートカット<i></i></div>
+    <div class="load" id="load"></div>
+  </div>
+
+  <div class="abs g-prompts" id="gprompts"><div class="a"><span class="kc">Enter</span>決定</div><div class="a"><span class="kc">Esc</span>戻る</div></div>
+</div>
+
+<div id="toast" class="abs"><span class="dot"></span>周囲で戦闘中　·　HP 82%</div>
+
+<script type="module">
+import * as THREE from "three";
+// アイテムアイコンは Blender で撮影した PNG（blender/build_icons.py が icons/ に書き出す）
+const ICON_KEYS = ["sword", "cloakOld", "cloakNew", "potionRed", "potionBlue", "ore", "crystal", "ring", "bow", "scroll",
+  "hide", "shield", "herb", "boots", "key", "gauntlet", "staff", "helm", "amulet"];
+const ICONS3D = Object.fromEntries(ICON_KEYS.map((k) => [k, `icons/${k}.png`]));
+const iconsLoaded = Promise.all(Object.values(ICONS3D).map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
+
+// ---------- UI 配色 ----------
+const UI_THEMES = {
+  amber: { accent: 0xF2B54A, slash: 0xFFD37A, rail: null },
+  frost: { accent: 0x2AA7E6, slash: 0xBDEBFF, rail: "255,255,255", light: true },
+  ivory: { accent: 0xC49A5A, slash: 0xFFF0C8, rail: "248,244,234", light: true },
+};
+const uiName = new URLSearchParams(location.search).get("ui") || "frost";
+const UI = UI_THEMES[uiName];
+document.body.classList.add("ui-" + uiName);
+if (UI.light) document.body.classList.add("light");
+
+// ---------- 時間ユーティリティ ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const outBack = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- タイムライン（秒） ----------
+const T = {
+  escPress: 1.5, openLine: 2.0, openLineEnd: 2.45, open: 2.45, openEnd: 3.15, uiIn: 3.0,
+  toBag: 8.0, cur1: 9.0, cur2: 9.7, cur3: 10.4, equip: 11.4,
+  toSkill: 13.6, skillSel: 14.6, stance: 15.0, slash1: 16.0, slash2: 17.4,
+  danger: 18.8, dangerEnd: 20.6, close: 21.0, closeLineEnd: 21.7, closeEnd: 22.2, end: 25.0,
+};
+window.DURATION = T.end;
+
+// ---------- レンダラー ----------
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(1920, 1080, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .72, metalness: 0, ...o });
+
+// ---------- アバター ----------
+function makeAvatar() {
+  const skin = M(0xe7c3a6), cloth = M(0x3b4553), cloth2 = M(0x5d6776), hair = M(0x2a211d, { roughness: .5 });
+  const leather = M(0x4b3626), metal = M(0xaab4be, { metalness: .85, roughness: .28 });
+  const cloakMat = M(0x6f6a60, { side: THREE.DoubleSide, roughness: .85 });
+  const trimMat = M(UI.accent, { emissive: UI.accent, emissiveIntensity: 0, side: THREE.DoubleSide });
+  const root = new THREE.Group();
+  const hips = new THREE.Group(); hips.position.y = 1.0; root.add(hips);
+  const chest = new THREE.Group(); hips.add(chest);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.2, .36, 8, 16), cloth); torso.position.y = .33; torso.scale.set(1.12, 1, .78); chest.add(torso);
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(.205, .21, .07, 20), leather); belt.position.y = .07; belt.scale.set(1.12, 1, .8); chest.add(belt);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(.21, .3, .3, 20, 1, true), cloth2); skirt.material = cloth2.clone(); skirt.material.side = THREE.DoubleSide; skirt.position.y = -.1; skirt.scale.z = .8; chest.add(skirt);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .1, 12), skin); neck.position.y = .66; chest.add(neck);
+  const head = new THREE.Group(); head.position.y = .8; chest.add(head);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(.15, 24, 18), skin));
+  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(.163, 24, 18, 0, Math.PI * 2, 0, Math.PI * .58), hair); hairCap.rotation.x = -.35; hairCap.position.set(0, .015, -.012); head.add(hairCap);
+  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(.05, .26, 6, 10), hair); tail.position.set(0, -.12, -.15); tail.rotation.x = .35; head.add(tail);
+  for (const s of [-1, 1]) { const eye = new THREE.Mesh(new THREE.SphereGeometry(.016, 8, 8), M(0x1b2430)); eye.position.set(s * .055, .01, .138); head.add(eye); }
+
+  const limbs = {};
+  for (const s of [-1, 1]) {
+    const sh = new THREE.Group(); sh.position.set(s * .29, .56, 0); chest.add(sh);
+    const up = new THREE.Mesh(new THREE.CapsuleGeometry(.06, .24, 6, 12), cloth); up.position.y = -.16; sh.add(up);
+    const el = new THREE.Group(); el.position.y = -.32; sh.add(el);
+    const fo = new THREE.Mesh(new THREE.CapsuleGeometry(.052, .22, 6, 12), leather); fo.position.y = -.14; el.add(fo);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 10), skin); hand.position.y = -.3; el.add(hand);
+    const pad = new THREE.Mesh(new THREE.SphereGeometry(.11, 16, 10, 0, Math.PI * 2, 0, Math.PI * .5), metal); pad.position.y = .02; pad.rotation.z = -s * .35; pad.scale.setScalar(.001); sh.add(pad);
+    const hip = new THREE.Group(); hip.position.set(s * .11, 0, 0); hips.add(hip);
+    const th = new THREE.Mesh(new THREE.CapsuleGeometry(.08, .34, 6, 12), cloth2); th.position.y = -.22; hip.add(th);
+    const kn = new THREE.Group(); kn.position.y = -.46; hip.add(kn);
+    const shin = new THREE.Mesh(new THREE.CapsuleGeometry(.068, .32, 6, 12), cloth2); shin.position.y = -.19; kn.add(shin);
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(.13, .12, .24), leather); boot.position.set(0, -.44, .04); kn.add(boot);
+    limbs[s] = { sh, el, hip, kn, pad, hand };
+  }
+  // 外套
+  const cloak = new THREE.Mesh(new THREE.CylinderGeometry(.23, .36, .92, 28, 6, true, Math.PI * .6, Math.PI * .8), cloakMat);
+  cloak.position.set(0, .16, -.03); cloak.castShadow = true; chest.add(cloak);
+  const trim = new THREE.Mesh(new THREE.CylinderGeometry(.362, .365, .035, 28, 1, true, Math.PI * .6, Math.PI * .8), trimMat);
+  trim.position.set(0, -.3, -.03); chest.add(trim);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(.2, .035, 8, 24), cloakMat); collar.rotation.x = Math.PI / 2; collar.position.y = .6; collar.scale.z = .8; chest.add(collar);
+  // 剣
+  const makeSword = () => {
+    const g = new THREE.Group();
+    const bladeMat = M(0xdfe6ee, { metalness: .9, roughness: .2, emissive: UI.accent, emissiveIntensity: 0 });
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(.05, .86, .012), bladeMat); blade.position.y = .5; g.add(blade);
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(.22, .035, .05), M(UI.accent, { metalness: .8, roughness: .3 })); guard.position.y = .07; g.add(guard);
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .16, 10), leather); grip.position.y = -.02; g.add(grip);
+    g.userData.bladeMat = bladeMat; return g;
+  };
+  const backSword = makeSword(); backSword.position.set(.1, .3, -.2); backSword.rotation.set(0, 0, Math.PI * .8); chest.add(backSword);
+  const handSword = makeSword(); handSword.rotation.x = Math.PI / 2; handSword.position.y = -.3; handSword.visible = false; limbs[1].el.add(handSword);
+
+  root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return { root, hips, chest, head, limbs, cloakMat, trimMat, collar, backSword, handSword, tail };
+}
+
+function poseAvatar(a, t, p) {
+  // p: stance(0..1) equip(0..1 bump) walk(0..1) turn
+  const br = Math.sin(t * 2.1);
+  const st = p.stance || 0, eq = p.equip || 0, wk = p.walk || 0;
+  const ph = t * 7.5;
+  a.hips.position.y = 1.0 + br * .006 - st * .1 + Math.abs(Math.sin(ph)) * .03 * wk;
+  a.hips.rotation.y = st * .45;
+  a.chest.rotation.x = .02 + br * .012 + st * .12;
+  a.chest.rotation.y = -st * .35;
+  a.chest.rotation.z = Math.sin(t * .9) * .015;
+  a.head.rotation.y = Math.sin(t * .55) * .18 * (1 - st) - st * .1 + (p.look || 0);
+  a.head.rotation.x = Math.sin(t * .8) * .03 - eq * .15;
+  a.tail.rotation.x = .35 + Math.sin(t * 1.7) * .06 + wk * Math.sin(ph) * .1;
+  const L = a.limbs[-1], R = a.limbs[1];
+  // 左腕
+  L.sh.rotation.set(lerp(0, -.9, st) + Math.sin(ph) * .5 * wk - eq * .7, 0, lerp(-.14 - br * .02, -.35, st) - eq * .25);
+  L.el.rotation.x = lerp(-.12, -1.1, st) - eq * 1.3;
+  // 右腕
+  R.sh.rotation.set(lerp(0, -1.45, st) - Math.sin(ph) * .5 * wk + (p.swing || 0), lerp(0, .5, st), lerp(.14 + br * .02, .2, st));
+  R.el.rotation.x = lerp(-.12, -.35, st);
+  // 脚
+  L.hip.rotation.set(lerp(0, -.45, st) - Math.sin(ph) * .55 * wk, 0, lerp(-.02, -.18, st));
+  L.kn.rotation.x = lerp(0, .55, st) + Math.max(0, Math.sin(ph + 1.2)) * .6 * wk;
+  R.hip.rotation.set(lerp(0, .35, st) + Math.sin(ph) * .55 * wk, 0, lerp(.02, .12, st));
+  R.kn.rotation.x = lerp(0, .25, st) + Math.max(0, Math.sin(ph + 1.2 + Math.PI)) * .6 * wk;
+}
+
+function setUpgrade(a, k) {
+  // 旅人の外套 → 蒼鉄の外套
+  a.cloakMat.color.setRGB(lerp(.435, .10, k), lerp(.416, .19, k), lerp(.376, .36, k));
+  a.trimMat.emissiveIntensity = k * 1.4;
+  a.trimMat.color.setRGB(lerp(.435, .95, k), lerp(.416, .71, k), lerp(.376, .29, k));
+  for (const s of [-1, 1]) a.limbs[s].pad.scale.setScalar(Math.max(.001, outBack(k)));
+}
+
+// ---------- ワールド ----------
+const world = new THREE.Scene();
+world.background = new THREE.Color(0x9db8cc);
+world.fog = new THREE.Fog(0x9db8cc, 14, 70);
+world.add(new THREE.HemisphereLight(0xdfeaf5, 0x3a4a33, 1.3));
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.2); sun.position.set(-8, 14, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); world.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), M(0x55704a, { roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
+const path = new THREE.Mesh(new THREE.PlaneGeometry(3, 200), M(0x8a7a5c, { roughness: 1 })); path.rotation.x = -Math.PI / 2; path.position.y = .01; path.receiveShadow = true; world.add(path);
+for (let i = 0; i < 90; i++) {
+  const x = (rnd() - .5) * 60, z = -rnd() * 60 + 6; if (Math.abs(x) < 3) continue;
+  const h = 2.5 + rnd() * 3;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.12, .18, h * .4, 8), M(0x4a3a2c)); trunk.position.set(x, h * .2, z);
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(.9 + rnd() * .6, h, 10), M(new THREE.Color().setHSL(.28 + rnd() * .05, .35, .25 + rnd() * .08)));
+  crown.position.set(x, h * .4 + h * .45, z);
+  for (const m of [trunk, crown]) { m.castShadow = true; m.receiveShadow = true; world.add(m); }
+}
+for (let i = 0; i < 14; i++) {
+  const r = new THREE.Mesh(new THREE.DodecahedronGeometry(.3 + rnd() * .5), M(0x7c7f7a)); r.position.set((rnd() - .5) * 20, .1, -rnd() * 30); r.castShadow = true; world.add(r);
+}
+const ruin = new THREE.Group(); world.add(ruin); ruin.position.set(0, 0, -34);
+for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.5, .6, 4 + (i % 3), 12), M(0x9a968c)); c.position.set((i - 2.5) * 2.2, 2, 0); c.castShadow = true; ruin.add(c); }
+const worldAvatar = makeAvatar(); world.add(worldAvatar.root);
+const worldCam = new THREE.PerspectiveCamera(50, 1920 / 1080, .1, 200);
+
+// ---------- 配色案 ----------
+const THEMES = {
+  // 現行：墨色
+  ink:   { top: 0x0B1118, mid: 0x0B1118, bottom: 0x0B1118, fog: 0x0B1118, floor: 0x141d28, amb: [0x8fa3b8, .35], key: 0xffe2b8, rim: 0x6fb8ff, vig: "11,17,24", vigA: .85, glass: "rgba(14,22,32,.82)", particle: 0xF2B54A },
+  // A 薄明：藍の空から、足元に琥珀の残照
+  dusk:  { top: 0x1C2742, mid: 0x3B3F5E, bottom: 0x8A6A62, fog: 0x4A4660, floor: 0x2B3148, amb: [0xb8b4d8, .8], key: 0xffd9ad, rim: 0x9ec8ff, vig: "22,26,48", vigA: .55, glass: "rgba(24,28,48,.78)", particle: 0xFFD7A0 },
+  // B 霧の朝：青灰の霧に包まれた明るい空間
+  mist:  { top: 0x44576E, mid: 0x7F92A6, bottom: 0xB9C6D1, fog: 0x93A5B6, floor: 0x5E6E80, amb: [0xdde7f2, 1.1], key: 0xfff0dc, rim: 0xcfe6ff, vig: "40,52,68", vigA: .45, glass: "rgba(26,36,50,.74)", particle: 0xFFFFFF },
+  // C 翠の宵：深い青緑から苔色へ
+  grove: { top: 0x10262B, mid: 0x1F4A4A, bottom: 0x6E8A6A, fog: 0x2E5552, floor: 0x223C3C, amb: [0xb8e0d0, .75], key: 0xffe4b8, rim: 0x8fe0d0, vig: "12,32,34", vigA: .55, glass: "rgba(16,34,38,.78)", particle: 0xF2E0A0 },
+};
+const TH = THEMES[new URLSearchParams(location.search).get("theme") || "mist"];
+document.documentElement.style.setProperty("--glass-deep", TH.glass);
+const railRgb = UI.rail || TH.vig, railA = UI.rail ? .62 : Math.min(.8, TH.vigA + .15);
+void `linear-gradient(90deg, rgba(${railRgb},${railA}) 0%, rgba(${railRgb},${railA * .55}) 55%, rgba(${railRgb},0) 100%)`;
+document.getElementById("vignette").style.background =
+  `radial-gradient(ellipse 70% 80% at 38% 55%, rgba(${TH.vig},0) 40%, rgba(${TH.vig},${TH.vigA}) 100%)`;
+
+// ---------- アバター空間 ----------
+const studio = new THREE.Scene();
+studio.background = new THREE.Color(TH.top);
+studio.fog = new THREE.Fog(TH.fog, 7, 22);
+studio.add(new THREE.AmbientLight(TH.amb[0], TH.amb[1]));
+// 縦グラデーションのドーム（上: top → 地平: mid → 足元の照り返し: bottom）
+const dome = new THREE.Mesh(new THREE.SphereGeometry(18, 48, 24), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { top: { value: new THREE.Color(TH.top) }, mid: { value: new THREE.Color(TH.mid) }, bottom: { value: new THREE.Color(TH.bottom) } },
+  vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+  fragmentShader: "uniform vec3 top; uniform vec3 mid; uniform vec3 bottom; varying vec3 vP; void main(){ float h = vP.y; vec3 c = h > 0.02 ? mix(mid, top, smoothstep(0.02, 0.55, h)) : mix(mid, bottom, smoothstep(0.02, -0.25, h)); float glow = exp(-pow((h - 0.03) * 9.0, 2.0)) * 0.18; gl_FragColor = vec4(c + bottom * glow, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}",
+}));
+studio.add(dome);
+const key = new THREE.SpotLight(TH.key, 38, 14, .5, .6, 1.4); key.position.set(2.2, 5, 3); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); studio.add(key); studio.add(key.target);
+const rim = new THREE.DirectionalLight(TH.rim, 2.4); rim.position.set(-3, 3, -4); studio.add(rim);
+const fill = new THREE.DirectionalLight(0xf2b54a, .5); fill.position.set(-2, 1, 3); studio.add(fill);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(2.3, 96), M(TH.floor, { roughness: .45, metalness: .25 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; studio.add(floor);
+const ringMat = new THREE.MeshBasicMaterial({ color: UI.accent, transparent: true });
+const ring = new THREE.Mesh(new THREE.RingGeometry(1.58, 1.6, 128), ringMat); ring.rotation.x = -Math.PI / 2; ring.position.y = .005; studio.add(ring);
+const ring2Mat = new THREE.MeshBasicMaterial({ color: 0xF4EEDF, transparent: true, opacity: .12 });
+const ring2 = new THREE.Mesh(new THREE.RingGeometry(2.25, 2.262, 128), ring2Mat); ring2.rotation.x = -Math.PI / 2; ring2.position.y = .004; studio.add(ring2);
+const ticks = new THREE.Group(); studio.add(ticks);
+for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; const m = new THREE.Mesh(new THREE.PlaneGeometry(.012, i % 4 ? .06 : .14), new THREE.MeshBasicMaterial({ color: 0xF4EEDF, transparent: true, opacity: .25 })); m.rotation.x = -Math.PI / 2; m.rotation.z = -a; m.position.set(Math.sin(a) * 1.9, .006, Math.cos(a) * 1.9); ticks.add(m); }
+// 背景の縦線（継ぎ目のモチーフ）
+const pillars = new THREE.Group(); studio.add(pillars);
+for (let i = 0; i < 9; i++) { const a = -1.9 + i * .47; const m = new THREE.Mesh(new THREE.PlaneGeometry(.01, 7), new THREE.MeshBasicMaterial({ color: 0xF4EEDF, transparent: true, opacity: .06 })); m.position.set(Math.sin(a) * 6, 3, -Math.cos(a) * 6); m.lookAt(0, 3, 0); pillars.add(m); }
+// 舞う粒子
+const PN = 260, pBase = new Float32Array(PN * 3), pPos = new Float32Array(PN * 3);
+for (let i = 0; i < PN; i++) { const a = rnd() * Math.PI * 2, r = .6 + rnd() * 3.4; pBase[i * 3] = Math.cos(a) * r; pBase[i * 3 + 1] = rnd() * 4; pBase[i * 3 + 2] = Math.sin(a) * r - .5; }
+const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({ color: TH.particle, size: .028, transparent: true, opacity: .7, blending: THREE.AdditiveBlending, depthWrite: false });
+studio.add(new THREE.Points(pGeo, pMat));
+// スキル演出
+const slashMat = new THREE.MeshBasicMaterial({ color: UI.slash, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+const slash = new THREE.Mesh(new THREE.TorusGeometry(1.05, .035, 8, 96, Math.PI * 1.15), slashMat); slash.position.set(0, 1.25, .2); studio.add(slash);
+const burstMat = new THREE.MeshBasicMaterial({ color: UI.accent, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+const burst = new THREE.Mesh(new THREE.RingGeometry(.9, 1.0, 96), burstMat); burst.rotation.x = -Math.PI / 2; burst.position.y = .01; studio.add(burst);
+const equipRingMat = new THREE.MeshBasicMaterial({ color: 0xC9A7FF, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+const equipRing = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, .02, 64, 1, true), equipRingMat); studio.add(equipRing);
+
+const avatar = makeAvatar(); studio.add(avatar.root);
+const studioCam = new THREE.PerspectiveCamera(32, 1920 / 1080, .1, 60);
+
+
+// ---------- アイテムアイコン（SVG, 64×64） ----------
+const IK = "#1B2430", IL = "#F3F6F9", IM = "#C7D1DC", ID = "#8C99A8";
+const ICON = {
+  sword: () => `<path d="M46 8 L56 8 L56 18 L28 46 L18 36 Z" fill="${IL}" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M50 10 L54 10 L54 14 L27 41 L23 37 Z" fill="${IM}"/><path d="M14 32 L32 50 L28 54 L10 36 Z" fill="#E0B25A" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M20 44 L12 52" stroke="#6B4A2E" stroke-width="7" stroke-linecap="round"/><path d="M20 44 L12 52" stroke="${IK}" stroke-width="1.5" stroke-linecap="round" opacity=".5"/><circle cx="9.5" cy="54.5" r="4" fill="#E0B25A" stroke="${IK}" stroke-width="2"/>`,
+  shield: () => `<path d="M32 6 L54 13 L54 30 C54 44 44 53 32 58 C20 53 10 44 10 30 L10 13 Z" fill="${IM}" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 11 L49 16.5 L49 30 C49 41 41 48.5 32 52.5 C23 48.5 15 41 15 30 L15 16.5 Z" fill="#4E6E9A"/><path d="M32 11 L32 52.5 C23 48.5 15 41 15 30 L15 16.5 Z" fill="#5E81B2"/><path d="M32 20 L37 30 L32 42 L27 30 Z" fill="#E0B25A" stroke="${IK}" stroke-width="1.5"/>`,
+  cloak: (c = "#7C838C", trim = "#B9BFC6") => `<path d="M22 10 C26 7 38 7 42 10 L46 16 L54 52 C46 57 18 57 10 52 L18 16 Z" fill="${c}" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 16 L32 55" stroke="${IK}" stroke-width="1.5" opacity=".35"/><path d="M18 16 L10 52" stroke="#FFFFFF" stroke-width="3" opacity=".18"/><path d="M10 52 C18 57 46 57 54 52" fill="none" stroke="${trim}" stroke-width="3.2"/><path d="M22 10 C26 16 38 16 42 10" fill="none" stroke="${trim}" stroke-width="3.2"/><circle cx="32" cy="17" r="3.2" fill="${trim}" stroke="${IK}" stroke-width="1.4"/>`,
+  potion: (c = "#E0484F") => `<rect x="26" y="6" width="12" height="9" rx="2" fill="#9A7650" stroke="${IK}" stroke-width="2"/><path d="M27 15 L37 15 L37 22 C46 25 51 32 51 40 C51 51 42 58 32 58 C22 58 13 51 13 40 C13 32 18 25 27 22 Z" fill="${IL}" fill-opacity=".85" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M15.5 38 C22 35 42 42 48.5 38 C49 49 41 55.5 32 55.5 C23 55.5 15 49 15.5 38 Z" fill="${c}"/><ellipse cx="23" cy="33" rx="3" ry="6" fill="#FFFFFF" opacity=".7" transform="rotate(25 23 33)"/>`,
+  ore: (c = "#8D96A1", h = "#B7C0CA") => `<path d="M10 42 L18 22 L34 12 L50 20 L56 40 L42 54 L20 54 Z" fill="${c}" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 22 L34 12 L50 20 L36 30 Z" fill="${h}"/><path d="M36 30 L50 20 L56 40 L42 54 Z" fill="#000" opacity=".15"/><path d="M26 36 L31 30 L36 34 L32 42 Z" fill="#FFFFFF" opacity=".55"/>`,
+  crystal: () => `<path d="M32 6 L44 20 L40 52 L24 52 L20 20 Z" fill="#7FC4F5" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 6 L32 52 L24 52 L20 20 Z" fill="#A9DBFF"/><path d="M14 30 L20 26 L24 52 L16 52 Z" fill="#5AA4E0" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M46 30 L50 34 L46 52 L40 52 Z" fill="#5AA4E0" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M28 16 L31 12 L31 30 Z" fill="#FFFFFF" opacity=".7"/>`,
+  ring: () => `<ellipse cx="32" cy="38" rx="18" ry="16" fill="none" stroke="${IK}" stroke-width="10"/><ellipse cx="32" cy="38" rx="18" ry="16" fill="none" stroke="#E6B85C" stroke-width="6"/><ellipse cx="32" cy="38" rx="18" ry="16" fill="none" stroke="#FFF1C8" stroke-width="1.5" stroke-dasharray="14 60" transform="rotate(-150 32 38)"/><path d="M32 8 L41 17 L32 26 L23 17 Z" fill="#E0484F" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M32 8 L32 26 L23 17 Z" fill="#F07A80"/>`,
+  boots: () => `<path d="M18 8 L34 8 L34 38 L52 44 C55 45 56 48 56 51 L56 56 L14 56 L14 48 Z" fill="#7A5236" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 14 L36 14" stroke="#B88A5E" stroke-width="4"/><path d="M14 50 L56 50" stroke="${IK}" stroke-width="2"/><path d="M14 51 L56 51 L56 56 L14 56 Z" fill="#3C2A1E"/><path d="M20 20 L20 44" stroke="#FFFFFF" stroke-width="2.5" opacity=".2"/>`,
+  herb: () => `<path d="M32 58 C32 44 30 30 34 12" fill="none" stroke="#2F6B45" stroke-width="3.5" stroke-linecap="round"/><path d="M33 24 C22 20 14 24 12 32 C22 34 30 31 33 24 Z" fill="#66C08A" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M33 20 C42 12 52 14 54 20 C46 26 38 26 33 20 Z" fill="#7BD39C" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M32 40 C42 34 52 38 54 44 C44 48 36 46 32 40 Z" fill="#58AE7B" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><circle cx="34" cy="11" r="4" fill="#F2E27A" stroke="${IK}" stroke-width="1.6"/>`,
+  bow: () => `<path d="M16 8 C44 14 50 40 16 56" fill="none" stroke="${IK}" stroke-width="8" stroke-linecap="round"/><path d="M16 8 C44 14 50 40 16 56" fill="none" stroke="#A5774A" stroke-width="5" stroke-linecap="round"/><path d="M16 8 L16 56" stroke="${IL}" stroke-width="1.6"/><path d="M10 32 L54 32" stroke="${IM}" stroke-width="2.4"/><path d="M54 32 L46 27 L46 37 Z" fill="${IL}" stroke="${IK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 32 L6 28 M10 32 L6 36" stroke="#E0484F" stroke-width="3" stroke-linecap="round"/>`,
+  key: () => `<circle cx="20" cy="22" r="12" fill="none" stroke="${IK}" stroke-width="9"/><circle cx="20" cy="22" r="12" fill="none" stroke="#E6B85C" stroke-width="5.5"/><path d="M28 30 L52 54" stroke="${IK}" stroke-width="9" stroke-linecap="round"/><path d="M28 30 L52 54" stroke="#E6B85C" stroke-width="5" stroke-linecap="round"/><path d="M44 46 L50 40 M50 52 L56 46" stroke="#E6B85C" stroke-width="5" stroke-linecap="round"/><path d="M44 46 L50 40 M50 52 L56 46" stroke="${IK}" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>`,
+  scroll: () => `<rect x="14" y="14" width="36" height="36" fill="#EFE2C2" stroke="${IK}" stroke-width="2"/><path d="M20 24 L44 24 M20 31 L44 31 M20 38 L38 38" stroke="#8C6A40" stroke-width="2.5" stroke-linecap="round"/><rect x="10" y="8" width="44" height="9" rx="4.5" fill="#C9A66B" stroke="${IK}" stroke-width="2"/><rect x="10" y="47" width="44" height="9" rx="4.5" fill="#C9A66B" stroke="${IK}" stroke-width="2"/><circle cx="46" cy="40" r="5" fill="#7450C4" stroke="${IK}" stroke-width="1.6"/>`,
+  hide: () => `<path d="M20 10 L26 16 L38 16 L44 10 L48 20 L56 24 L50 32 L54 46 L44 44 L40 56 L24 56 L20 44 L10 46 L14 32 L8 24 L16 20 Z" fill="#B0845A" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M26 22 L38 22 L42 36 L36 48 L28 48 L22 36 Z" fill="#C99C70"/><path d="M28 28 C31 30 33 30 36 28" stroke="#7A5236" stroke-width="2" fill="none"/>`,
+  staff: () => `<path d="M16 58 L42 20" stroke="${IK}" stroke-width="8" stroke-linecap="round"/><path d="M16 58 L42 20" stroke="#8A5E3A" stroke-width="4.5" stroke-linecap="round"/><path d="M38 22 C36 14 42 6 50 8 C56 12 54 22 46 24" fill="none" stroke="${IK}" stroke-width="6" stroke-linecap="round"/><path d="M38 22 C36 14 42 6 50 8 C56 12 54 22 46 24" fill="none" stroke="#8A5E3A" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="16" r="6.5" fill="#7FE0B0" stroke="${IK}" stroke-width="2"/><circle cx="44" cy="14" r="2.2" fill="#FFFFFF" opacity=".8"/>`,
+  gauntlet: () => `<path d="M18 30 L18 16 C18 13 22 13 22 16 L22 26 L24 12 C24 9 28 9 28 12 L28 26 L30 10 C30 7 34 7 34 10 L34 26 L36 13 C36 10 40 10 40 13 L40 30 L44 24 C46 21 50 23 49 26 L42 42 L40 46 L20 46 Z" fill="#8C6A48" stroke="${IK}" stroke-width="2" stroke-linejoin="round"/><path d="M16 44 L44 44 L46 58 L14 58 Z" fill="${IM}" stroke="${IK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 50 L45 50" stroke="${ID}" stroke-width="2"/><circle cx="30" cy="36" r="4" fill="${IM}" stroke="${IK}" stroke-width="1.6"/>`,
+  helm: () => `<path d="M12 40 C12 20 22 10 32 10 C42 10 52 20 52 40 L52 50 L12 50 Z" fill="${IK}"/><path d="M20 32 L44 32 L44 38 L20 38 Z" fill="#FFFFFF"/>`,
+  amulet: () => `<path d="M14 10 C14 30 50 30 50 10" fill="none" stroke="${IK}" stroke-width="4"/><path d="M32 30 L42 42 L32 56 L22 42 Z" fill="${IK}"/>`,
+};
+const svgIcon = (inner) => `<svg class="ico" viewBox="0 0 64 64">${inner}</svg>`;
+const KEY3D = { 剣: "sword", 盾: "shield", 衣: "cloakNew", 薬r: "potionRed", 薬b: "potionBlue", 石: "ore", 石b: "crystal", 環: "ring", 靴: "boots", 草: "herb", 弓: "bow", 鍵: "key", 巻: "scroll", 皮: "hide", 杖: "staff", 手: "gauntlet" };
+const img3 = (k) => `<img class="ico3" src="${ICONS3D[KEY3D[k] || k]}">`;
+const ITEM_ICON = { 剣: ICON.sword(), 盾: ICON.shield(), 衣: ICON.cloak("#3E5D8C", "#E6B85C"), 薬r: ICON.potion("#E0484F"), 薬b: ICON.potion("#3F8FE0"), 石: ICON.ore(), 石b: ICON.crystal(), 環: ICON.ring(), 靴: ICON.boots(), 草: ICON.herb(), 弓: ICON.bow(), 鍵: ICON.key(), 巻: ICON.scroll(), 皮: ICON.hide(), 杖: ICON.staff(), 手: ICON.gauntlet() };
+
+// ---------- DOM ----------
+const $ = id => document.getElementById(id);
+const grid = $("grid");
+const items = [["剣", "r"], ["盾", "c"], ["衣", "e"], ["薬r", "u", "12"], ["薬b", "r", "7"], ["石", "c", "30"], ["環", "l"], ["靴", "c", "", 1], ["草", "u", "18"], ["弓", "c"], ["鍵", "l"], ["巻", "e", "2"],
+  ["石b", "r", "5"], ["皮", "c", "9"], ["杖", "u"], ["", ""], ["", ""], ["", ""]];
+items.forEach(([g, r, n, eq], k) => { const d = document.createElement("div"); d.className = "tile " + (g ? "r-" + r : "empty"); d.innerHTML = g ? `${img3(g)}${n ? `<em>${n}</em>` : ""}${k === 0 || eq ? '<span class="eq">E</span>' : ""}` : ""; grid.appendChild(d); });
+const cursor = document.createElement("div"); cursor.className = "g-cursor"; cursor.innerHTML = "<b></b><s></s><s></s><s></s><s></s>"; grid.appendChild(cursor);
+const statDefs = [["攻撃力", "142", "#D8404A", 0], ["防御力", "96", "#2F63AE", 1], ["魔力", "38", "#7450C4", 0], ["魔力耐性", "41", "#5C9CE6", 0], ["敏捷", "71", "#2F7D5A", 0], ["会心率", "12%", "#BF6A22", 0], ["最大 HP", "1,820", "#D8404A", 2], ["最大 MP", "640", "#1C95D4", 2]];
+$("stats").innerHTML = statDefs.map(([l, v, c, sh], k) => `<div class="srow"><span class="ic"><u style="background:${c};${sh === 1 ? "border-radius:2px 2px 6px 6px" : sh === 2 ? "border-radius:50%" : "transform:rotate(45deg)"}"></u></span><span class="lb">${l}</span><span class="v" ${k === 1 ? 'id="defv"' : ""}>${v}</span><span class="d" ${k === 1 ? 'id="defd"' : ""}></span></div>`).join("");
+const tree = $("tree");
+const nodes = [[0, 0, "斬", "got"], [0, 1, "突", "got"], [0, 2, "構", "got"], [1, 0, "払", "got"], [1, 1, "月", "can"], [1, 2, "盾", "can"], [2, 0, "影", "lock", "Lv 32"], [2, 1, "嵐", "lock", "Lv 30"], [2, 2, "護", "lock", "Lv 28"]];
+const npos = (r, c) => [90 + c * 200, 20 + r * 118];
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("width", 626); svg.setAttribute("height", 360); svg.style.position = "absolute"; tree.appendChild(svg);
+for (const [a, b] of [[0, 3], [1, 4], [3, 4], [2, 5], [4, 7], [5, 8], [3, 6]]) {
+  const [x1, y1] = npos(nodes[a][0], nodes[a][1]), [x2, y2] = npos(nodes[b][0], nodes[b][1]);
+  const l = document.createElementNS(svg.namespaceURI, "line");
+  Object.entries({ x1: x1 + 31, y1: y1 + 31, x2: x2 + 31, y2: y2 + 31, "stroke-width": 3 }).forEach(([k, v]) => l.setAttribute(k, v));
+  l.style.stroke = nodes[b][3] === "lock" ? "rgba(var(--line-rgb),.15)" : "rgba(var(--seam-rgb),.6)"; svg.appendChild(l);
+}
+const nodeEls = nodes.map(([r, c, g, st, lv]) => {
+  const [x, y] = npos(r, c);
+  const d = document.createElement("div"); d.className = "dnode " + st; d.style.left = x + "px"; d.style.top = y + "px"; d.innerHTML = `<span>${g}</span>`; tree.appendChild(d);
+  if (lv) { const L = document.createElement("div"); L.className = "dlab"; L.style.left = (x - 29) + "px"; L.style.top = (y + 72) + "px"; L.textContent = lv; tree.appendChild(L); }
+  return d;
+});
+const skillSel = document.createElement("div"); skillSel.className = "g-cursor"; skillSel.innerHTML = "<s></s><s></s><s></s><s></s>"; skillSel.style.width = skillSel.style.height = "92px"; tree.appendChild(skillSel);
+$("load").innerHTML = [["斬", "r"], ["突", "r"], ["払", "r"], ["構", "r"], ["", ""], ["", ""]].map(([g, r], k) => `<div class="tile ${g ? "r-" + r : "empty"}"><span class="n">${k + 1}</span>${g}</div>`).join("");
+const ghost = (k) => `<img class="ico3 ghost" src="${ICONS3D[k]}">`;
+$("eqW").innerHTML = img3("剣"); $("eqH").innerHTML = ghost("helm"); $("eqA").innerHTML = img3("手");
+$("eqL").innerHTML = img3("靴"); $("eqX").innerHTML = ghost("amulet");
+const BODY_OLD = img3("cloakOld"), BODY_NEW = img3("衣");
+$("eqBody").innerHTML = BODY_OLD;
+$("tipIcon").innerHTML = `<img src="${ICONS3D.cloakNew}">`;
+$("c0").innerHTML = `<svg viewBox="0 0 64 64"><g fill="currentColor"><rect x="12" y="12" width="17" height="17" rx="3"/><rect x="35" y="12" width="17" height="17" rx="3"/><rect x="12" y="35" width="17" height="17" rx="3"/><rect x="35" y="35" width="17" height="17" rx="3"/></g></svg>`;
+const mono = (d) => `<svg viewBox="0 0 64 64"><path d="${d}" fill="currentColor"/></svg>`;
+$("c1").innerHTML = mono("M46 8 L56 8 L56 18 L30 44 L34 48 L30 52 L26 48 L16 58 L10 52 L20 42 L16 38 L20 34 L24 38 Z");
+$("c2").innerHTML = mono("M26 6 H38 V12 H36 V21 C45 24 51 31 51 40 C51 51 42 58 32 58 C22 58 13 51 13 40 C13 31 19 24 28 21 V12 H26 Z");
+$("c3").innerHTML = mono("M32 6 L44 20 L40 50 L24 50 L20 20 Z M14 30 L19 27 L22 50 L15 50 Z M50 30 L45 27 L42 50 L49 50 Z");
+$("c4").innerHTML = mono("M12 10 H50 A5 5 0 0 1 50 20 H46 V44 H52 A5 5 0 0 1 52 54 H14 A5 5 0 0 1 14 44 H18 V20 H12 A5 5 0 0 1 12 10 Z");
+const tabEls = [...document.querySelectorAll("#gtabs .t")];
+const css = (el, o) => Object.assign(el.style, o);
+
+// ---------- フレーム描画 ----------
+window.renderAt = function (t) {
+  // 開閉の進み具合
+  const lineIn = outExpo(seg(t, T.openLine, T.openLineEnd));
+  const openK = outExpo(seg(t, T.open, T.openEnd)) * (1 - inOut(seg(t, T.close, T.closeLineEnd)));
+  const lineOut = 1 - seg(t, T.closeLineEnd, T.closeEnd);
+  const inMenu = t >= T.open && t < T.closeLineEnd;
+  const uiK = outExpo(seg(t, T.uiIn, T.uiIn + .55)) * (1 - inOut(seg(t, T.close - .35, T.close + .1)));
+
+  // 装備の進行
+  const upK = outExpo(seg(t, T.equip + .15, T.equip + .75));
+  setUpgrade(avatar, upK); setUpgrade(worldAvatar, upK);
+
+  // --- ワールド ---
+  const walkK = t < T.open ? 1 - seg(t, T.escPress - .3, T.escPress + .2) : seg(t, T.closeEnd + .2, T.closeEnd + .8);
+  const wz = -(t < T.open ? t * 2.4 * (1 - seg(t, T.escPress - .3, T.escPress + .2) * .5) : 3.4 + (t - T.closeEnd) * 2.4 * walkK);
+  worldAvatar.root.position.set(0, 0, wz); worldAvatar.root.rotation.y = Math.PI;
+  poseAvatar(worldAvatar, t, { walk: walkK });
+  const orbit = t > T.closeEnd ? inOut(seg(t, T.closeEnd, T.end)) : 0;
+  const ca = orbit * 1.1;
+  worldCam.position.set(Math.sin(ca) * 4.2 + .6 * (1 - orbit), 2.4 - orbit * .6, wz + Math.cos(ca) * 4.2);
+  worldCam.lookAt(0, 1.45, wz - 1.5);
+
+  // --- スタジオ ---
+  const stance = seg(t, T.stance, T.stance + .6) * (1 - seg(t, T.danger + .2, T.danger + 1));
+  const eqBump = Math.sin(Math.PI * seg(t, T.equip - .1, T.equip + .9));
+  const sw1 = seg(t, T.slash1, T.slash1 + .5), sw2 = seg(t, T.slash2, T.slash2 + .5);
+  const swing = (Math.sin(Math.PI * sw1) + Math.sin(Math.PI * sw2)) * 1.1;
+  avatar.backSword.visible = stance < .5; avatar.handSword.visible = stance >= .5;
+  avatar.root.rotation.y = -.25 + Math.sin(t * .25) * .06 + seg(t, T.toBag, T.toBag + 1) * .2 - seg(t, T.toSkill, T.toSkill + 1) * .1;
+  poseAvatar(avatar, t, { stance, equip: eqBump, swing: -swing, look: t > T.danger && t < T.dangerEnd ? -.6 * Math.sin(Math.PI * seg(t, T.danger, T.dangerEnd)) : 0 });
+  avatar.handSword.userData.bladeMat.emissiveIntensity = stance * (.4 + .6 * Math.max(Math.sin(Math.PI * sw1), Math.sin(Math.PI * sw2)));
+
+  // ページ別のカメラ
+  const bagK = inOut(seg(t, T.toBag, T.toBag + 1.1)), skK = inOut(seg(t, T.toSkill, T.toSkill + 1.1));
+  const dist = lerp(lerp(5.6, 5.0, bagK), 6.3, skK) + (1 - outExpo(seg(t, T.open, T.open + 1.6))) * 1.6;
+  const hgt = lerp(lerp(1.35, 1.45, bagK), .9, skK);
+  const tgtY = lerp(lerp(1.0, 1.08, bagK), 1.05, skK);
+  const yaw = lerp(lerp(.12, .32, bagK), -.28, skK) + Math.sin(t * .3) * .05;
+  studioCam.position.set(Math.sin(yaw) * dist, hgt, Math.cos(yaw) * dist);
+  const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+  const target = new THREE.Vector3(0, tgtY, 0).addScaledVector(right, lerp(lerp(.95, .66, bagK), 1.12, skK));
+  studioCam.lookAt(target);
+  key.target.position.set(0, 1, 0);
+
+  ringMat.opacity = .5 + .3 * Math.sin(t * 1.6);
+  ticks.rotation.y = t * .05;
+  for (let i = 0; i < PN; i++) { pPos[i * 3] = pBase[i * 3] + Math.sin(t * .4 + i) * .05; pPos[i * 3 + 1] = (pBase[i * 3 + 1] + t * .12) % 4; pPos[i * 3 + 2] = pBase[i * 3 + 2]; }
+  pGeo.attributes.position.needsUpdate = true;
+  // 装備演出
+  const er = seg(t, T.equip, T.equip + 1.0);
+  equipRingMat.opacity = Math.sin(Math.PI * er) * .8; equipRing.position.y = lerp(0, 1.8, outExpo(er)); equipRing.scale.setScalar(lerp(.95, .7, er));
+  // 斬撃演出
+  const sl = Math.max(seg(t, T.slash1 + .15, T.slash1 + .75), 0), sl2 = seg(t, T.slash2 + .15, T.slash2 + .75);
+  const act = sl > 0 && sl < 1 ? sl : sl2;
+  slashMat.opacity = Math.sin(Math.PI * act) * .95; slash.rotation.set(-.2, .4, -.5 - act * 2.2); slash.scale.setScalar(lerp(.8, 1.25, act));
+  burstMat.opacity = Math.sin(Math.PI * act) * .7; burst.scale.setScalar(lerp(.5, 2.3, act));
+
+  // --- 合成：継ぎ目が開いて別空間が現れる ---
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, 1920, 1080);
+  if (openK < 1) renderer.render(world, worldCam);
+  if (openK > 0) {
+    const h = Math.round(540 * openK);
+    renderer.setScissorTest(true);
+    renderer.setScissor(0, 540 - h, 1920, h * 2);
+    renderer.render(studio, studioCam);
+    renderer.setScissorTest(false);
+  }
+
+  // --- DOM ---
+  const hudA = 1 - seg(t, T.openLine, T.open + .2) + seg(t, T.closeEnd, T.closeEnd + .5);
+  css($("hud"), { opacity: clamp(hudA) });
+  const esc = seg(t, T.escPress, T.escPress + .25);
+  css($("esccap"), { background: esc > 0 && esc < 1 ? "rgba(var(--seam-rgb),.9)" : "transparent", color: esc > 0 && esc < 1 ? "var(--on-accent)" : "" });
+  css($("esckey"), { opacity: t < T.escPress + .4 ? 1 : 0 });
+  css($("dim"), { opacity: .35 * seg(t, T.openLine, T.open) * (openK < 1 ? 1 : 0) + 0 });
+  css($("seamC"), { transform: `scaleX(${(t < T.open ? lineIn : 0) + (t > T.closeLineEnd ? lineOut : 0)})`, opacity: t < T.openLine ? 0 : 1 });
+  const h = 540 * openK;
+  const edge = openK > 0 && openK < 1 || (t > T.open && t < T.close + .8);
+  css($("seamT"), { top: (539 - h) + "px", opacity: edge ? (openK >= 1 ? .0 : 1) : 0 });
+  css($("seamB"), { top: (539 + h) + "px", opacity: edge ? (openK >= 1 ? .0 : 1) : 0 });
+  css($("vignette"), { opacity: openK });
+
+  // メニュー UI
+  css($("menu"), { opacity: uiK, display: uiK > 0 ? "block" : "none" });
+  css($("sheet"), { transform: `translateX(${(1 - uiK) * 60}px)` });
+  css($("gtop"), { transform: `translateY(${(1 - uiK) * -30}px)` });
+  css($("gtabs"), { transform: `translateY(${(1 - uiK) * -20}px)` });
+  css($("gcur"), { transform: `translateY(${(1 - uiK) * -20}px)` });
+  const pageIdx = t < T.toBag ? 0 : t < T.toSkill ? 1 : 2;
+  tabEls.forEach((el, k) => el.classList.toggle("on", k === pageIdx));
+  // ページ切替：旧ページは左へ退場、新ページは右から登場
+  const pageState = (k, tin, tout) => {
+    const a = tin == null ? outExpo(seg(t, T.uiIn + .1, T.uiIn + .7)) : outExpo(seg(t, tin + .15, tin + .65));
+    const b = tout == null ? 0 : inOut(seg(t, tout, tout + .3));
+    const op = a * (1 - b);
+    css($("pg" + k), { opacity: op, transform: `translateX(${(1 - a) * 40 - b * 40}px)`, display: op > 0 ? "block" : "none" });
+  };
+  pageState(0, null, T.toBag); pageState(1, T.toBag, T.toSkill); pageState(2, T.toSkill, null);
+  const eqA = outExpo(seg(t, T.uiIn + .2, T.uiIn + .8)) * (1 - inOut(seg(t, T.toSkill, T.toSkill + .3)));
+  css($("eqslots"), { opacity: eqA, display: eqA > 0 ? "block" : "none" });
+  $("defv").textContent = upK > .5 ? "108" : "96";
+  $("defd").textContent = upK > .5 ? "+12" : "";
+  $("power").textContent = upK > .5 ? "3,566" : "3,482";
+  $("eqBody").className = "tile " + (upK > .5 ? "r-e" : "r-c");
+  const bodyNew = upK > .5; if ($("eqBody").dataset.n !== String(bodyNew)) { $("eqBody").dataset.n = String(bodyNew); $("eqBody").innerHTML = bodyNew ? BODY_NEW : BODY_OLD; }
+  css($("eqBody"), { boxShadow: upK > .5 && upK < 1 || (t > T.equip && t < T.equip + 1.2) ? "0 0 0 3px #fff, 0 0 24px rgba(160,123,230,.9)" : "" });
+
+  // バッグ：カテゴリ → カーソル移動 → 装備
+  const cells = [[0, 0], [1, 0], [2, 0]];
+  const ci = t < T.cur1 ? 0 : t < T.cur2 ? 1 : 2;
+  const prev = cells[Math.max(0, ci - 1)], cur = cells[ci];
+  const t0 = [0, T.cur1, T.cur2][ci];
+  const mk = ci === 0 ? 1 : outExpo(seg(t, t0, t0 + .22));
+  const cx = lerp(prev[0], cur[0], mk), cy = lerp(prev[1], cur[1], mk);
+  css(cursor, { left: (cx * 98 - 5) + "px", top: (cy * 98 - 5) + "px" });
+  const catK = t >= T.cur1 - .4;
+  $("c0").classList.toggle("on", !catK); $("c1").classList.toggle("on", catK);
+  const press = seg(t, T.equip - .15, T.equip + .1);
+  $("equipLbl").textContent = upK > .5 ? "装備中" : "装備する";
+  css($("equipLbl"), { color: upK > .5 ? "var(--ok)" : "" });
+  css($("equipLbl").previousElementSibling, { transform: `translateY(${press > 0 && press < 1 ? 2 : 0}px)`, boxShadow: press > 0 && press < 1 ? "0 0 0 rgba(0,0,0,0), 0 0 0 1px rgba(20,32,48,.12)" : "" });
+  const dl = seg(t, T.equip + .3, T.equip + 1.9);
+  css($("delta"), { opacity: Math.sin(Math.PI * dl), transform: `translateY(${-50 * dl}px)` });
+  css($("deltaWrap"), { display: dl > 0 && dl < 1 ? "block" : "none" });
+  css($("flash"), { opacity: Math.sin(Math.PI * seg(t, T.equip, T.equip + .6)) });
+
+  // スキル：選択カーソル
+  const selNode = t < T.skillSel ? 0 : 4;
+  const [sx, sy] = npos(nodes[selNode][0], nodes[selNode][1]);
+  css(skillSel, { left: (sx - 15) + "px", top: (sy - 15) + "px" });
+  nodeEls[4].style.boxShadow = `inset 0 0 0 3px var(--seam), 0 0 ${8 + 10 * Math.sin(t * 4)}px rgba(var(--seam-rgb),.55)`;
+  css($("preview"), { opacity: t > T.stance ? .6 + .4 * Math.sin(t * 5) : 0 });
+
+  // 戦闘通知（メニュー中もワールドは動いている）
+  const dg = seg(t, T.danger, T.dangerEnd);
+  css($("danger"), { opacity: dg > 0 && dg < 1 ? (.5 + .5 * Math.sin(t * 9)) * Math.sin(Math.PI * dg) : 0 });
+  const tk = outExpo(seg(t, T.danger, T.danger + .4)) * (1 - seg(t, T.dangerEnd - .3, T.dangerEnd));
+  css($("toast"), { opacity: tk, transform: `translateY(${(1 - tk) * -16}px)` });
+};
+// ?t=秒 でその時刻の画面を表示する（静止画の確認用）
+const startT = +(new URLSearchParams(location.search).get("t") || 0);
+window.ready = Promise.all([document.fonts.ready, iconsLoaded]).then(() => { window.renderAt(startT); return true; });
+</script>
+</body>
+</html>

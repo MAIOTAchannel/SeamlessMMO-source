@@ -1,0 +1,18 @@
+{
+  "upstream": {
+    "repository": "https://github.com/RevenantX/LiteNetLib",
+    "commit": "4d3de1e93abaead30199bf572f4a3363f854e14b",
+    "version": "2.1.4",
+    "license": "MIT",
+    "licenseFile": "LICENSE.txt"
+  },
+  "fork": {
+    "packageId": "Seamless.LiteNetLib.Bounded",
+    "version": "2.1.4-bounded-event-network.3",
+    "sourceDirectory": "LiteNetLib",
+    "upstreamFiles": {
+      "LiteNetPeer.cs": "09995D2AB2DF7D7842027E3C33F628F54CA8178F98A11B448A7ED97B13FFEB55",
+      "LiteNetManager.cs": "6ACD09B13AB35588A122AAB8F1C306B80B032189DB5C7203CAC7FE8263FF9284"
+    }
+  }
+}

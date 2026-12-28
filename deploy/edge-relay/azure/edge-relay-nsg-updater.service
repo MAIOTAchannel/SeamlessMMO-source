@@ -1,0 +1,15 @@
+[Unit]
+Description=Update Azure edge-relay NSG source to the current home global IP
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/edge-relay/nsg-updater.env
+ExecStart=/usr/bin/python3 /usr/local/sbin/edge-relay-nsg-updater.py
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+TimeoutStartSec=180

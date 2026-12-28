@@ -1,0 +1,200 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProgressDomain\ProgressDomain.csproj" />
+    <ProjectReference Include="..\GatewayServer\GatewayServer.csproj" Aliases="gatewayapp" />
+    <!-- The acceptance fixture starts the real canonical Progress child but never links its executable assembly. -->
+    <ProjectReference Include="..\ProgressServer\ProgressServer.csproj" ReferenceOutputAssembly="false" />
+    <!-- ZoneManager も同じ理由でビルド依存にするだけで、アセンブリは参照しない。
+         これは xunit の並列テスト実行下で `dotnet run` を直接使うのを避けるためでもある：
+         `dotnet run` はテストごとに Debug ビルドを走らせるため、同一プロジェクトへの並行呼び出しが
+         obj/bin をロックし合ってビルド失敗 → 子プロセスが起動 6 秒で終了する事故が Windows CI で起きていた。
+         MSBuild にビルド順序を保証させたうえで、既にビルド済みの dll を `dotnet <dll>` で直接起動する。 -->
+    <ProjectReference Include="..\ZoneManagerServer\ZoneManagerServer.csproj" ReferenceOutputAssembly="false" />
+    <Compile Include="..\GatewayServer\NormalProgressClient.cs" Link="GatewayServer\NormalProgressClient.cs" />
+    <Compile Include="..\GatewayServer\LifecycleRecoveryProgressClient.cs" Link="GatewayServer\LifecycleRecoveryProgressClient.cs" />
+    <Compile Include="..\GatewayServer\ProgressEventClient.cs" Link="GatewayServer\ProgressEventClient.cs" />
+    <Compile Include="..\GatewayServer\ZoneProgressEventDecoder.cs" Link="GatewayServer\ZoneProgressEventDecoder.cs" />
+    <Compile Include="..\GatewayServer\ZoneOutboxLeaseValidationClient.cs" Link="GatewayServer\ZoneOutboxLeaseValidationClient.cs" />
+    <Compile Include="..\GatewayServer\ZoneEventTransportBridge.cs" Link="GatewayServer\ZoneEventTransportBridge.cs" />
+    <Compile Include="..\GatewayServer\GatewayZoneEventRuntime.cs" Link="GatewayServer\GatewayZoneEventRuntime.cs" />
+    <Compile Include="..\GatewayServer\GuildProgressClient.cs" Link="GatewayServer\GuildProgressClient.cs" />
+    <Compile Include="..\GatewayServer\FriendProgressClient.cs" Link="GatewayServer\FriendProgressClient.cs" />
+    <Compile Include="..\GatewayServer\RemoteFriendRuntime.cs" Link="GatewayServer\RemoteFriendRuntime.cs" />
+    <Compile Include="..\..\Shared\FriendContracts.cs" Link="Shared\FriendContracts.cs" />
+    <Compile Include="..\GatewayServer\RemoteGuildCoordinator.cs" Link="GatewayServer\RemoteGuildCoordinator.cs" />
+    <Compile Include="..\GatewayServer\RemoteGuildGatewayBridge.cs" Link="GatewayServer\RemoteGuildGatewayBridge.cs" />
+    <Compile Include="..\GatewayServer\RemoteProgressCoordinator.cs" Link="GatewayServer\RemoteProgressCoordinator.cs" />
+    <Compile Include="..\GatewayServer\RemoteGatewayAdmissionBridge.cs" Link="GatewayServer\RemoteGatewayAdmissionBridge.cs" />
+    <Compile Include="..\GatewayServer\GatewaySessionLease.cs" Link="GatewayServer\GatewaySessionLease.cs" />
+    <Compile Include="..\GatewayServer\RemoteZonePlacementAdmissionBridge.cs" Link="GatewayServer\RemoteZonePlacementAdmissionBridge.cs" />
+    <Compile Include="..\GatewayServer\RemoteProgressCommandBridge.cs" Link="GatewayServer\RemoteProgressCommandBridge.cs" />
+    <Compile Include="..\GatewayServer\GatewayGatherPermitCoordinator.cs" Link="GatewayServer\GatewayGatherPermitCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GatewayGatherPermitWireDispatch.cs" Link="GatewayServer\GatewayGatherPermitWireDispatch.cs" />
+    <Compile Include="..\GatewayServer\GatewayGatherPermitHostBinding.cs" Link="GatewayServer\GatewayGatherPermitHostBinding.cs" />
+    <Compile Include="..\GatewayServer\GatewayGatherPermitRecoveryCoordinator.cs" Link="GatewayServer\GatewayGatherPermitRecoveryCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GatewayLifecycleRecoveryVerifiedAuthorityFactory.cs" Link="GatewayServer\GatewayLifecycleRecoveryVerifiedAuthorityFactory.cs" />
+    <Compile Include="..\GatewayServer\GatewayLifecycleRecoveryBootstrapCoordinator.cs" Link="GatewayServer\GatewayLifecycleRecoveryBootstrapCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GatewayLifecycleRecoveryHostAuthoritySource.cs" Link="GatewayServer\GatewayLifecycleRecoveryHostAuthoritySource.cs" />
+    <Compile Include="..\GatewayServer\GatewayNormalReplacementCoordinator.cs" Link="GatewayServer\GatewayNormalReplacementCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GatewayNormalReplacementLocalRuntime.cs" Link="GatewayServer\GatewayNormalReplacementLocalRuntime.cs" />
+    <Compile Include="..\GatewayServer\GatewayNormalReplacementWireAdapter.cs" Link="GatewayServer\GatewayNormalReplacementWireAdapter.cs" />
+    <Compile Include="..\GatewayServer\GatewayFreshAuthPlacementDrainCoordinator.cs" Link="GatewayServer\GatewayFreshAuthPlacementDrainCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GatewayRunCore.cs" Link="GatewayServer\GatewayRunCore.cs" />
+    <Compile Include="..\..\Shared\ProgressionContracts.cs" Link="Shared\ProgressionContracts.cs" />
+    <Compile Include="..\..\Shared\ZonePlacementSwitchCanonical.cs" Link="Shared\ZonePlacementSwitchCanonical.cs" />
+    <Compile Include="..\..\Shared\NormalProgressCommandHash.cs" Link="Shared\NormalProgressCommandHash.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\StarterTownGameplayCatalog.cs" Link="Shared\StarterTownGameplayCatalog.cs" />
+    <Compile Include="..\..\Shared\ZoneProgressEventSavedBytesCodec.cs" Link="Shared\ZoneProgressEventSavedBytesCodec.cs" />
+    <Compile Include="..\..\Shared\LifecycleRecoveryContracts.cs" Link="Shared\LifecycleRecoveryContracts.cs" />
+    <Compile Include="..\..\Shared\LifecycleRecoveryRequestLimits.cs" Link="Shared\LifecycleRecoveryRequestLimits.cs" />
+    <Compile Include="..\..\Shared\ProgressCanonicalSchema.cs" Link="Shared\ProgressCanonicalSchema.cs" />
+    <Compile Include="..\..\Shared\ProgressCutoverSchema.cs" Link="Shared\ProgressCutoverSchema.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ProgressServerDll</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)../ProgressServer/bin/$(Configuration)/net10.0/ProgressServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ZoneManagerServerDll</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)../ZoneManagerServer/bin/$(Configuration)/net10.0/ZoneManagerServer.dll</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <!-- 進行データの永続化テスト（docs/system-gap-analysis.md 4.5）。GatewayServer と同じ版に揃える。 -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+    <PackageReference Include="Seamless.LiteNetLib.Bounded" Version="2.1.4-bounded-event-network.3" />
+    <PackageReference Include="prometheus-net" Version="8.2.1" />
+    <!-- 共有 PostgreSQL ストアの契約テスト（#29-5）。GatewayServer と同じ版に揃える。
+         Testcontainers は実 PostgreSQL をコンテナで立てるためのもので、
+         Docker が無い環境では DockerAvailability が false になり該当テストが並ばない
+         （パッケージの復元は要るが、コンテナ起動は起きない）。 -->
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.15.0" />
+    <PackageReference Include="StackExchange.Redis" Version="2.10.1" />
+    <PackageReference Include="Testcontainers.Redis" Version="4.15.0" />
+  </ItemGroup>
+
+  <!-- GatewayServer は Exe（Main を持つ）で、gRPC / Prometheus など実行時依存も抱えている。
+       テスト対象はネットワークに触れない純粋なロジックだけなので、プロジェクト参照ではなく
+       該当ソースだけをリンクして取り込む（GatewayServer.csproj が Shared/AuthTokenCodec.cs を
+       取り込んでいるのと同じ方式）。 -->
+  <ItemGroup>
+    <Compile Include="..\GatewayServer\PartyService.cs" Link="GatewayServer\PartyService.cs" />
+    <Compile Include="..\GatewayServer\ChatService.cs" Link="GatewayServer\ChatService.cs" />
+    <Compile Include="..\GatewayServer\IChatRateLimitStore.cs" Link="GatewayServer\IChatRateLimitStore.cs" />
+    <Compile Include="..\GatewayServer\PlayerVitalsService.cs" Link="GatewayServer\PlayerVitalsService.cs" />
+    <Compile Include="..\GatewayServer\SkillExecutionCoordinator.cs" Link="GatewayServer\SkillExecutionCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GatewayTransferSkillHandoffCoordinator.cs" Link="GatewayServer\GatewayTransferSkillHandoffCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GatewayTransferPlacementCoordinator.cs" Link="GatewayServer\GatewayTransferPlacementCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GuildService.cs" Link="GatewayServer\GuildService.cs" />
+    <Compile Include="..\GatewayServer\GuildDefaultName.cs" Link="GatewayServer\GuildDefaultName.cs" />
+    <Compile Include="..\GatewayServer\GuildProgressGate.cs" Link="GatewayServer\GuildProgressGate.cs" />
+    <Compile Include="..\GatewayServer\InitialZoneSelection.cs" Link="GatewayServer\InitialZoneSelection.cs" />
+    <Compile Include="..\GatewayServer\ZoneAdjacency.cs" Link="GatewayServer\ZoneAdjacency.cs" />
+    <Compile Include="..\GatewayServer\GatewayState.cs" Link="GatewayServer\GatewayState.cs" />
+    <Compile Include="..\GatewayServer\ISessionDirectory.cs" Link="GatewayServer\ISessionDirectory.cs" />
+    <Compile Include="..\GatewayServer\ISessionOwnershipStore.cs" Link="GatewayServer\ISessionOwnershipStore.cs" />
+    <Compile Include="..\GatewayServer\GatewayIdentity.cs" Link="GatewayServer\GatewayIdentity.cs" />
+    <Compile Include="..\GatewayServer\GatewayEntityIdGenerator.cs" Link="GatewayServer\GatewayEntityIdGenerator.cs" />
+    <Compile Include="..\GatewayServer\GatewayComposition.cs" Link="GatewayServer\GatewayComposition.cs" />
+    <Compile Include="..\GatewayServer\StoreConcurrency.cs" Link="GatewayServer\StoreConcurrency.cs" />
+    <Compile Include="..\GatewayServer\IPartyStore.cs" Link="GatewayServer\IPartyStore.cs" />
+    <Compile Include="..\GatewayServer\IGuildStore.cs" Link="GatewayServer\IGuildStore.cs" />
+    <Compile Include="..\GatewayServer\GatewaySecurityOptions.cs" Link="GatewayServer\GatewaySecurityOptions.cs" />
+    <Compile Include="..\GatewayServer\AdminAuthorization.cs" Link="GatewayServer\AdminAuthorization.cs" />
+    <Compile Include="..\GatewayServer\AdminWorldStore.cs" Link="GatewayServer\AdminWorldStore.cs" />
+    <Compile Include="..\..\Shared\AuthTokenCodec.cs" Link="Shared\AuthTokenCodec.cs" />
+    <Compile Include="..\..\Shared\StructuredEventLog.cs" Link="Shared\StructuredEventLog.cs" />
+    <Compile Include="..\..\Shared\WindowsTimerResolution.cs" Link="Shared\WindowsTimerResolution.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Metrics\ZoneServerMetrics.cs" Link="Metrics\ZoneServerMetrics.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Metrics\ZoneSourceRetirementDiagnostics.cs" Link="Metrics\ZoneSourceRetirementDiagnostics.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Metrics\ZoneFramePhase.cs" Link="Metrics\ZoneFramePhase.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Metrics\ZoneFrameSpan.cs" Link="Metrics\ZoneFrameSpan.cs" />
+    <!-- ZoneServerMetrics が -framePhaseDetail を読むために要る。引数の解釈を分岐させないため Unity 側と同じ実装をそのまま使う。 -->
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\LaunchArgs.cs" Link="Shared\LaunchArgs.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\BoundedEventChannelPolicy.cs" Link="Shared\BoundedEventChannelPolicy.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\LifecycleRecoveryWireProtocol.cs" Link="Shared\LifecycleRecoveryWireProtocol.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\ZoneCoordinateFrame.cs" Link="Shared\ZoneCoordinateFrame.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Admin\AdminContracts.cs" Link="Shared\AdminContracts.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Packets\MovementPackets.cs" Link="Shared\MovementPackets.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Packets\CombatPackets.cs" Link="Shared\CombatPackets.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Admin\AdminPackets.cs" Link="Shared\AdminPackets.cs" />
+    <Compile Include="..\GatewayServer\NetChannels.cs" Link="GatewayServer\NetChannels.cs" />
+    <Compile Include="..\GatewayServer\GatewayNetManagerFactory.cs" Link="GatewayServer\GatewayNetManagerFactory.cs" />
+    <Compile Include="..\GatewayServer\PeerReferenceComparer.cs" Link="GatewayServer\PeerReferenceComparer.cs" />
+    <Compile Include="..\GatewayServer\GatewayMetrics.cs" Link="GatewayServer\GatewayMetrics.cs" />
+    <Compile Include="..\GatewayServer\RecoveryPolicy.cs" Link="GatewayServer\RecoveryPolicy.cs" />
+    <Compile Include="..\GatewayServer\GatewayControlPackets.cs" Link="GatewayServer\GatewayControlPackets.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Client\Scripts\ClientProgressCommandState.cs" Link="Client\ClientProgressCommandState.cs" />
+    <Compile Include="..\GatewayServer\AdventureOperationPermitAuthority.cs" Link="GatewayServer\AdventureOperationPermitAuthority.cs" />
+    <Compile Include="..\GatewayServer\AdventureRemoteCommandMapper.cs" Link="GatewayServer\AdventureRemoteCommandMapper.cs" />
+    <Compile Include="..\GatewayServer\AdventureRecoveryCoordinator.cs" Link="GatewayServer\AdventureRecoveryCoordinator.cs" />
+    <Compile Include="..\GatewayServer\DevelopmentScenarioCommandGate.cs" Link="GatewayServer\DevelopmentScenarioCommandGate.cs" />
+    <Compile Include="..\GatewayServer\DevelopmentProgressProbe.cs" Link="GatewayServer\DevelopmentProgressProbe.cs" />
+    <Compile Include="..\GatewayServer\RedisRealtime.cs" Link="GatewayServer\RedisRealtime.cs" />
+    <Compile Include="..\GatewayServer\PartyRealtime.cs" Link="GatewayServer\PartyRealtime.cs" />
+    <Compile Include="..\GatewayServer\GuildRealtime.cs" Link="GatewayServer\GuildRealtime.cs" />
+    <Compile Include="..\GatewayServer\GuildRealtimeCoordination.cs" Link="GatewayServer\GuildRealtimeCoordination.cs" />
+    <Compile Include="..\GatewayServer\IGuildInviteStore.cs" Link="GatewayServer\IGuildInviteStore.cs" />
+    <Compile Include="..\GatewayServer\RedisGuildInviteStore.cs" Link="GatewayServer\RedisGuildInviteStore.cs" />
+    <Compile Include="..\GatewayServer\TargetedForwarding.cs" Link="GatewayServer\TargetedForwarding.cs" />
+    <Compile Include="..\GatewayServer\RedisGhostTopology.cs" Link="GatewayServer\RedisGhostTopology.cs" />
+    <Compile Include="..\GatewayServer\GhostRelayRouter.cs" Link="GatewayServer\GhostRelayRouter.cs" />
+    <Compile Include="..\GatewayServer\GatewayGhostTopologyCoordinator.cs" Link="GatewayServer\GatewayGhostTopologyCoordinator.cs" />
+    <Compile Include="..\GatewayServer\GuildCandidatePresenceCache.cs" Link="GatewayServer\GuildCandidatePresenceCache.cs" />
+    <Compile Include="..\GatewayServer\DeferredEffectBuffer.cs" Link="GatewayServer\DeferredEffectBuffer.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Server\Scripts\GuardianKillOutbox.cs" Link="Zone\GuardianKillOutbox.cs" />
+  </ItemGroup>
+
+  <!-- AuthServer 側も同じ理由（Exe + ASP.NET Core / gRPC 依存）でプロジェクト参照せず、
+       ネットワークに触れない設定・レート制限・監査ログのロジックだけをリンクして検証する。 -->
+  <ItemGroup>
+    <Compile Include="..\AuthServer\AuthServerOptions.cs" Link="AuthServer\AuthServerOptions.cs" />
+    <Compile Include="..\AuthServer\AuthProxyTrust.cs" Link="AuthServer\AuthProxyTrust.cs" />
+    <Compile Include="..\AuthServer\AuthRateLimitKeys.cs" Link="AuthServer\AuthRateLimitKeys.cs" />
+    <Compile Include="..\AuthServer\LoginRateLimiter.cs" Link="AuthServer\LoginRateLimiter.cs" />
+    <Compile Include="..\AuthServer\AuthEventLog.cs" Link="AuthServer\AuthEventLog.cs" />
+    <Compile Include="..\AuthServer\AuthTokenValidation.cs" Link="AuthServer\AuthTokenValidation.cs" />
+  </ItemGroup>
+
+  <!-- 実際に配布されるカタログ（ガント48番 / item-inventory-system-spec）をそのまま検証対象にする。 -->
+  <ItemGroup>
+    <Content Include="..\GatewayServer\quests.json" Link="quests.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\GatewayServer\items.json" Link="items.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\GatewayServer\skills.json" Link="skills.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- LoadTest の測定窓・SLO 判定ロジック（レビュー指摘の再発防止用テスト対象）。
+       LoadBot 等の実ネットワーク依存部分は含めず、純粋な計算ロジックだけをリンクする。 -->
+  <ItemGroup>
+    <Compile Include="..\LoadTest\LoadTestMeasurement.cs" Link="LoadTest\LoadTestMeasurement.cs" />
+    <Compile Include="..\LoadTest\LoadBotSchedule.cs" Link="LoadTest\LoadBotSchedule.cs" />
+    <Compile Include="..\LoadTest\GatewayMetricsSnapshot.cs" Link="LoadTest\GatewayMetricsSnapshot.cs" />
+    <Compile Include="..\LoadTest\LoadTestOptions.cs" Link="LoadTest\LoadTestOptions.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+spec:
+  template:
+    spec:
+      # common metrics HTTP drain plus worker and transport teardown.
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsUser: 1654
+        runAsGroup: 1654
+        fsGroup: 1654
+      containers:
+        - name: gateway
+          image: example.invalid/seamless-gateway:replace-before-use
+          securityContext:
+            readOnlyRootFilesystem: true
+          env:
+            - name: SEAMLESS_ADMIN_WORLD_STORE
+              value: /var/lib/seamless/admin-worlds
+          volumeMounts:
+            - name: admin-worlds
+              mountPath: /var/lib/seamless/admin-worlds
+      volumes:
+        - name: admin-worlds
+          persistentVolumeClaim:
+            claimName: replace-gateway-admin-worlds-claim

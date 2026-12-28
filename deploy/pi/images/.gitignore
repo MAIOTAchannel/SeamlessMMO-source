@@ -1,0 +1,2 @@
+# arm64 イメージの tar はビルド生成物のためコミットしない（build-images-arm64.ps1 で再生成）。
+*.tar

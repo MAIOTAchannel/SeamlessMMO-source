@@ -1,0 +1,207 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: seamless-fluent-bit
+  namespace: default
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: seamless-fluent-bit-config
+  namespace: default
+data:
+  parsers.conf: |
+    [PARSER]
+        Name        cri
+        Format      regex
+        Regex       ^(?<time>[^ ]+) (?<stream>stdout|stderr) (?<logtag>[^ ]*) (?<message>.*)$
+        Time_Key    time
+        Time_Format %Y-%m-%dT%H:%M:%S.%L%z
+
+    [PARSER]
+        Name        json_line
+        Format      json
+        Time_Key    ts
+        Time_Format %Y-%m-%dT%H:%M:%S.%LZ
+        Time_Keep   On
+
+  fluent-bit.conf: |
+    [SERVICE]
+        Flush         1
+        Daemon        Off
+        Log_Level     info
+        Parsers_File  /fluent-bit/etc/parsers.conf
+
+    # Exclude_Path: 自分の Pod のログ（seamless-fluent-bit-*）を読み込むと、自分の出力を再び取り込むので除外する。
+    [INPUT]
+        Name              tail
+        Tag               kube.*
+        Path              /var/log/pods/default_*/*/*.log,/var/log/pods/seamless-panel_*/*/*.log
+        Exclude_Path      /var/log/pods/default_seamless-fluent-bit-*/*/*.log
+        Parser            cri
+        Read_From_Head    True
+        DB                /var/fluent-bit/state/flb_pods.db
+        Mem_Buf_Limit     16MB
+        Skip_Long_Lines   On
+        Refresh_Interval  5
+
+    # イベント行（JSON）は元の行（message）を残さず、解析した項目に置き換える（Preserve_Key Off）。
+    # stream / logtag は Reserve_Data On で残す。JSON でない普通のログ行は解析に失敗し、
+    # message を持ったまま次へ流れる（Loki には届く）。
+    [FILTER]
+        Name          parser
+        Match         kube.*
+        Key_Name      message
+        Parser        json_line
+        Reserve_Data  On
+        Preserve_Key  Off
+
+    [FILTER]
+        Name          rewrite_tag
+        Match         kube.*
+        Rule          $eventSchema ^seamless\.v1$ pg.$level true
+        Emitter_Name  re_emitted
+
+    [FILTER]
+        Name          grep
+        Match         pg.normal
+        Regex         eventId ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+
+    [OUTPUT]
+        Name          pgsql
+        Match         pg.normal
+        Host          ${POSTGRES_HOST}
+        Port          ${POSTGRES_PORT}
+        User          gamelog_writer
+        Password      ${GAMELOG_WRITER_PASSWORD}
+        Database      gamelog
+        Table         raw_events
+        Time_Key      ts
+
+    [OUTPUT]
+        Name          loki
+        Match         kube.*
+        Host          ${LOKI_HOST}
+        Port          ${LOKI_PORT}
+        Http_User     ${LOKI_BASIC_USER}
+        Http_Passwd   ${LOKI_BASIC_PASSWORD}
+        Labels        job=seamless-k8s, source=$source, level=$level
+        Retry_Limit   False
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: seamless-fluent-bit
+  namespace: default
+  labels:
+    app: seamless-fluent-bit
+spec:
+  selector:
+    matchLabels:
+      app: seamless-fluent-bit
+  template:
+    metadata:
+      labels:
+        app: seamless-fluent-bit
+    spec:
+      serviceAccountName: seamless-fluent-bit
+      # Fluent Bit の pgsql 出力は起動時に1回だけ接続し、失敗すると以後は何も送らない（Pod は Running のまま）。
+      # gamelog の PostgreSQL は i3 にある（POSTGRES_HOST:POSTGRES_PORT）。i3 の再起動中や LAN の切断中に Pod が起動しても
+      # 送らなくならないよう、つながるまで待つ。
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:16-alpine
+          command: ["sh", "-c", "until pg_isready -h \"$POSTGRES_HOST\" -p \"$POSTGRES_PORT\" -t 2; do sleep 2; done"]
+          env:
+            - name: POSTGRES_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: POSTGRES_HOST
+            - name: POSTGRES_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: POSTGRES_PORT
+      containers:
+        - name: fluent-bit
+          image: fluent/fluent-bit:5.2.0
+          args:
+            - -c
+            - /fluent-bit/etc/custom/fluent-bit.conf
+          env:
+            - name: POSTGRES_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: POSTGRES_HOST
+            - name: POSTGRES_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: POSTGRES_PORT
+            - name: GAMELOG_WRITER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: GAMELOG_WRITER_PASSWORD
+            - name: LOKI_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: LOKI_HOST
+            - name: LOKI_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: LOKI_PORT
+            - name: LOKI_BASIC_USER
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: LOKI_BASIC_USER
+            - name: LOKI_BASIC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: gamelog-secrets
+                  key: LOKI_BASIC_PASSWORD
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
+          volumeMounts:
+            - name: config
+              mountPath: /fluent-bit/etc/custom
+              readOnly: true
+            - name: parsers
+              mountPath: /fluent-bit/etc/parsers.conf
+              subPath: parsers.conf
+              readOnly: true
+            - name: varlogpods
+              mountPath: /var/log/pods
+              readOnly: true
+            - name: varlibcontainers
+              mountPath: /var/lib/docker/containers
+              readOnly: true
+            - name: flbstate
+              mountPath: /var/fluent-bit/state
+      volumes:
+        - name: config
+          configMap:
+            name: seamless-fluent-bit-config
+        - name: parsers
+          configMap:
+            name: seamless-fluent-bit-config
+        - name: varlogpods
+          hostPath:
+            path: /var/log/pods
+        - name: varlibcontainers
+          hostPath:
+            path: /var/lib/docker/containers
+        - name: flbstate
+          hostPath:
+            path: /var/lib/seamless-fluent-bit
+            type: DirectoryOrCreate

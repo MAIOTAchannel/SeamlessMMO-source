@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="settings-page" class="frost-settings">
+        <ui:Label name="settings-title" class="frost-page__title" />
+        <ui:Label name="settings-summary" class="frost-page__sub" />
+        <ui:VisualElement name="settings-categories" class="frost-settings__categories" />
+        <ui:ScrollView name="settings-scroll" class="frost-settings__scroll">
+            <ui:VisualElement name="settings-list" />
+        </ui:ScrollView>
+        <ui:VisualElement name="settings-footer" class="frost-settings__footer frost-paper">
+            <ui:Label name="settings-desc" class="frost-settings__desc" />
+            <ui:VisualElement name="settings-actions" class="frost-settings__actions" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

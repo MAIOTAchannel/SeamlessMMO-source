@@ -1,0 +1,125 @@
+# ローカル構成検証用。実シークレット・DB 接続値・証明書はここへ書かない。
+# docker compose config は deploy/validate-stage6-deployment.ps1 が synthetic child environment
+# だけで実行する。通常の起動では必要な環境変数をシェル等の外部 secret store から渡すこと。
+services:
+  zonemanager:
+    build:
+      context: ../..
+      dockerfile: backend/gateway/ZoneManagerServer/Dockerfile
+    image: seamless-zonemanager
+    environment:
+      ZONE_REGISTRY_STORE: redis
+      ZONE_REGISTRY_REDIS_CONNECTION: ${GATEWAY_REDIS_CONNECTION_STRING:?required}
+      ZONE_REGISTRY_PREFIX: seamless-compose
+      ZONE_OUTBOX_LEASE_ACTIVE_SECRET: ${ZONE_OUTBOX_LEASE_ACTIVE_SECRET:?required}
+      ZONE_OUTBOX_LEASE_RECOVERY_SECRET: ${ZONE_OUTBOX_LEASE_RECOVERY_SECRET:?required}
+      ZONE_OUTBOX_LEASE_VALIDATOR_SECRET: ${ZONE_OUTBOX_LEASE_VALIDATOR_SECRET:?required}
+    ports:
+      - "7060:7060"
+
+  progress:
+    build:
+      context: ../..
+      dockerfile: backend/gateway/ProgressServer/Dockerfile
+    image: seamless-progress
+    environment:
+      PROGRESS_RUNTIME_MODE: canonical
+      PROGRESS_POSTGRES_CONNECTION_STRING: ${PROGRESS_POSTGRES_CONNECTION_STRING:?required}
+      PROGRESS_SERVICE_SECRET: ${PROGRESS_SERVICE_SECRET:?required}
+      PROGRESS_METRICS_HOST: 0.0.0.0
+      ASPNETCORE_Kestrel__Endpoints__Https__Url: https://+:7080
+      ASPNETCORE_Kestrel__Endpoints__Https__Certificate__Path: /run/seamless-progress-tls/tls.crt
+      ASPNETCORE_Kestrel__Endpoints__Https__Certificate__KeyPath: /run/seamless-progress-tls/tls.key
+    expose:
+      - "7080"
+    ports:
+      - "127.0.0.1::9185"
+    volumes:
+      - type: bind
+        source: ${PROGRESS_TLS_DIRECTORY:?required}
+        target: /run/seamless-progress-tls
+        read_only: true
+
+  auth:
+    build:
+      context: ../..
+      dockerfile: backend/gateway/AuthServer/Dockerfile
+    image: seamless-auth
+    environment:
+      AUTH_ENVIRONMENT: Development
+      AUTH_TOKEN_SECRET: ${AUTH_TOKEN_SECRET:?required}
+    ports:
+      - "127.0.0.1:7070:7070"
+    volumes:
+      - auth-data:/data
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: backend/gateway/GatewayServer/Dockerfile
+    image: seamless-gateway
+    environment:
+      ZONEMANAGER_ADDRESS: http://zonemanager:7060
+      GATEWAY_ENVIRONMENT: Production
+      AUTH_TOKEN_SECRET: ${AUTH_TOKEN_SECRET:?required}
+      GATEWAY_SERVER_SECRET: ${GATEWAY_SERVER_SECRET:?required}
+      GATEWAY_CONNECTION_KEY: ${GATEWAY_CONNECTION_KEY:?required}
+      GATEWAY_PROGRESS_MODE: remote
+      PROGRESS_SERVICE_ADDRESS: https://progress:7080/
+      PROGRESS_SERVICE_SECRET: ${PROGRESS_SERVICE_SECRET:?required}
+      GATEWAY_REALTIME_STORE: redis
+      GATEWAY_REDIS_CONNECTION_STRING: ${GATEWAY_REDIS_CONNECTION_STRING:?required}
+      GATEWAY_REDIS_PREFIX: seamless-compose
+      ZONE_OUTBOX_LEASE_VALIDATOR_SECRET: ${ZONE_OUTBOX_LEASE_VALIDATOR_SECRET:?required}
+      ZONE_TRANSFER_HANDOFF_SECRET: ${ZONE_TRANSFER_HANDOFF_SECRET:?required}
+      SKILL_CATALOG_PATH: /run/seamless-skill-catalog/skills.json
+      ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS: ${ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS:?required}
+      GATEWAY_MAX_REGISTERED_ZONES: ${GATEWAY_MAX_REGISTERED_ZONES:?required}
+      SSL_CERT_FILE: /run/seamless-progress-ca/ca.crt
+    ports:
+      - "9050:9050/udp"
+      # Per-container scrape endpoints remain on the developer machine loopback.
+      - "127.0.0.1::9184"
+    volumes:
+      - type: bind
+        source: ${PROGRESS_CA_FILE:?required}
+        target: /run/seamless-progress-ca/ca.crt
+        read_only: true
+      - type: bind
+        source: ../../backend/gateway/GatewayServer/skills.json
+        target: /run/seamless-skill-catalog/skills.json
+        read_only: true
+    depends_on:
+      - zonemanager
+      - progress
+      - auth
+
+  zoneserver:
+    profiles: ["zoneserver"]
+    build:
+      context: ../../unity/Builds/LinuxServer
+      dockerfile: ../../../deploy/docker/zoneserver.Dockerfile
+      args:
+        SCENE: TestScene
+    image: seamless-zoneserver
+    environment:
+      ZONEMANAGER_ADDRESS: http://zonemanager:7060
+      GATEWAY_SERVER_SECRET: ${GATEWAY_SERVER_SECRET:?required}
+      GATEWAY_CONNECTION_KEY: ${GATEWAY_CONNECTION_KEY:?required}
+      ZONE_OUTBOX_LEASE_ACTIVE_CREDENTIAL: ${ZONE_OUTBOX_LEASE_ACTIVE_SECRET:?required}
+      ZONE_OUTBOX_LEASE_RECOVERY_CREDENTIAL: ${ZONE_OUTBOX_LEASE_RECOVERY_SECRET:?required}
+      ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS: ${ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS:?required}
+      ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS: ${ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS:-4}
+      ZONE_TRANSFER_HANDOFF_SECRET: ${ZONE_TRANSFER_HANDOFF_SECRET:?required}
+      SKILL_CATALOG_PATH: /run/seamless-skill-catalog/skills.json
+    volumes:
+      - type: bind
+        source: ../../backend/gateway/GatewayServer/skills.json
+        target: /run/seamless-skill-catalog/skills.json
+        read_only: true
+    command: ["-zoneName", "Zone_Default", "-zonePort", "10000", "-zoneIntId", "1"]
+    depends_on:
+      - zonemanager
+
+volumes:
+  auth-data:

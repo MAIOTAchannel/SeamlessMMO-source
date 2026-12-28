@@ -1,0 +1,192 @@
+[
+  {
+    "name": "no secret",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {},
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "malformed",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "wrong type",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": true,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "overflow",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "empty",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {}
+  },
+  {
+    "name": "trimmed key required",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original\u00a0",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "unknown member",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "Additional": true
+    }
+  },
+  {
+    "name": "not found",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "root fixture",
+    "sql": "INSERT INTO trade_proof.player_root(user_id) VALUES ('lc-completion')"
+  },
+  {
+    "name": "completed receipt",
+    "sql": "INSERT INTO trade_proof.player_lifecycle_recovery_completion VALUES ('lc-completion','00000000-0000-4000-8000-000000000001','original',repeat('a',64),2,repeat('b',64),'Completed','2026-01-01Z')"
+  },
+  {
+    "name": "completed",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "replay",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "wrong generation",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 1,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "corrupt scalar type",
+    "sql": "ALTER TABLE trade_proof.player_lifecycle_recovery_completion DROP CONSTRAINT player_lifecycle_recovery_completion_confirmed_generation_check; ALTER TABLE trade_proof.player_lifecycle_recovery_completion ALTER COLUMN confirmed_generation TYPE text USING confirmed_generation::text;"
+  },
+  {
+    "name": "completion schema fault",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  }
+]

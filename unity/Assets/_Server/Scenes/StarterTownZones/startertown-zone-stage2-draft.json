@@ -1,0 +1,392 @@
+{
+    "schemaVersion": 1,
+    "stage": "stage2-draft",
+    "status": "draft",
+    "launchEnabled": false,
+    "runtimeEnabled": false,
+    "colliderHaloStatus": "provisional-unvalidated",
+    "commonClientScene": "Assets/_Client/Scenes/StarterTown/StarterTown.unity",
+    "sourceClientSceneSha256": "a947e239032f8b93461a98428eb49df96b35dff6718b98754a07f628826e658f",
+    "sourceLegacyServerSceneSha256": "013db1630e9ddbb3bde1b7b1165130b86e30b23473e6b77c56c8f9121d91315a",
+    "sourceEnemyLayoutSha256": "143790a1c47237747face49d1c76cc32651afa1974dbfaa49af6c0f81a56afa8",
+    "zones": [
+        {
+            "zoneName": "StarterTown",
+            "zoneIntId": 21,
+            "minX": -255.0,
+            "maxX": -10.0,
+            "minZ": -100.0,
+            "maxZ": 650.0,
+            "origin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "safeSpawnPosition": {
+                "x": -34.0,
+                "y": 15.190308570861817,
+                "z": 33.0
+            },
+            "serverScene": "Assets/_Server/Scenes/StarterTownZones/StarterTownCore.unity",
+            "neighbors": [
+                "StarterTownEast",
+                "StarterTownSouth",
+                "StarterTownWest"
+            ]
+        },
+        {
+            "zoneName": "StarterTownWest",
+            "zoneIntId": 22,
+            "minX": -550.0,
+            "maxX": -255.0,
+            "minZ": -600.0,
+            "maxZ": 650.0,
+            "origin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "safeSpawnPosition": {
+                "x": -295.0,
+                "y": 32.76586151123047,
+                "z": 90.0
+            },
+            "serverScene": "Assets/_Server/Scenes/StarterTownZones/StarterTownWest.unity",
+            "neighbors": [
+                "StarterTown",
+                "StarterTownSouth"
+            ]
+        },
+        {
+            "zoneName": "StarterTownEast",
+            "zoneIntId": 23,
+            "minX": -10.0,
+            "maxX": 550.0,
+            "minZ": -600.0,
+            "maxZ": 650.0,
+            "origin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "safeSpawnPosition": {
+                "x": 15.0,
+                "y": 16.027650833129884,
+                "z": 35.0
+            },
+            "serverScene": "Assets/_Server/Scenes/StarterTownZones/StarterTownEast.unity",
+            "neighbors": [
+                "StarterTown",
+                "StarterTownSouth"
+            ]
+        },
+        {
+            "zoneName": "StarterTownSouth",
+            "zoneIntId": 24,
+            "minX": -255.0,
+            "maxX": -10.0,
+            "minZ": -600.0,
+            "maxZ": -100.0,
+            "origin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "safeSpawnPosition": {
+                "x": -25.0,
+                "y": 19.00969886779785,
+                "z": -170.0
+            },
+            "serverScene": "Assets/_Server/Scenes/StarterTownZones/StarterTownSouth.unity",
+            "neighbors": [
+                "StarterTown",
+                "StarterTownEast",
+                "StarterTownWest"
+            ]
+        }
+    ],
+    "gatheringPoints": [
+        {
+            "draftNodeId": "startertown-stage2-crystal-vein-01",
+            "legacyGenericNodeId": "crystal-vein",
+            "materialId": "material_crystal",
+            "sourceObjectName": "WorldGatherCrystal",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -208.0,
+                "y": 23.87657928466797,
+                "z": 169.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "41_Gathering_Points_20260929/WorldGatherCrystal"
+        },
+        {
+            "draftNodeId": "startertown-stage2-fiber-bush-01",
+            "legacyGenericNodeId": "fiber-bush",
+            "materialId": "material_fiber",
+            "sourceObjectName": "WorldGatherFiber",
+            "ownerZoneName": "StarterTownEast",
+            "ownerZoneIntId": 23,
+            "worldPosition": {
+                "x": 45.0,
+                "y": 13.553570747375489,
+                "z": 48.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "41_Gathering_Points_20260929/WorldGatherFiber"
+        },
+        {
+            "draftNodeId": "startertown-stage2-herb-patch-01",
+            "legacyGenericNodeId": "herb-patch",
+            "materialId": "material_herb",
+            "sourceObjectName": "WorldGatherHerb",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -20.0,
+                "y": 17.527725219726564,
+                "z": 13.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "41_Gathering_Points_20260929/WorldGatherHerb"
+        },
+        {
+            "draftNodeId": "startertown-stage2-iron-vein-01",
+            "legacyGenericNodeId": "iron-vein",
+            "materialId": "material_iron_ore",
+            "sourceObjectName": "WorldGatherIronOre",
+            "ownerZoneName": "StarterTownWest",
+            "ownerZoneIntId": 22,
+            "worldPosition": {
+                "x": -272.0,
+                "y": 21.889074325561525,
+                "z": -8.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "41_Gathering_Points_20260929/WorldGatherIronOre"
+        },
+        {
+            "draftNodeId": "startertown-stage2-forest-tree-01",
+            "legacyGenericNodeId": "forest-tree",
+            "materialId": "material_wood",
+            "sourceObjectName": "WorldGatherWood",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -20.0,
+                "y": 16.28513526916504,
+                "z": 41.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "41_Gathering_Points_20260929/WorldGatherWood"
+        },
+        {
+            "draftNodeId": "startertown-stage2-crystal-vein-02",
+            "legacyGenericNodeId": "crystal-vein",
+            "materialId": "material_crystal",
+            "sourceObjectName": "WorldGatherCrystal",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -244.0,
+                "y": 18.981136322021486,
+                "z": -14.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Crystal_02_SouthwestRocks/WorldGatherCrystal"
+        },
+        {
+            "draftNodeId": "startertown-stage2-crystal-vein-03",
+            "legacyGenericNodeId": "crystal-vein",
+            "materialId": "material_crystal",
+            "sourceObjectName": "WorldGatherCrystal",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -122.0,
+                "y": 33.04866409301758,
+                "z": 269.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Crystal_03_NorthRocks/WorldGatherCrystal"
+        },
+        {
+            "draftNodeId": "startertown-stage2-fiber-bush-02",
+            "legacyGenericNodeId": "fiber-bush",
+            "materialId": "material_fiber",
+            "sourceObjectName": "WorldGatherFiber",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -65.0,
+                "y": 12.74464225769043,
+                "z": -50.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Fiber_02_SouthRoad/WorldGatherFiber"
+        },
+        {
+            "draftNodeId": "startertown-stage2-fiber-bush-03",
+            "legacyGenericNodeId": "fiber-bush",
+            "materialId": "material_fiber",
+            "sourceObjectName": "WorldGatherFiber",
+            "ownerZoneName": "StarterTownEast",
+            "ownerZoneIntId": 23,
+            "worldPosition": {
+                "x": 136.0,
+                "y": 14.890849113464356,
+                "z": 45.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Fiber_03_EastBridge/WorldGatherFiber"
+        },
+        {
+            "draftNodeId": "startertown-stage2-herb-patch-02",
+            "legacyGenericNodeId": "herb-patch",
+            "materialId": "material_herb",
+            "sourceObjectName": "WorldGatherHerb",
+            "ownerZoneName": "StarterTownEast",
+            "ownerZoneIntId": 23,
+            "worldPosition": {
+                "x": 19.0,
+                "y": 15.608031272888184,
+                "z": 20.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Herb_02_EastRoad/WorldGatherHerb"
+        },
+        {
+            "draftNodeId": "startertown-stage2-herb-patch-03",
+            "legacyGenericNodeId": "herb-patch",
+            "materialId": "material_herb",
+            "sourceObjectName": "WorldGatherHerb",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -159.0,
+                "y": 14.331704139709473,
+                "z": -65.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Herb_03_SouthBank/WorldGatherHerb"
+        },
+        {
+            "draftNodeId": "startertown-stage2-iron-vein-02",
+            "legacyGenericNodeId": "iron-vein",
+            "materialId": "material_iron_ore",
+            "sourceObjectName": "WorldGatherIronOre",
+            "ownerZoneName": "StarterTownWest",
+            "ownerZoneIntId": 22,
+            "worldPosition": {
+                "x": -301.0,
+                "y": 26.18280029296875,
+                "z": 4.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Iron_02_WestCliff/WorldGatherIronOre"
+        },
+        {
+            "draftNodeId": "startertown-stage2-iron-vein-03",
+            "legacyGenericNodeId": "iron-vein",
+            "materialId": "material_iron_ore",
+            "sourceObjectName": "WorldGatherIronOre",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -217.0,
+                "y": 21.65283203125,
+                "z": 162.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Iron_03_NorthwestRocks/WorldGatherIronOre"
+        },
+        {
+            "draftNodeId": "startertown-stage2-forest-tree-02",
+            "legacyGenericNodeId": "forest-tree",
+            "materialId": "material_wood",
+            "sourceObjectName": "WorldGatherWood",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -243.0,
+                "y": 24.708789825439454,
+                "z": 39.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Wood_02_WestGate/WorldGatherWood"
+        },
+        {
+            "draftNodeId": "startertown-stage2-forest-tree-03",
+            "legacyGenericNodeId": "forest-tree",
+            "materialId": "material_wood",
+            "sourceObjectName": "WorldGatherWood",
+            "ownerZoneName": "StarterTown",
+            "ownerZoneIntId": 21,
+            "worldPosition": {
+                "x": -139.0,
+                "y": 30.815006256103517,
+                "z": 184.0
+            },
+            "interactionRadiusMeters": 4.0,
+            "hierarchyPath": "42_Gathering_Expansion_20260929/Wood_03_NorthTrail/WorldGatherWood"
+        }
+    ],
+    "townServicePoints": [
+        {
+            "serviceKind": "Crafting",
+            "japaneseLabel": "作業台で製作",
+            "ownerZoneName": "StarterTown",
+            "worldPosition": {
+                "x": -61.70000076293945,
+                "y": 18.88951873779297,
+                "z": 58.400001525878909
+            },
+            "hierarchyPath": "27_HillsideTown_Imported/Props/Cartwright_Workbench"
+        },
+        {
+            "serviceKind": "Quest",
+            "japaneseLabel": "依頼掲示板",
+            "ownerZoneName": "StarterTown",
+            "worldPosition": {
+                "x": -104.06587982177735,
+                "y": 18.48982810974121,
+                "z": 27.962018966674806
+            },
+            "hierarchyPath": "27_HillsideTown_Imported/Role_Dressing_20260928/Market_Community_Edge/Role_Market_Noticeboard"
+        },
+        {
+            "serviceKind": "Guild",
+            "japaneseLabel": "ギルド受付",
+            "ownerZoneName": "StarterTown",
+            "worldPosition": {
+                "x": -123.30000305175781,
+                "y": 26.315380096435548,
+                "z": 107.5
+            },
+            "hierarchyPath": "43_Town_Services_20260929/Guild_Receptionist"
+        },
+        {
+            "serviceKind": "Quest",
+            "japaneseLabel": "依頼受付",
+            "ownerZoneName": "StarterTown",
+            "worldPosition": {
+                "x": -104.0,
+                "y": 18.52669906616211,
+                "z": 31.299999237060548
+            },
+            "hierarchyPath": "43_Town_Services_20260929/Quest_Receptionist"
+        },
+        {
+            "serviceKind": "Shop",
+            "japaneseLabel": "商人と取引",
+            "ownerZoneName": "StarterTown",
+            "worldPosition": {
+                "x": -132.96580505371095,
+                "y": 18.527942657470704,
+                "z": 38.09396743774414
+            },
+            "hierarchyPath": "Town_Ambient_Residents_20260929/Cloth_Merchant"
+        }
+    ]
+}

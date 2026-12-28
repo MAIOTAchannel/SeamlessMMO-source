@@ -1,0 +1,237 @@
+# Remote Progress Gateway の Deployment / Service。Gateway は進行データや DB 接続を持たない。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels:
+    app: seamless-gateway
+spec:
+  # base は 1 Pod 構成。remote outbox Zone は現在認証済み Gateway transport を、再接続時の
+  # 重複を含む Zone 側の P 上限まで保持する。P を増やすだけでは multi-Gateway の routing / owner
+  # topology を構成しないため、2 Pod 以上は Zone の担当範囲と ownership を明示して検証する。
+  # session ownership は Redis の lease、
+  # 進行は Progress が持つので Gateway 自体は無状態。
+  replicas: 1
+  # 更新中も旧 Pod と新 Pod を同時稼働させず、Zone の接続権威が競合するのを防ぐ。
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: seamless-gateway
+  template:
+    metadata:
+      labels:
+        app: seamless-gateway
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: gateway
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          image: ghcr.io/maiotachannel/seamless-gateway:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            # 短い名前だと Pod の resolver が search domain と AAAA を順に試し、Pi では 1 呼び出しが
+            # Gateway の 2 秒 deadline を超えて topology refresh が失敗し続けた（2026-09-16）。FQDN で 1 回解決にする。
+            - name: ZONEMANAGER_ADDRESS
+              value: http://zonemanager.default.svc.cluster.local:7060
+            - name: GATEWAY_UDP_PORT
+              value: "9050"
+            - name: GATEWAY_ZONE_UDP_PORT
+              value: "9051"
+            - name: GATEWAY_ENVIRONMENT
+              value: Production
+            - name: AUTH_TOKEN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secret
+                  key: AUTH_TOKEN_SECRET
+            - name: GATEWAY_SERVER_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secret
+                  key: GATEWAY_SERVER_SECRET
+            - name: GATEWAY_CONNECTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secret
+                  key: GATEWAY_CONNECTION_KEY
+            - name: GATEWAY_PROGRESS_MODE
+              value: remote
+            - name: PROGRESS_SERVICE_ADDRESS
+              value: https://progress:7080/
+            - name: PROGRESS_SERVICE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: progress-secret
+                  key: PROGRESS_SERVICE_SECRET
+            - name: GATEWAY_REALTIME_STORE
+              value: redis
+            - name: GATEWAY_REDIS_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-realtime-secret
+                  key: REDIS_CONNECTION_STRING
+            - name: GATEWAY_REDIS_PREFIX
+              value: seamless-gateway
+            # Pod UID は replica ごとに一意で、再作成時にも古い owner と区別できる。
+            - name: GATEWAY_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            # ゲームログの serverId に使う。GATEWAY_ID の UID では Pod を読み取れないため。
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            # ゴースト中継の経路。redis（既定）または direct。direct は Redis Stream を通さず同じ Gateway の
+            # Zone へ直接送るため、Gateway が必ず 1 Pod の構成専用。replicas が 2 以上のときに使ってはならない。
+            - name: GATEWAY_GHOST_TRANSPORT
+              value: redis
+            # 将来の Zone outbox validator adapter が参照する read-only credential。
+            # Gateway は active / recovery credential を一切受け取らない。
+            - name: ZONE_OUTBOX_LEASE_VALIDATOR_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: zone-outbox-lease-secret
+                  key: VALIDATOR_SECRET
+            - name: ZONE_TRANSFER_HANDOFF_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: zone-transfer-handoff-secret
+                  key: ZONE_TRANSFER_HANDOFF_SECRET
+            - name: SKILL_CATALOG_PATH
+              value: /run/seamless-skill-catalog/skills.json
+            - name: ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-network-capacity
+                  key: ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS
+            - name: GATEWAY_MAX_REGISTERED_ZONES
+              valueFrom:
+                configMapKeyRef:
+                  name: event-network-capacity
+                  key: GATEWAY_MAX_REGISTERED_ZONES
+            # Progress への期限は 3 つあり、変数も 3 つある。どれも 1〜30 の整数で、それ以外は起動失敗になる。
+            # 実際に使う値は、起動ログの「Gateway progress timeouts: clientQueue=.. clientRequest=.. coordinatorQueue=..」で確かめられる。
+            #
+            # 1. 利用者ごとの待ち（同じ利用者の前の要求が終わるのを待つ上限。RemoteProgressCoordinator）。
+            #    既定 1 秒は Pi + SD カード構成では短すぎる（A4 2026-11-09 実測）。15 秒へ引き上げ。
+            - name: GATEWAY_PROGRESS_QUEUE_TIMEOUT_SECONDS
+              value: "15"
+            # 2. 1 回の要求の期限（NormalProgressClient。既定 3 秒）。8 秒。
+            #    Pi で記録のある Progress の応答（3〜5 秒）より長く、枠の待ち 1 秒と合わせて 9 秒で
+            #    クライアントのハンドシェイクの 10 秒と入場の所有権の lease の 15 秒に収まる値。
+            #    （2026-11-10 に 15 を設定したが、読むコードがなく、2026-11 の T26 の修正まで 3 秒のままだった。）
+            - name: GATEWAY_PROGRESS_REQUEST_TIMEOUT_SECONDS
+              value: "8"
+            # 3. 前景要求の Progress 同時数の枠を待つ上限は 1 秒（1s + 8s = 9s < 10s）。
+            #    背景 invalidation poll は別枠で 5 秒ごとに行い、枠待ち上限を 4 秒とする。
+            - name: GATEWAY_PROGRESS_CLIENT_QUEUE_TIMEOUT_SECONDS
+              value: "1"
+            - name: GATEWAY_PROGRESS_POLL_CLIENT_QUEUE_TIMEOUT_SECONDS
+              value: "4"
+            - name: GATEWAY_PROGRESS_POLL_INTERVAL_SECONDS
+              value: "5"
+            # Progress への同時要求数。前景要求は 4〜128、背景 poll は 1〜64（値は C++ Gateway の既定と同じ）。
+            - name: GATEWAY_PROGRESS_HTTP_CONCURRENCY
+              value: "16"
+            - name: GATEWAY_PROGRESS_POLL_HTTP_CONCURRENCY
+              value: "8"
+            # SSL_CERT_DIR は設定しない。既存のシステム trust store を維持したまま、Progress CA を追加する。
+            - name: SSL_CERT_FILE
+              value: /run/seamless-progress-ca/ca.crt
+          ports:
+            - containerPort: 9050
+              protocol: UDP
+            - containerPort: 9051
+              protocol: UDP
+            - containerPort: 9184
+              protocol: TCP
+              name: metrics
+          livenessProbe:
+            httpGet:
+              path: /metrics
+              port: 9184
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 9184
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: progress-ca
+              mountPath: /run/seamless-progress-ca
+              readOnly: true
+            - name: skill-catalog
+              mountPath: /run/seamless-skill-catalog
+              readOnly: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        - name: progress-ca
+          configMap:
+            name: progress-ca
+            items:
+              - key: ca.crt
+                path: ca.crt
+        - name: skill-catalog
+          configMap:
+            name: skill-catalog
+            items:
+              - key: skills.json
+                path: skills.json
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels:
+    app: seamless-gateway
+spec:
+  type: LoadBalancer
+  # replicas を 2 以上にしたとき、同じクライアント（同じ送信元 IP）の UDP フローを同じ Pod へ固定する。
+  # Gateway のセッション所有権は Redis の lease が持つが、途中で別 Pod へ流れると lease 期限まで
+  # 再接続できないため、振り分けは可能な限り安定させる。replicas: 1 では影響しない。
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
+  selector:
+    app: seamless-gateway
+  ports:
+    - name: game
+      port: 9050
+      targetPort: 9050
+      protocol: UDP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway-metrics
+  labels:
+    app: seamless-gateway
+spec:
+  type: ClusterIP
+  selector:
+    app: seamless-gateway
+  ports:
+    - name: metrics
+      port: 9184
+      targetPort: 9184
+      protocol: TCP

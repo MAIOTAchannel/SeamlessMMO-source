@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: seamless-panel
+  labels:
+    kubernetes.io/metadata.name: seamless-panel

@@ -1,0 +1,5 @@
+**
+!tools/control-panel/*.js
+!tools/control-panel/public/**
+tools/control-panel/*.test.js
+tools/control-panel/tests/**

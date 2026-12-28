@@ -1,0 +1,14 @@
+{
+  "skills": [
+    { "id": "skill_power_strike", "name": "強撃", "description": "前方単体へ攻撃力の175%ダメージを与える近接攻撃。", "requiredLevel": 1, "pointCost": 0, "treeRow": 0, "treeColumn": 1, "cooldownSeconds": 5, "effectKind": "PowerStrike", "powerMultiplier": 1.75, "range": 3.0, "halfAngleDeg": 65.0 },
+    { "id": "skill_guard", "name": "防御姿勢", "description": "5秒間、受ける確定ダメージを50%軽減する。", "requiredLevel": 1, "pointCost": 0, "treeRow": 0, "treeColumn": 3, "cooldownSeconds": 10, "effectKind": "Guard", "durationSeconds": 5.0, "valuePercent": 0.50 },
+    { "id": "skill_heal", "name": "治癒", "description": "最大HPの35%を即座に回復する。", "requiredLevel": 1, "pointCost": 0, "treeRow": 0, "treeColumn": 5, "cooldownSeconds": 20, "effectKind": "Heal", "valuePercent": 0.35 },
+    { "id": "skill_cleave", "name": "薙ぎ払い", "description": "前方広範囲の敵すべてへ攻撃力の100%ダメージを与える。", "requiredLevel": 2, "pointCost": 1, "parentSkillId": "skill_power_strike", "treeRow": 1, "treeColumn": 1, "cooldownSeconds": 8, "effectKind": "Cleave", "powerMultiplier": 1.0, "range": 3.5, "halfAngleDeg": 120.0 },
+    { "id": "skill_berserk", "name": "奮起", "description": "8秒間、通常攻撃とスキルの与ダメージを150%にする。", "requiredLevel": 4, "pointCost": 1, "parentSkillId": "skill_cleave", "treeRow": 2, "treeColumn": 1, "cooldownSeconds": 15, "effectKind": "Berserk", "durationSeconds": 8.0, "valuePercent": 1.50 },
+    { "id": "skill_counter", "name": "反撃", "description": "2秒間の構え。次の敵対ダメージを1回だけ無効化し、攻撃力相当を反射する。", "requiredLevel": 3, "pointCost": 1, "parentSkillId": "skill_guard", "treeRow": 1, "treeColumn": 3, "cooldownSeconds": 9, "effectKind": "Counter", "durationSeconds": 2.0 },
+    { "id": "skill_barrier", "name": "魔力障壁", "description": "8秒間、攻撃力の200%分のダメージを吸収する障壁を展開する。", "requiredLevel": 5, "pointCost": 1, "parentSkillId": "skill_counter", "treeRow": 2, "treeColumn": 3, "cooldownSeconds": 18, "effectKind": "Barrier", "durationSeconds": 8.0, "valuePercent": 2.0 },
+    { "id": "skill_regeneration", "name": "再生", "description": "6秒間、1秒ごとに最大HPの5%を持続回復する。", "requiredLevel": 2, "pointCost": 1, "parentSkillId": "skill_heal", "treeRow": 1, "treeColumn": 5, "cooldownSeconds": 14, "effectKind": "Regeneration", "durationSeconds": 6.0, "valuePercent": 0.05 },
+    { "id": "skill_purify", "name": "浄化", "description": "自身の一時的な不利効果を解除し、最大HPの20%を回復する。", "requiredLevel": 4, "pointCost": 1, "parentSkillId": "skill_regeneration", "treeRow": 2, "treeColumn": 5, "cooldownSeconds": 25, "effectKind": "Purify", "valuePercent": 0.20 },
+    { "id": "skill_dash", "name": "疾走", "description": "移動方向または正面へ最大6m素早く突進する。", "requiredLevel": 3, "pointCost": 1, "parentSkillId": "skill_cleave", "treeRow": 2, "treeColumn": 0, "cooldownSeconds": 12, "effectKind": "Dash", "distance": 6.0 }
+  ]
+}

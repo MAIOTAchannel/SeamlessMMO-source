@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../k8s
+patches:
+  - path: auth.yaml
+  - path: zonemanager.yaml
+  - path: progress.yaml
+  - path: gateway.yaml

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "associate equipped stack IDs by owner and slot",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,equipment_slot),'stack_id',stack_id)::text FROM trade_proof.player_equipment ORDER BY jsonb_build_array(user_id,equipment_slot)",
+    "generated": {"stack_id":"stack"}
+  },
+  {
+    "name": "associate gather cooldowns by user and node",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,gather_node_id),'next_available_at',next_available_at)::text FROM trade_proof.player_gather_cooldown ORDER BY jsonb_build_array(user_id,gather_node_id)",
+    "generated": {"next_available_at":"normal-gather-next"}
+  },
+  {
+    "name": "associate session_registration generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,session_epoch),'created_at',created_at)::text FROM trade_proof.session_registration ORDER BY jsonb_build_array(user_id,session_epoch)",
+    "generated": {
+      "created_at": "registration-created"
+    }
+  },
+  {
+    "name": "associate player_progress_consumer generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id),'claimed_at',claimed_at)::text FROM trade_proof.player_progress_consumer ORDER BY jsonb_build_array(user_id)",
+    "generated": {
+      "claimed_at": "consumer-claimed"
+    }
+  },
+  {
+    "name": "associate player_progress_consumer_epoch generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id),'updated_at',updated_at)::text FROM trade_proof.player_progress_consumer_epoch ORDER BY jsonb_build_array(user_id)",
+    "generated": {
+      "updated_at": "consumer-updated"
+    }
+  },
+  {
+    "name": "associate command_epoch generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,epoch),'expires_at',expires_at)::text FROM trade_proof.command_epoch ORDER BY jsonb_build_array(user_id,epoch)",
+    "generated": {
+      "expires_at": "epoch-expires"
+    }
+  },
+  {
+    "name": "associate player_progress_outbox generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,progress_revision),'outbox_id',outbox_id,'created_at',created_at,'delivered_at',delivered_at)::text FROM trade_proof.player_progress_outbox ORDER BY jsonb_build_array(user_id,progress_revision)",
+    "generated": {
+      "outbox_id": "outbox",
+      "created_at": "outbox-created",
+      "delivered_at": "outbox-delivered"
+    }
+  },
+  {
+    "name": "associate reward_event_result generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(event_id),'created_at',created_at)::text FROM trade_proof.reward_event_result ORDER BY jsonb_build_array(event_id)",
+    "generated": {
+      "created_at": "reward-created"
+    }
+  },
+  {
+    "name": "associate normal_command_result generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,epoch,sequence),'created_at',created_at)::text FROM trade_proof.normal_command_result ORDER BY jsonb_build_array(user_id,epoch,sequence)",
+    "generated": {
+      "created_at": "normal-created"
+    }
+  },
+  {
+    "name": "associate inventory_stack generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,slot_no),'stack_id',stack_id)::text FROM trade_proof.inventory_stack ORDER BY jsonb_build_array(user_id,slot_no)",
+    "generated": {
+      "stack_id": "stack"
+    }
+  }
+]

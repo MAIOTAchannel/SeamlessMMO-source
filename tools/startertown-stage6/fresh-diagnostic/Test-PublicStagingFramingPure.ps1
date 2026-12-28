@@ -1,0 +1,17 @@
+[CmdletBinding()]param([Parameter(Mandatory=$true)][string]$OutputPath)
+Set-StrictMode -Version Latest;$ErrorActionPreference='Stop';. (Join-Path $PSScriptRoot 'PublicStagingFraming.ps1')
+Add-Type -TypeDefinition 'public sealed class NoEofFrameReader:System.IO.TextReader { readonly string text; public int Position; public NoEofFrameReader(string value){text=value;} public override int Read(){if(Position>=text.Length)throw new System.InvalidOperationException("EOF forbidden");return text[Position++];} public override int Read(char[] buffer,int index,int count){if(Position>=text.Length)throw new System.InvalidOperationException("EOF forbidden");int n=System.Math.Min(count,text.Length-Position);text.CopyTo(Position,buffer,index,n);Position+=n;return n;} }'
+function Hash([string]$Text){$s=[Security.Cryptography.SHA256]::Create();try{([BitConverter]::ToString($s.ComputeHash([Text.Encoding]::UTF8.GetBytes($Text)))).Replace('-','')}finally{$s.Dispose()}}
+$count=0
+function Check([string]$Name,[scriptblock]$Body,[bool]$Reject=$false){$f=$false;try{& $Body|Out-Null}catch{$f=$true};if($f -ne $Reject){throw ('Fixture '+$Name)};$script:count++}
+foreach($length in @(1,31,8191,8192,8193,1000000)){$text='x'*$length;$reader=New-Object NoEofFrameReader(($length.ToString())+"`n"+$text);Check ('eof-free-'+$length) {if((Read-PublicFramedPayload $reader (Hash $text)) -cne $text){throw 'payload'}};Check ('exact-stop-'+$length) {if($reader.Position -ne $length+$length.ToString().Length+1){throw 'position'}}}
+$text='{"public":true}';$reader=New-Object NoEofFrameReader(($text.Length.ToString())+"`n"+$text+'TRAILING');Check 'no-trailing-read' {if((Read-PublicFramedPayload $reader (Hash $text)) -cne $text -or $reader.Position -ne $text.Length+$text.Length.ToString().Length+1){throw 'trailing read'}}
+foreach($header in @('','0','01','-1','+1','a','8388609','10000000',"1`r")){Check ('invalid-length-'+$header.Length+'-'+$count) {Read-PublicFramedPayload ([IO.StringReader]::new($header+"`n"+'x')) (Hash 'x')} $true}
+Check 'short-header' {Read-PublicFramedPayload ([IO.StringReader]::new('12')) (Hash 'x')} $true
+Check 'short-payload' {Read-PublicFramedPayload ([IO.StringReader]::new("10`nabc")) (Hash 'abc')} $true
+Check 'wrong-hash' {Read-PublicFramedPayload ([IO.StringReader]::new("1`nx")) ('0'*64)} $true
+Check 'invalid-hash' {Read-PublicFramedPayload ([IO.StringReader]::new("1`nx")) 'bad'} $true
+Check 'non-ascii' {Read-PublicFramedPayload ([IO.StringReader]::new("1`n"+[char]233)) (Hash ([string][char]233))} $true
+foreach($name in @('PublicStagingFraming.ps1','Stage-FreshDiagnosticPublicIncomingR5.ps1','Stage-FreshDiagnosticPublicRemoteR5.ps1','Observe-PublicStagingNativeR5.ps1','Observe-PublicStagingNativeRemoteR5.ps1','PublicNativePhaseR5.ps1')){$t=$null;$e=$null;[void][Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot $name),[ref]$t,[ref]$e);Check ('parser-'+$name) {if($e.Count){throw 'parse'}}}
+$main=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Stage-FreshDiagnosticPublicIncomingR5.ps1'));Check 'no-input-auto-variable' {if($main -match '\$input(?![A-Za-z0-9_])'){throw 'automatic input'}}
+[IO.File]::WriteAllText($OutputPath,([pscustomobject]@{passed=$count;failed=0;powerShell=$PSVersionTable.PSVersion.ToString();noteOperations=0;eofReadForbidden=$true}|ConvertTo-Json),[Text.UTF8Encoding]::new($false));'framing pure passed: '+$count

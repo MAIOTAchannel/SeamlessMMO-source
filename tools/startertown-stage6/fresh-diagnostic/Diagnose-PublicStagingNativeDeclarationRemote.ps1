@@ -1,0 +1,86 @@
+Set-StrictMode -Version Latest
+$ErrorActionPreference='Stop'
+function Assert-Stage($Value){if(-not $Value){throw 'Public staging invariant failed.'}}
+function Assert-StageFields($Value,[string[]]$Names){Assert-Stage ((@($Value.PSObject.Properties.Name|Sort-Object)-join '|') -ceq (@($Names|Sort-Object)-join '|'))}
+function Get-StageHash([byte[]]$Bytes){$sha=[Security.Cryptography.SHA256]::Create();try{([BitConverter]::ToString($sha.ComputeHash($Bytes))).Replace('-','')}finally{$sha.Dispose()}}
+function Assert-StagePath([string]$Path){
+    $full=[IO.Path]::GetFullPath($Path);Assert-Stage ($full -ceq $Path -and $Path -notmatch '(\\\\|(^|\\)\.\.($|\\))')
+    $cursor=$full
+    while(-not [string]::IsNullOrEmpty($cursor)){
+        if(Test-Path -LiteralPath $cursor){Assert-Stage (((Get-Item -LiteralPath $cursor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0)}
+        $cursor=[IO.Path]::GetDirectoryName($cursor)
+    }
+    $full
+}
+function Assert-StagePrivateAcl([string]$Path,[string]$Sid){
+    $acl=Get-Acl -LiteralPath $Path;$owner=$acl.Owner
+    if($owner -notmatch '^S-1-'){$owner=(New-Object Security.Principal.NTAccount($owner)).Translate([Security.Principal.SecurityIdentifier]).Value}
+    Assert-Stage ($owner -ceq $Sid -and $acl.AreAccessRulesProtected -and @($acl.Access).Count -eq 2)
+    $ids=@();foreach($rule in $acl.Access){Assert-Stage ($rule.AccessControlType -eq 'Allow' -and -not $rule.IsInherited -and $rule.FileSystemRights -eq [Security.AccessControl.FileSystemRights]::FullControl);$ids+=$rule.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value}
+    Assert-Stage ((($ids|Sort-Object)-join '|') -ceq ((@($Sid,'S-1-5-18')|Sort-Object)-join '|'))
+}
+function Protect-StageNewPath([string]$Path,[string]$Sid){
+    [void](Assert-StagePath $Path)
+    $directory=(Get-Item -LiteralPath $Path).PSIsContainer
+    $acl=if($directory){New-Object Security.AccessControl.DirectorySecurity}else{New-Object Security.AccessControl.FileSecurity}
+    $acl.SetOwner((New-Object Security.Principal.SecurityIdentifier($Sid)));$acl.SetAccessRuleProtection($true,$false)
+    $inheritance=if($directory){[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'}else{[Security.AccessControl.InheritanceFlags]::None}
+    foreach($id in @($Sid,'S-1-5-18')){$rule=New-Object Security.AccessControl.FileSystemAccessRule((New-Object Security.Principal.SecurityIdentifier($id)),[Security.AccessControl.FileSystemRights]::FullControl,$inheritance,[Security.AccessControl.PropagationFlags]::None,[Security.AccessControl.AccessControlType]::Allow);[void]$acl.AddAccessRule($rule)}
+    Set-Acl -LiteralPath $Path -AclObject $acl;Assert-StagePrivateAcl $Path $Sid
+}
+function Assert-StageInventory([byte[]]$Bytes,[string]$Hash,[string]$Kind,[int]$Count){
+    Assert-Stage ((Get-StageHash $Bytes) -ceq $Hash)
+    $doc=[Text.Encoding]::UTF8.GetString($Bytes)|ConvertFrom-Json;Assert-StageFields $doc @('schemaVersion','kind','files')
+    Assert-Stage ($doc.schemaVersion -eq 1 -and $doc.kind -ceq $Kind -and @($doc.files).Count -eq $Count)
+    $seen=@{};foreach($pin in $doc.files){Assert-StageFields $pin @('name','sha256');Assert-Stage ($pin.name -cmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$' -and $pin.sha256 -cmatch '^[A-F0-9]{64}$' -and -not $seen.ContainsKey($pin.name));$seen[$pin.name]=$true}
+    $doc
+}
+function Read-StageArchive([byte[]]$Bytes,[string]$Hash,$Pins){
+    Assert-Stage ($Bytes.Length -le 4194304 -and (Get-StageHash $Bytes) -ceq $Hash)
+    $memory=New-Object IO.MemoryStream(,$Bytes);$archive=$null;$content=@{}
+    try{
+        $archive=New-Object IO.Compression.ZipArchive($memory,[IO.Compression.ZipArchiveMode]::Read,$false)
+        Assert-Stage ($archive.Entries.Count -eq @($Pins).Count)
+        foreach($entry in $archive.Entries){
+            Assert-Stage ($entry.FullName -cmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$' -and -not $content.ContainsKey($entry.FullName) -and $entry.Length -ge 0 -and $entry.Length -le 1048576)
+            Assert-Stage (($entry.ExternalAttributes -band 1024) -eq 0 -and (($entry.ExternalAttributes -shr 16) -band 61440) -ne 40960)
+            $pin=@($Pins|Where-Object name -ceq $entry.FullName);Assert-Stage ($pin.Count -eq 1)
+            $stream=$entry.Open();$copy=New-Object IO.MemoryStream
+            try{$buffer=New-Object byte[] 8192;while(($read=$stream.Read($buffer,0,$buffer.Length)) -gt 0){Assert-Stage (($copy.Length+$read) -le 1048576);$copy.Write($buffer,0,$read)};$file=$copy.ToArray()}finally{$copy.Dispose();$stream.Dispose()}
+            Assert-Stage ($file.Length -eq $entry.Length -and (Get-StageHash $file) -ceq $pin[0].sha256);$content[$entry.FullName]=$file
+        }
+        Assert-Stage ((@($content.Keys|Sort-Object)-join '|') -ceq (@($Pins.name|Sort-Object)-join '|'))
+        $content
+    }finally{if($null -ne $archive){$archive.Dispose()};$memory.Dispose()}
+}
+function New-StageDirectory([string]$Path,[string]$Sid){
+    [void](Assert-StagePath $Path);Assert-Stage (-not(Test-Path -LiteralPath $Path))
+    Assert-Stage ([PublicFileStaging.Native]::CreateDirectory($Path,[IntPtr]::Zero))
+    Protect-StageNewPath $Path $Sid
+}
+function Write-StageNewFile([string]$Path,[byte[]]$Bytes,[string]$Sid){
+    [void](Assert-StagePath $Path);Assert-Stage (-not(Test-Path -LiteralPath $Path))
+    $stream=[IO.File]::Open($Path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+    try{$stream.Write($Bytes,0,$Bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()}
+    Protect-StageNewPath $Path $Sid;Assert-Stage ((Get-StageHash ([IO.File]::ReadAllBytes($Path))) -ceq (Get-StageHash $Bytes))
+}
+function Assert-StageSourceCodeCount($Config){Assert-Stage (@($Config.runtimeFiles).Count -eq 7)}
+function Get-StageSource([string]$Sid){
+    $path='C:\Users\h2005\SeamlessMMO-stage5\state\runtime.json';[void](Assert-StagePath $path)
+    Assert-StagePrivateAcl $path $Sid;Assert-StagePrivateAcl ([IO.Path]::GetDirectoryName($path)) $Sid
+    $hash=Get-StageHash ([IO.File]::ReadAllBytes($path));Assert-Stage ($hash -ceq '71E2948ABF0D44E12AA07D5629A967AF797EA715E682FB8A963050A0E04D05AA')
+    $config=Get-Content -LiteralPath $path -Raw -Encoding UTF8|ConvertFrom-Json
+    Assert-StageSourceCodeCount $config
+    Assert-Stage ($config.deploymentId -ceq 'startertown-note-stage5' -and $config.ownerSid -ceq $Sid -and $config.bundleId -ceq '654AAD6EEF583845746C536CA6C9704BA9DE84CE1FD15E8A50B4D9968D5F802C' -and $null -eq $config.PSObject.Properties['isolation'])
+    $seen=@{};$pins=@(foreach($pin in $config.runtimeFiles){[void](Assert-StagePath $pin.path);Assert-Stage (-not $seen.ContainsKey($pin.path) -and (Get-StageHash ([IO.File]::ReadAllBytes($pin.path))) -ceq $pin.sha256);$seen[$pin.path]=$true;[pscustomobject]@{path=$pin.path;sha256=$pin.sha256}})
+    $digest=Get-StageHash ([Text.Encoding]::UTF8.GetBytes((@($pins|Sort-Object path|ForEach-Object{$_.path.ToLowerInvariant()+'|'+$_.sha256.ToUpperInvariant()}) -join "`n")))
+    Assert-Stage ($digest -ceq '36FC4DF303B5898D82E57A0F77AB96C0752CD28F9ADBAA7203B42C99903044F4')
+    [pscustomobject]@{configSha256=$hash;bundleId=$config.bundleId;runtimePinDigest=$digest;runtimeFiles=$pins;configAclSha256=(Get-StageHash ([Text.Encoding]::UTF8.GetBytes((Get-Acl -LiteralPath $path).Sddl)));stateAclSha256=(Get-StageHash ([Text.Encoding]::UTF8.GetBytes((Get-Acl -LiteralPath ([IO.Path]::GetDirectoryName($path))).Sddl)))}
+}
+$phase='PayloadDrain'
+try{
+ $buffer=New-Object char[] 8192;$length=0;while(($read=[Console]::In.Read($buffer,0,$buffer.Length)) -gt 0){$length+=$read;Assert-Stage ($length -le 8388608)}
+ $phase='NativeDeclaration'
+ Add-Type -TypeDefinition 'namespace PublicFileStaging { public static class Native { [System.Runtime.InteropServices.DllImport("kernel32.dll", EntryPoint="CreateDirectoryW", CharSet=System.Runtime.InteropServices.CharSet.Unicode, SetLastError=true)] [return:System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)] public static extern bool CreateDirectory(string path, System.IntPtr attributes); } }'
+ [pscustomobject]@{schemaVersion=1;status='readonly-ready';phase='NativeDeclarationCompiled';exceptionType=$null;scriptLineNumber=0;typeExists=($null -ne ('PublicFileStaging.Native' -as [type]));nativeCalls=0;newDirectories=0;runtimeOperations=0}|ConvertTo-Json -Compress
+}catch{[pscustomobject]@{schemaVersion=1;status='readonly-failed';phase=$phase;exceptionType=$_.Exception.GetType().FullName;scriptLineNumber=$_.InvocationInfo.ScriptLineNumber;typeExists=$false;nativeCalls=0;newDirectories=0;runtimeOperations=0}|ConvertTo-Json -Compress}

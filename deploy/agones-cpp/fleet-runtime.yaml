@@ -1,0 +1,81 @@
+- op: add
+  path: /spec/strategy
+  value:
+    type: Recreate
+- op: replace
+  path: /spec/template/spec/template/spec/containers/0/image
+  value: example.invalid/seamless-zone:replace-before-use
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/securityContext
+  value:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: ["ALL"]
+- op: add
+  path: /spec/template/spec/template/spec/securityContext
+  value:
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+- op: add
+  path: /spec/template/spec/template/spec/nodeSelector
+  value:
+    kubernetes.io/arch: amd64
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/env/-
+  value:
+    name: ZONE_ADVERTISE_HOST
+    valueFrom:
+      fieldRef:
+        fieldPath: status.podIP
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/env/-
+  value:
+    name: ZONE_OUTBOX_STORAGE_ROOT
+    value: /var/lib/seamless-zone/outbox
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/env/-
+  value:
+    name: ZONE_OUTBOX_LEASE_ADDRESS
+    value: http://zonemanager:7060
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/env/-
+  value:
+    name: ZONE_OUTBOX_MAX_PENDING_EVENTS
+    valueFrom:
+      configMapKeyRef:
+        name: zone-outbox-limits
+        key: ZONE_OUTBOX_MAX_PENDING_EVENTS
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/env/-
+  value:
+    name: ZONE_OUTBOX_MAX_PENDING_PAYLOAD_BYTES
+    valueFrom:
+      configMapKeyRef:
+        name: zone-outbox-limits
+        key: ZONE_OUTBOX_MAX_PENDING_PAYLOAD_BYTES
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/env/-
+  value:
+    name: ZONE_OUTBOX_MAX_OLDEST_AGE_SECONDS
+    valueFrom:
+      configMapKeyRef:
+        name: zone-outbox-limits
+        key: ZONE_OUTBOX_MAX_OLDEST_AGE_SECONDS
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/env/-
+  value:
+    name: ZONE_OUTBOX_MAX_JOURNAL_BYTES
+    valueFrom:
+      configMapKeyRef:
+        name: zone-outbox-limits
+        key: ZONE_OUTBOX_MAX_JOURNAL_BYTES
+- op: add
+  path: /spec/template/spec/template/spec/containers/0/volumeMounts/-
+  value:
+    name: outbox
+    mountPath: /var/lib/seamless-zone/outbox

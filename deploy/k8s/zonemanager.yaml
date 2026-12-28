@@ -1,0 +1,117 @@
+# ZoneManagerServer の Deployment / Service。
+# Zone registry と outbox lease authority は共有 Redis を使う。base は 1 replica、
+# multi-Gateway overlay だけが replica と namespace prefix を変える。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zonemanager
+  labels:
+    app: seamless-zonemanager
+spec:
+  replicas: 1
+  # ローリング更新中に新旧 Pod が同時に Service 配下へ入るとインメモリレジストリが
+  # 分裂するため、必ず旧 Pod を落としてから新 Pod を起動する。
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: seamless-zonemanager
+  template:
+    metadata:
+      labels:
+        app: seamless-zonemanager
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull               # GHCR(private) 読取用。CI/CD 前提。
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: zonemanager
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          image: ghcr.io/maiotachannel/seamless-zonemanager:latest   # CD が SHA タグへ set image する
+          imagePullPolicy: IfNotPresent
+          env:
+            # 同期 Redis 呼び出しの突発的な待ち行列で、既定の worker thread 注入を待たせない。
+            # .NET 10 は16進数を受け取るため、0x10 は最小 worker thread 数 16 を表す。
+            - name: DOTNET_ThreadPool_ForceMinWorkerThreads
+              value: "0x10"
+            - name: ZONEMANAGER_GRPC_PORT
+              value: "7060"
+            - name: ZONE_REGISTRY_STORE
+              value: redis
+            - name: ZONE_REGISTRY_REDIS_CONNECTION
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-realtime-secret
+                  key: REDIS_CONNECTION_STRING
+            - name: ZONE_REGISTRY_PREFIX
+              value: seamless-gateway
+            # Redis registry を使う ZoneManager が lease authority となる。
+            # active / recovery / validator は別キーであり、同値を参照してはならない。
+            - name: ZONE_OUTBOX_LEASE_ACTIVE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: zone-outbox-lease-secret
+                  key: ACTIVE_SECRET
+            - name: ZONE_OUTBOX_LEASE_RECOVERY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: zone-outbox-lease-secret
+                  key: RECOVERY_SECRET
+            - name: ZONE_OUTBOX_LEASE_VALIDATOR_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: zone-outbox-lease-secret
+                  key: VALIDATOR_SECRET
+          ports:
+            - containerPort: 7060
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 7060
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 7060
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zonemanager
+  labels:
+    app: seamless-zonemanager
+spec:
+  # ゾーンサーバーはクラスタ外の x86_64 マシンで動くため、Gateway と同じく
+  # LoadBalancer で LAN 公開する（ClusterIP のままではゾーン登録が届かない）。
+  type: LoadBalancer
+  selector:
+    app: seamless-zonemanager
+  ports:
+    - name: grpc-web
+      port: 7060
+      targetPort: 7060

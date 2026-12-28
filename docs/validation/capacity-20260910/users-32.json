@@ -1,0 +1,61 @@
+{
+  "StartedAtUtc": "2026-09-10T04:42:57.787167+00:00",
+  "FinishedAtUtc": "2026-09-10T04:43:04.8120778+00:00",
+  "Passed": true,
+  "Scope": "Single local ProgressServer process and one disposable PostgreSQL container, measured through direct HTTP only. This is a bounded microbenchmark, not a 30,000 CCU, Gateway-loop, or CPU-capacity result.",
+  "Users": 32,
+  "ReadRounds": 16,
+  "Concurrency": 8,
+  "Environment": {
+    "ProcessorCount": 32,
+    "OperatingSystem": "Microsoft Windows 10.0.26200",
+    "Runtime": ".NET 10.0.9"
+  },
+  "RegistrationCount": 38,
+  "Reads": {
+    "Count": 512,
+    "P50Milliseconds": 6.1758,
+    "P95Milliseconds": 7.8591,
+    "P99Milliseconds": 17.1069,
+    "MaxMilliseconds": 19.4112,
+    "PhaseElapsedMilliseconds": 419.9553,
+    "AchievedOperationsPerSecond": 1219.1773743538897,
+    "Outcomes": {
+      "Ok": 512
+    }
+  },
+  "Creates": {
+    "Count": 16,
+    "P50Milliseconds": 23.0248,
+    "P95Milliseconds": 57.1568,
+    "P99Milliseconds": 57.1568,
+    "MaxMilliseconds": 57.1568,
+    "PhaseElapsedMilliseconds": 82.0974,
+    "AchievedOperationsPerSecond": 194.89045938117405,
+    "Outcomes": {
+      "Created": 16
+    }
+  },
+  "Cancels": {
+    "Count": 16,
+    "P50Milliseconds": 20.4275,
+    "P95Milliseconds": 26.7155,
+    "P99Milliseconds": 26.7155,
+    "MaxMilliseconds": 26.7155,
+    "PhaseElapsedMilliseconds": 47.792,
+    "AchievedOperationsPerSecond": 334.7840642785403,
+    "Outcomes": {
+      "Cancelled": 16
+    }
+  },
+  "OutageFailureOutcome": "Unavailable",
+  "InitialDatabasePort": 61058,
+  "RestartedDatabasePort": 61058,
+  "OutageRecoveryMilliseconds": 1485.2905,
+  "OriginalProcessRecoveryOutcome": "Ok/Ok",
+  "CommittedAssetsPreserved": true,
+  "OutageResultLookupOutcome": "RetrySameCommand",
+  "FencedOriginalWriteOutcome": "Unavailable",
+  "FencedOriginalHealthStatus": 503,
+  "Failure": null
+}

@@ -1,0 +1,2093 @@
+{
+  "schema_version": 2,
+  "created": "2026-10-11",
+  "status": "planning_only",
+  "dependency_semantics": "stage_scoped_minimum_handoff_contract",
+  "dependency_authority": "dependency_contracts",
+  "levels": [
+    [
+      5,
+      6,
+      8
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      11
+    ],
+    [
+      3,
+      9,
+      14,
+      17,
+      18,
+      19,
+      21
+    ],
+    [
+      10,
+      12,
+      16,
+      20,
+      22,
+      23
+    ],
+    [
+      13,
+      15,
+      24
+    ]
+  ],
+  "basis": {
+    "head": "fdf4297089a7c8f42112ea5640ba9393a57457b3",
+    "tracked_status": [
+      " M backend/AuthServer.Tests/AuthServer.Tests.csproj",
+      " M backend/AuthServer/AuthServer.cs",
+      " M backend/AuthServer/AuthServer.csproj",
+      " M backend/AuthServer/AuthServerOptions.cs",
+      " M backend/GatewayLegacyProofServer/GatewayLegacyProofServer.csproj",
+      " M backend/GatewayServer.Tests/GatewayGatherPermitCoordinatorTests.cs",
+      " M backend/GatewayServer.Tests/GatewayNormalReplacementCoordinatorTests.cs",
+      " M backend/GatewayServer.Tests/GatewayNormalReplacementLocalRuntimeTests.cs",
+      " M backend/GatewayServer.Tests/GatewayServer.Tests.csproj",
+      " M backend/GatewayServer.Tests/GatewayZoneEventActualHostAcceptanceTests.cs",
+      " M backend/GatewayServer.Tests/NormalProgressClientTests.cs",
+      " M backend/GatewayServer.Tests/QuestCatalogFileTests.cs",
+      " M backend/GatewayServer.Tests/RemoteGatewayAdmissionBridgeTests.cs",
+      " M backend/GatewayServer.Tests/ZoneAdjacencyTests.cs",
+      " M backend/GatewayServer/GatewayAdventureOperations.cs",
+      " M backend/GatewayServer/GatewayControlPackets.cs",
+      " M backend/GatewayServer/GatewayExecutableRun.cs",
+      " M backend/GatewayServer/GatewayGatherPermitCoordinator.cs",
+      " M backend/GatewayServer/GatewayGatherPermitWireDispatch.cs",
+      " M backend/GatewayServer/GatewayNormalReplacementCoordinator.cs",
+      " M backend/GatewayServer/GatewayNormalReplacementLocalRuntime.cs",
+      " M backend/GatewayServer/GatewayServer.cs",
+      " M backend/GatewayServer/GatewayServer.csproj",
+      " M backend/GatewayServer/NormalProgressClient.cs",
+      " M backend/GatewayServer/QuestCatalog.cs",
+      " M backend/GatewayServer/RemoteGatewayAdmissionBridge.cs",
+      " M backend/GatewayServer/RemoteProgressCoordinator.cs",
+      " M backend/GatewayServer/ZoneAdjacency.cs",
+      " M backend/GatewayServer/quests.json",
+      " M backend/LegacyProgressMigration/AssemblyInfo.cs",
+      " M backend/ProgressServer/CanonicalProgressDomain.cs",
+      " M backend/ProgressServer/NormalProgressService.cs",
+      " M backend/ProgressServer/Program.cs",
+      " M backend/ProgressServer/ProgressServer.csproj",
+      " M backend/ProgressServer/reward-catalog.json",
+      " M backend/ZoneManagerServer/ZoneManagerServer.cs",
+      " M backend/ZoneManagerServer/ZoneManagerServer.csproj",
+      " M tools/control-panel/server.js",
+      " M unity/Assets/Editor/AdminEnemyCatalogBuilder.cs",
+      " M unity/Assets/Editor/Diagnostics/ControlPanelCli.cs",
+      " M unity/Assets/Tests/EditMode/ClientProgressCommandStateTests.cs",
+      " M unity/Assets/Tests/EditMode/ZoneTransferSkillHandoffDirectTests.cs",
+      " M unity/Assets/Tests/EditMode/ZoneTransferSkillHandoffUdpTests.cs",
+      " M unity/Assets/_Client/Scenes/StarterTown/StarterTown.unity",
+      " M unity/Assets/_Client/Scripts/Client.cs",
+      " M unity/Assets/_Client/Scripts/ClientProgressCommandState.cs",
+      " M unity/Assets/_Client/Scripts/System/ClientCombatSystem.cs",
+      " M unity/Assets/_Client/Scripts/System/ClientMovementSystem.cs",
+      " M unity/Assets/_Client/Scripts/WorldInteractionPresenter.cs",
+      " M unity/Assets/_Server/Scripts/GatewayConnector.cs",
+      " M unity/Assets/_Server/Scripts/Packets/GatewayControlPackets.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZoneDurableOutbox.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZoneGatherPermitRegistry.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZoneLifecycleAuthorityRuntime.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZoneNormalCloseCoordinator.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZoneOutboxLeaseClient.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZonePlacementOutboxRuntime.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZoneSourceRetirementCoordinator.cs",
+      " M unity/Assets/_Server/Scripts/Progress/ZoneTransferSkillHandoffImportCoordinator.cs",
+      " M unity/Assets/_Server/Scripts/System/ServerMovementSystem.cs",
+      " M unity/Assets/_Shared/Resources/Admin/WorldScenes.asset",
+      " M unity/Assets/_Shared/Scripts/Metrics/ZoneServerMetrics.cs",
+      " M unity/Assets/_Shared/Scripts/Networking/ZoneTransferSkillHandoffProtocol.cs",
+      " M unity/Assets/_Shared/Scripts/Player/PlayerMovement.cs",
+      " M unity/ProjectSettings/DynamicsManager.asset",
+      " M unity/ProjectSettings/EditorBuildSettings.asset"
+    ]
+  },
+  "plans": [
+    {
+      "id": 1,
+      "code": "SEP-01",
+      "title": "管理操作とゲーム通信の実行経路",
+      "priority": "P0",
+      "classification": "具体化不足",
+      "file": "01-admin-execution.md",
+      "deps": [
+        5,
+        6,
+        8
+      ],
+      "related": [
+        27,
+        29
+      ],
+      "scope": "管理用の保存・読込・一覧・ビルド受付をゲーム受信ループから隔離する。既存のビルドworkerは再利用し、GMによるゲーム状態操作は現在のownershipとZone検証を通す。",
+      "design": "要求種別ごとの最大サイズ、有限worker枠、要求ID、凍結した保存版、完了通知の世代、shutdown時の処理を定義する。ファイルI/Oの隔離と管理APIの別プロセス化を比較する。 ワールド保存の正本を単一に指定し、単一の論理書込者を決める。要求に期待保存版と入力hashを固定し、別要求による同じワールドの同時更新は期待版CASで競合拒否する。複数GatewayのPod別ローカルファイルを独立の正本として運用しない。最小worker実証は単一Gateway・現行保存先に限定し、複数Gatewayへ拡張する前に共有正本とwriter切替を実証する。 起動時ガードで現行ローカル保存modeは単一レプリカと排他writer lockを検証し、不明なレプリカ数・lock未取得では保存受付を無効にする。複数Gateway modeは共有正本設定と世代付きwriter lease/CASを必須とし、設定欠落・lease喪失時に新規保存を拒否する。",
+      "mvp": "一つのワールド保存・読込経路を有限workerへ移し、ゲームループは受付と完了適用だけを行う。重複した要求は同じ結果へ収束させる。",
+      "test": "保存先の遅延・失敗、同時保存、読込競合、Gateway切替、worker終了を注入し、実Clientの移動・中継と管理結果を同時に観測する。 二管理者の異なる要求ID・同じ期待版の保存を競合させ、片方の競合拒否と正本の読戻しを確認する。複数Gateway構成へ進む工程では同じ競合を二Gatewayから実行する。 二Gateway同時起動、レプリカ数不明、共有正本未設定、writer lock/lease喪失で保存受付が閉じ、旧writerが確定できない起動ガードを確認する。 管理要求とゲーム入力の到着traceを固定し、変更前に管理I/O遅延あり/なしで干渉を確認、変更後も同じ遅延ありtraceで停止時間・中継遅延・受付率を比較する。管理workerを移さない変更なし対照を暫定合格にしない。対象管理経路のcall graphで受信ループから同期ファイルI/Oを実行しないことと、有限worker受付・完了通知の境界を静的に確認する。",
+      "ac": [
+        "管理I/Oを遅延させても受信ループが同期待機せず、SEP-08第1段階の事前固定した基準線・相対許容で暫定判定できる。正式SLO確定後はその値で再判定する。 評価kindはisolation_improvement。変更前の管理I/O遅延あり/なしの対照で受信ループへの干渉がばらつきを超えて実在し、変更後の同じ遅延注入traceで停止時間/中継遅延等の改善量の信頼下限が事前固定した正の最小改善幅を超えることを要求する。同等/ノイズ内/干渉なしでは暫定合格にしない。他の重要指標の回帰上限も守る。",
+        "受付・実行・保持量が決めた上限内にあり、満杯時は明確なBusyとなる。",
+        "同一要求の再送、旧世代の完了、別要求の期待版CASによる同時保存で、重複ジョブ・lost update・誤った状態適用を起こさない。 単一レプリカ/排他writerと共有正本modeの起動ガードが不成立なら保存受付を閉じる。"
+      ],
+      "handoff": "有限管理workerの要求・完了契約、保存版の固定規則、管理負荷と中継の比較結果。",
+      "risk": "旧新版の二重書込を防ぐ単一受付先を保ち、未完了jobはIDで照合してから切り戻す。保存済みワールドと元artifactは保持する。",
+      "decisions": "管理APIを独立配備する条件、worker枠と最大payload、保存先、管理者ロール。 保存正本と論理writerは設計段階で必ず固定し、未固定のまま複数Gatewayで保存を有効化しない。",
+      "current": "**P0・具体化不足。** Gatewayが管理パケットを購読し、ワールドの保存・読込・ビルドジョブ受付も担当する。AdminWorldStoreには同期のFile.ReadAllText、WriteAllText、ディレクトリ列挙がある。受信購読からこの処理を呼ぶ経路が存在するので、ストレージの遅延がGatewayの受信処理を止める可能性がある。実際の停止時間は未測定である。",
+      "refs": "[購読](P:/UnityProjects/SeamlessMMO/backend/GatewayServer/GatewayServer.cs:919)、[受信処理](P:/UnityProjects/SeamlessMMO/backend/GatewayServer/GatewayServer.cs:704)、[管理受付](P:/UnityProjects/SeamlessMMO/backend/GatewayServer/GatewayAdmin.cs:122)、[ファイルI/O](P:/UnityProjects/SeamlessMMO/backend/GatewayServer/AdminWorldStore.cs:148)。",
+      "conditional": [
+        [
+          7,
+          "別プロセス化、共有保存先への移行、または外部契約・保存形式を変える工程だけ互換表を受け取る。同一プロセスのworker化は先行できる。"
+        ]
+      ],
+      "performance_evaluation": {
+        "ac_id": "AC-SEP-01-1",
+        "kind": "isolation_improvement",
+        "control": "admin_io_delay_on_off"
+      },
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "別プロセス化、共有保存先への移行、または外部契約・保存形式を変える工程だけ互換表を受け取る。同一プロセスのworker化は先行できる。",
+          "trigger_id": "admin_external_contract_or_storage_change"
+        }
+      ],
+      "wave": 1
+    },
+    {
+      "id": 2,
+      "code": "SEP-02",
+      "title": "Progressの機能別負荷隔離",
+      "priority": "P0",
+      "classification": "具体化不足",
+      "file": "02-progress-workload-isolation.md",
+      "deps": [
+        5,
+        8
+      ],
+      "related": [
+        20,
+        21
+      ],
+      "scope": "Progressの通常保存・報酬・取引・ソーシャル・住宅・読取の資源消費を分ける。同じユーザーの順序と原子的な資産更新は維持する。 共通予算とdispatcherがSEP-02、住宅への適用とTX寿命がSEP-03の担当であり、同じ変更を二重実装しない。",
+      "design": "業務重要度ごとの受付・実行枠、ユーザー別公平性、接続pool、待機期限、観測指標を決める。共通dispatcherを外すのではなく、全体上限と機能別上限を両立させる。",
+      "mvp": "ソーシャル読取を一つ選び、機能別予算と重要保存用の枠を設定する。ユーザー内の直列化と既存fenceを共通のまま保つ。",
+      "test": "一機能の遅延・集中負荷を他ユーザーの保存と混ぜ、Busy率・待機時間・p95/p99・DB枠・順序を比較する。単一機能試験だけで隔離成功としない。 競合burstあり/なしで変更前の干渉を確認し、変更後の同一burstありtraceで事前固定した正の改善幅を判定する。変更なしの対照が同じ値を返すケースを暫定合格としない。",
+      "ac": [
+        "各機能と全体の受付・並列・接続・保持量が有限で、予算を越えない。",
+        "ソーシャル読取の飽和時にも重要保存がSEP-08第1段階で事前固定した受付率・遅延の相対許容を守る。結果を暫定合格として記録し、正式SLO確定後に再判定する。 比較元は変更前の同じ重要保存到着率・混合負荷traceであり、無負荷時の値ではない。 評価kindはisolation_improvement。変更前に干渉がばらつきを超えて実在し、変更後に事前固定した方向の改善量の信頼下限が正の最小改善幅を超えることを要求する。同等/ノイズ内または干渉なしでは暫定合格にしない。他の重要指標の回帰上限も守る。",
+        "同一ユーザーと複数人取引の更新順序・原子性・fencingを維持し、飢餓を決めた期限で検出できる。"
+      ],
+      "handoff": "機能別資源予算、dispatcherの順序契約、混合負荷fixtureと測定結果。",
+      "risk": "予算変更は設定版で戻せるようにする。キュー移行時は二重実行を防ぐ単一dispatcher経路を保ち、処理中commandをIDで回収する。",
+      "decisions": "機能分類、予約枠・公平性、pool数、正式SLOと混合負荷条件。",
+      "current": "**P0・具体化不足。** NormalProgress、報酬、取引、Guild、Friend、Housing等が同じProgressホストに登録される。共通UserCommandDispatcherは待機1,024、実行128、待機期限3秒などで全体を有限にしている。一方、受付・実行枠の割当は機能別ではなく、RunAsyncのoperationはその受付部分で使用しない。これは無制限キューではないが、重要処理用の枠を別機能が消費しない保証とは異なる。",
+      "refs": "[サービス登録](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/Program.cs:31)、[有限実行枠](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/UserCommandDispatcher.cs:6)、[受付経路](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/UserCommandDispatcher.cs:41)、[Friend](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/FriendProgressService.cs:22)、[Guild](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/GuildProgressService.cs:31)、[取引](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/TradeService.cs:107)。",
+      "conditional": [],
+      "performance_evaluation": {
+        "ac_id": "AC-SEP-02-2",
+        "kind": "isolation_improvement"
+      },
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        }
+      ],
+      "wave": 1
+    },
+    {
+      "id": 3,
+      "code": "SEP-03",
+      "title": "Housingの専用DBと実際の依存範囲",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "03-housing-dependencies.md",
+      "deps": [
+        2,
+        5,
+        11
+      ],
+      "related": [
+        11,
+        23
+      ],
+      "scope": "住宅専用DBとProgressの依存を可視化し、遅い住宅が共有枠・lockを長く占有しない構成を検討する。住宅サービスの別プロセス化は比較後に決める。",
+      "design": "Progress検証と住宅TXの順序、lock・接続の寿命、中断、訪問資格の再検証点を定義する。専用DB未設定時の契約も残す。 削除統合はSEP-11のハンドラ登録契約を利用する。対象データ、保持/削除/匿名化、未完了処理、完了報告を宣言し、独自に削除主体への付与・参加を再開しない。 SEP-11#1の必須受理が止めるのは削除ベクタ検証だけで、本計画本来の資源隔離/投影/配送等の最小実証は止めない。先行した本体実証を削除検証済みとは表示せず、削除ACと実退会統合の受入は別に残す。",
+      "mvp": "現行の住宅経路に専用資源予算と中断・完了の契約を適用し、既存のユーザー世代・訪問制限を維持する。",
+      "test": "住宅DB停止、schema不一致、遅いTX、同時訪問、所有者変更、Progress失効を組み合わせ、別ユーザーの通常保存も確認する。 SEP-11の実連携前は合成tombstone fixtureで拒否と保持・完了報告を検証し、接続後に実際の削除途中の同じシナリオを再実行する。 SEP-11第1段階の共通ベクタを使用し、担当保存先の単独復元、tombstone後の遅着event・再送・rebuild、完了報告再適用を確認する。削除対象の再生成と付与/参加を拒否し、法定等の監査保持は宣言済み範囲だけに限定する。",
+      "ac": [
+        "住宅DB障害で通常保存の資源予算が破られず、住宅要求だけが定義した停止状態になる。",
+        "処理途中の世代変更・訪問権限失効で古い操作を拒否し、部分結果を成功表示しない。",
+        "中断後に接続・lock・実行枠が回収され、同じ操作IDで結果を照合できる。"
+      ],
+      "handoff": "住宅とProgressの依存図、TX・lock寿命表、住宅停止時の継続範囲。",
+      "risk": "住宅データとcanonical進行の復元時点を照合する。家具を資産化する場合は別の確定契約が必要で、住宅の表示rollbackで資産を戻さない。",
+      "decisions": "本番住宅DBの有効状態、住宅の独立配備条件、家具資産化、訪問権限の正本。",
+      "conditional": [
+        [
+          10,
+          "住宅訪問にブロックを適用する場合、その対象と失効契約を受け取る。"
+        ],
+        [
+          11,
+          "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。"
+        ],
+        [
+          7,
+          "住宅を別プロセス化、共有保存先へ移行、またはAPI/保存形式を変更する工程だけ互換表を受け取る。同一プロセスの資源隔離は先行できる。"
+        ]
+      ],
+      "current": "**P1・具体化不足。** HousingServiceは専用接続先を持つが、共通dispatcherを通り、Progressの接続・TX・世代・ユーザー検証を経てHousingの接続とTXを開く。住宅用DBが別であることと、住宅障害がProgressから隔離されることは別である。本番で住宅用接続先が有効かは今回確認していない。",
+      "refs": "[共通受付](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/HousingService.cs:27)、[ProgressからHousingへの依存](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/HousingService.cs:39)。",
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-02",
+          "provider": "SEP-02",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#1",
+          "provider": "SEP-11",
+          "provider_stage": 1,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "deletion_vector_validation",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "trigger_id": "deletion_vector_validation"
+        },
+        {
+          "contract_id": "SEP-10",
+          "provider": "SEP-10",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "住宅訪問にブロックを適用する場合、その対象と失効契約を受け取る。",
+          "trigger_id": "housing_block_policy_adoption"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "real_account_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。",
+          "trigger_id": "sep_03_real_account_deletion_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "住宅を別プロセス化、共有保存先へ移行、またはAPI/保存形式を変更する工程だけ互換表を受け取る。同一プロセスの資源隔離は先行できる。",
+          "trigger_id": "housing_external_contract_or_storage_change"
+        }
+      ],
+      "wave": 2
+    },
+    {
+      "id": 4,
+      "code": "SEP-04",
+      "title": "Redisの正しさを守る状態と大量配信の隔離",
+      "priority": "P0",
+      "classification": "具体化不足",
+      "file": "04-redis-role-isolation.md",
+      "deps": [
+        5,
+        8
+      ],
+      "related": [
+        20,
+        23
+      ],
+      "scope": "ownership・registry・lease・回復配送と、Party・chat等の変動する配信負荷を用途別に扱う。論理prefix分離と物理資源隔離を区別する。",
+      "design": "キー・stream・pubsubごとの正本性、保持量、TTL、再構築、整合が必要な同時更新、接続とメモリ予算を一覧化する。共通Redis継続と用途別インスタンスを比較する。 第一工程は現行配置のままinventory・計測・予算を作る。Redis全喪失から空起動する場合は、ownership世代の下限を失われない永続側から復元するか、旧世代全体を無効化する新incarnationを耐久確定する方式を選ぶ。下限や失効を証明できなければ入場を停止し、空storeのゼロ世代へ戻さない。",
+      "mvp": "用途別計測と上限を先に導入し、隔離が必要な一用途を選ぶ。移行対象と正本の切替時点を固定し、独立ストア間の更新・通知差を再読込で収束させる。",
+      "test": "配信集中、maxmemory到達、Redis断、再起動、旧owner、新旧store移行中の再送でleaseとParty整合を確認する。 Redis全喪失→空起動→古いtokenと遅着packet再送を直接試し、世代逆転と旧owner復活を拒否する。 競合burstあり/なしで変更前の干渉を確認し、変更後の同一burstありtraceで事前固定した正の改善幅を判定する。変更なしの対照が同じ値を返すケースを暫定合格としない。",
+      "ac": [
+        "大量配信時もownership更新が定めたSLOを守り、満杯・切断時は古い権限を使わない。 性能はSEP-08第1段階の変更前同一混合負荷基準線と事前固定した相対許容で暫定判定し、正式SLO未決時に正式合格とせず、確定後に再判定する。 評価kindはisolation_improvement。変更前に干渉がばらつきを超えて実在し、変更後に事前固定した方向の改善量の信頼下限が正の最小改善幅を超えることを要求する。同等/ノイズ内または干渉なしでは暫定合格にしない。他の重要指標の回帰上限も守る。",
+        "分離前後で二重owner・世代逆転・Partyの複数所属が発生しない。",
+        "ストア切替・通知喪失・再起動後に正本から再同期でき、無制限streamやキー増加を残さない。"
+      ],
+      "handoff": "第1工程: Redis用途・耐久性・容量と上限の一覧。移行工程: 09の論理契約を固定した切替境界、全喪失時の世代下限/新incarnationと復元結果。",
+      "risk": "旧新Redisへの無条件dual-writeを避ける。leaseの世代を戻さず、切戻しでも現在ownerを再取得する。別インスタンス化だけで原子性が残ると仮定しない。",
+      "decisions": "隔離対象、AOFと復元、各用途の上限、物理ホスト、必要費用。",
+      "current": "**P0・具体化不足。** Gatewayのownership、presence、Party、chat配信、targeted forward等は同じmultiplexerを使う。ZoneManagerにもRedis registryとoutbox leaseがある。現行マニフェストのRedisは1台、maxmemory 256mb、noevictionである。noevictionは勝手なキー退去を避けるが、上限時の書込失敗やCPU・接続の競合まで除くものではない。",
+      "refs": "[共通Redis構築](P:/UnityProjects/SeamlessMMO/backend/GatewayServer/GatewayComposition.cs:183)、[ZoneManager](P:/UnityProjects/SeamlessMMO/backend/ZoneManagerServer/ZoneManagerServer.cs:35)、[Redis設定](P:/UnityProjects/SeamlessMMO/deploy/k8s/redis.yaml:39)。",
+      "conditional": [
+        [
+          9,
+          "Party/presenceのキー・正本・配置を移す工程だけ、配置に依存しない所有者・TTL契約を受け取る。用途inventory・計測・上限の第一工程は05・08の契約だけで進める。"
+        ]
+      ],
+      "performance_evaluation": {
+        "ac_id": "AC-SEP-04-1",
+        "kind": "isolation_improvement"
+      },
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "Party/presenceのキー・正本・配置を移す工程だけ、配置に依存しない所有者・TTL契約を受け取る。用途inventory・計測・上限の第一工程は05・08の契約だけで進める。",
+          "trigger_id": "party_presence_migration"
+        }
+      ],
+      "wave": 1
+    },
+    {
+      "id": 5,
+      "code": "SEP-05",
+      "title": "機能停止時のゲーム継続範囲",
+      "priority": "P0",
+      "classification": "具体化不足",
+      "file": "05-failure-behavior.md",
+      "deps": [],
+      "related": [
+        21,
+        23
+      ],
+      "scope": "機能・依存先ごとの継続、拒否、読取専用、再同期、切断を一つの表へ揃える。既存の保存障害とdurable死亡・回復契約を基準にする。",
+      "design": "Auth、Progress、Redis、ZoneManager、Zone、管理、ソーシャル、分析を対象に、障害・飽和・古い状態・部分復旧時の受付と再開条件を定める。 採用時の挙動表にSEP-21到達不能の行を必須追加する。対象catalog/期間版/カテゴリの新規付与は最後の耐久running fenceと有効lease内だけ許可し、失効後はunavailable_closedとして拒否する。停止要求後のACK欠落/lease失効はstopping_unconfirmedで停止完了表示を禁止する。対象の再開は最新fenceと新lease受理後、非支配の通常保存・取引・戦闘報酬は継続する。未採用ならSEP-21行は適用外。登録済み保存先の単独復元行も追加し、最新tombstoneと完了報告の再適用まで対象保存先の公開/更新/参加を遮断、無関係な保存先と機能の継続範囲を明記する。",
+      "mvp": "分析停止、住宅停止、Progress保存不可の三例で挙動表を現行入口に対応づけ、未確定な継続箇所を明示する。",
+      "test": "一依存先ずつ止める専用構成で、停止範囲・利用者表示・retry量・復旧後再同期を確認する。推測で戦闘継続や報酬成功を許可しない。",
+      "ac": [
+        "現行機能全部と採用済み機能の全依存先に停止条件、継続範囲、再開条件、利用者と運営への表示がある。未採用機能は適用外とし、採用時に追加する。",
+        "確定できない資産・参加資格を成功扱いせず、継続可能な別機能は表どおりに動く。",
+        "再試行・保持・復旧時の受付が有限で、回復前の旧状態を権威として再利用しない。"
+      ],
+      "handoff": "版付き障害時挙動表、正本一覧、実装入口の対応、障害fixture仕様。 対象は現行機能と採用済み機能。未採用機能の追加は後続採用時の改版として扱う。 W0受理は現行/採用済み機能の対象経路だけとし、未採用SEP-21や未登録の削除ハンドラの行完成を待たない。",
+      "risk": "挙動表変更はゲーム仕様の変更になる。旧版へ戻す場合も処理中の資産commandと回復世代を照合し、確認前に受付を再開しない。",
+      "decisions": "機能ごとの可用性と整合性の優先、読取継続の許容、正式復旧目標。",
+      "current": "**P0・具体化不足。** 保存失敗時のfail-closed、回復のfencing、分析停止時の独立性などは既に個別に設計されている。さらに全機能を並べた「何が壊れると何を止めるか」の契約を揃える必要がある。",
+      "refs": "[分析停止の方針](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/28-gameplay-analytics.md:54)、[Party membership](P:/UnityProjects/SeamlessMMO/backend/GatewayServer/ChatService.cs:93)、[回復・整合性の共通条件](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/00-roadmap.md:90)。",
+      "conditional": [],
+      "adoption_updates": [
+        "SEP-21採用時にscope限定不可用行を改版追加する。これはW0の受理条件に含めず、非支配のP0実証を止めない。支配付与の採用前に該当改版を受理する。実測後にlease/時計差込みで何秒の到達不能がどの付与を止めるか、試験条件・拒否開始/再開時刻・対象scope・未確認範囲を追記し、暫定1秒を実測済み値として扱わない。 ローカル分類cache検証不可の行も採用時に追加する。classification_cache_unavailableでは既存非支配catalog参照を含む全参照あり新規要求を閉鎖し、参照なし通常操作を継続する。既存報酬/クエストの可用性に影響することと、cache再検証・最低版guard/fence照合後の再開条件を記載し、SEP-21分断のみの場合と区別する。 分類切替のACK待ち行では、変更対象の新規付与をclassification_change_pendingとして拒否し、利用者へ「報酬の更新準備中・再試行可能」と専用状態で表示する（汎用Busyやstoppedに置換しない）。無関係な操作と同一入力の保存receipt再送は継続する。deadline超過/中止版ACK待ちはclassification_change_abortingとして「更新中止の復旧待ち」と表示し、対象新規付与は中止版の全対象ACK/有効化受理まで閉鎖、停止対象は停止解除も待つ。採用時にdeadline、担当者、未ACK対象、再試行/expire期限、閉鎖開始/再開時刻とエスカレーション先を行へ記録する。 cache破損時の閉鎖/継続はSEP-21のユーザー決定記録に合わせて採用時に改版する（決定前の閉鎖案は暫定）。長期閉鎖の最大許容時間と超過時判断者/通知先・判断期限も採用前に固定し、期限超過を自動再開条件にしない。",
+        "SEP-11の実ハンドラ登録/保存先採用時に単独復元の影響行を改版追加する。これはW0受理や削除と無関係な最小実証の条件に含めない。復元ゲートを提供する対象経路では改版受理が必須。"
+      ],
+      "dependency_contracts": [],
+      "wave": 0
+    },
+    {
+      "id": 6,
+      "code": "SEP-06",
+      "title": "サービスごとの呼出権限",
+      "priority": "P0",
+      "classification": "具体化不足",
+      "file": "06-service-authorization.md",
+      "deps": [],
+      "related": [
+        24,
+        25,
+        26
+      ],
+      "scope": "呼出元のサービスIDと許可操作を分け、対象user・zone・session・世代の業務検証を残す。通信保護方式の選択だけで操作権限を代替しない。",
+      "design": "入口API・イベント・管理操作の呼出権限表を作り、credentialの発行・失効・rotation・監査と、移行中の新旧鍵の条件を定義する。",
+      "mvp": "読取、資産更新、管理の三権限を一経路で分ける。現行ネットワーク境界と内部認証を維持し、未認証fallbackを追加しない。",
+      "test": "正規だが別用途の資格、改ざん対象ID、古いzone・owner、失効済み鍵、rotation中、監査停止を組み合わせて許否を検証する。",
+      "ac": [
+        "正規ソーシャル用資格でも資産更新・管理APIを呼べず、対象IDの偽装を拒否する。",
+        "許可された操作でも現在のsession・zone・ownershipを確認し、旧世代を拒否する。",
+        "rotation・失効の反映期限を満たし、監査と例外に秘密の生値を残さない。"
+      ],
+      "handoff": "サービスIDとAPI許可表、対象・世代の検証責務、失効とrotation契約。",
+      "risk": "資格情報の復元で失効済み権限を復活させない。移行時の広い暫定許可には期限と対象を持たせ、ゲーム正本検証は常に残す。",
+      "decisions": "資格方式、信頼するproxy、権限粒度、鍵保持先、反映期限。",
+      "current": "**P0・具体化不足。** NetworkPolicyと内部認証は検討済みで、ProgressにはX-Progress-Secretによる共通入口認証がある。機能を別サービスへ増やすと、chat担当が資産APIも呼べるような広い権限を引き継がせない契約が必要になる。",
+      "refs": "[内部境界の既存課題](P:/UnityProjects/SeamlessMMO/docs/system-gap-analysis.md:232)、[Progress共通認証](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/Program.cs:128)。",
+      "conditional": [],
+      "dependency_contracts": [],
+      "wave": 0
+    },
+    {
+      "id": 7,
+      "code": "SEP-07",
+      "title": "独立配備と契約の互換性",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "07-deployment-compatibility.md",
+      "deps": [
+        5,
+        6
+      ],
+      "related": [
+        27,
+        29
+      ],
+      "scope": "API・イベント・schema・catalogの新旧共存条件を定め、独立更新を実証する。別実行ファイルの数だけで独立配備と判定しない。",
+      "design": "現行契約を棚卸しし、許可する版の組合せ、追加→移行→削除、drain、失効、読める保存形式、切戻し禁止条件を定める。",
+      "mvp": "一つの非破壊API変更を選び、新旧Gatewayとサービスを混在させる隔離fixtureを作る。変更済みデータを旧版が読む条件を固定する。",
+      "test": "許可・不許可の版組合せ、部分deploy、schema移行途中、旧イベント、drain中再接続、切戻しを専用環境で確認する。",
+      "ac": [
+        "互換表に載る全組合せが動作し、非互換組合せは受付前に明確に停止する。",
+        "同時更新が必要な依存を特定でき、独立更新の対象では同時deployを要求しない。",
+        "移行後データを失わず切戻せる条件と、切戻してはいけない条件が実証される。"
+      ],
+      "handoff": "API・イベント・schema・catalogの版契約、互換表、隔離deployと切戻し手順。",
+      "risk": "旧版へ戻すだけで保存形式や権限が戻ると扱わない。破壊的schema削除は互換期間終了とバックアップ確認後の別工程にする。",
+      "decisions": "サポートする旧版数・期間、schema管理者、互換不成立時のmaintenance方針。",
+      "current": "**P1・具体化不足。** 実行ファイルが別でも、共有型・カタログ・DB schemaを同時に変えないと動かない構成なら更新は独立しない。ProgressはShared契約とGatewayのカタログをビルド入力に取り込む。共有そのものは欠陥ではないが、境界としてどの版の組合せを許すかが必要である。",
+      "refs": "[Progressのビルド依存](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/ProgressServer.csproj:16)、[更新計画](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/27-release-operations.md)。",
+      "conditional": [],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        }
+      ],
+      "wave": 1
+    },
+    {
+      "id": 8,
+      "code": "SEP-08",
+      "title": "分離を決める計測と障害範囲",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "08-measurement-and-boundaries.md",
+      "deps": [],
+      "related": [
+        20,
+        21,
+        22,
+        28
+      ],
+      "scope": "機能別待機・実行・接続・Busy・再送・outbox年齢と影響範囲を測り、どの分離段階が必要か決める。",
+      "design": "fixtureと実Zone/Clientの測定を分け、混合負荷、正常・飽和・障害の条件、欠測、p95/p99、改善と回帰の合格値を固定する。 引渡しを第1段階の計測・暫定評価契約と、第2段階の正式SLOに分ける。第1段階は同じsource/fixture/負荷の基準線を反復してばらつきを記録し、実証前に相対許容、重要保存の受付率、資源上限、停止条件を設計担当が固定しレビュー担当が受理する。許容値を実証後に動かさない。第2段階は設計担当が対象人数・環境・絶対SLO候補を提示し、レビュー担当が測定可能性を確認し、ユーザーが正式受入値を決定する。 比較元は分離変更前の同一source/設定・fixture・重要保存到着率と低優先機能の混合負荷traceで反復した基準線とする。変更後も同じtraceを再生し、受付率の分母は到着要求数としてBusyを除外しない。無負荷基準線は参考値として別記し、混合負荷の隔離合否には使わない。負荷を変える場合は別シナリオとして事前に基準線を取り直す。 各性能ACに評価kindを固定する。isolation_improvementは01-1・02-2・04-1・17-1、regression_guardは19-1・23-1・24-2。前者は変更前の同じ重要処理到着率で競合burstあり/なしの対照traceを反復し、受付率低下または遅延/Busy増加という干渉がばらつきを超えて実在することを先に確認する。これは無負荷値ではなく競合負荷だけを制御した対照で、変更前/後の改善比較は同一の競合burstありtraceを使う。改善対象指標と方向（受付率は増加、遅延/Busy率は減少）、正の最小改善幅、反復数、ばらつき算出法、信頼区間を試験前に凍結する。改善量の信頼下限が正の最小改善幅を超え、その他の重要指標も事前固定した回帰上限を守ることを暫定合格の条件とする。基準線に干渉がない場合は当該fixture不成立、変更前後が同じまたはノイズ内の場合は改善未実証として暫定合格にしない。regression_guardは変更前の同一traceに対する受付率低下/遅延増加の事前固定した上限を超えないことを条件とし、改善を要求しない。改善ACを回帰ガードへ変更して同じ結果を合格にする場合は採用目的の変更として改版・再受理が必要。 01-1の干渉対照は同じ管理要求・ゲーム入力traceで管理I/O遅延あり/なしを比較し、変更前後は同じ遅延ありtraceで改善を判定する。17-1は現行instance規模から過去の干渉を推測せず、隔離した同一source/設定・同じinstance集中traceについて用途別予算なしの診断runを変更前対照、予算ありのrunを変更後として比較する。対照の診断差分と予算設定を証跡に残し、本番で予算を外さない。対照で干渉が成立しなければfixture不成立で暫定合格にしない。",
+      "mvp": "管理I/O、Progress一機能、Redis一用途の基準線を同じ版と条件で取得し、他機能への影響を記録する。 正式SLOが未決でも第1段階の凍結済み暫定契約を引き渡す。",
+      "test": "計測on/off差、集計漏れ、ラベル増加、停止条件、反復時のばらつきを確認する。CCU推計を実績へ読み替えない。",
+      "ac": [
+        "入力負荷・版・人数・期間・欠測を固定した再現可能な基準線がある。",
+        "機能別資源と影響人数を観測でき、計測自身のCPU・メモリ・通信増加が予算内にある。",
+        "第1段階の基準線・事前固定した相対許容・順序/冪等/fencing不変・有限Busyで暫定判定でき、暫定合格と正式合格を区別する。第2段階の正式SLOはユーザー決定後に影響計画を再判定する。"
+      ],
+      "handoff": "第1段階: 計測辞書、基準線fixtureとばらつき、実証前に設計担当が固定しレビュー担当が受理した相対許容・有限資源・不変条件。第2段階: ユーザーが決定した正式SLOと再判定対象。P0の最小実証は第1段階で進める。 ACごとの評価kind、干渉成立の対照trace、改善指標の方向・正の最小幅・信頼下限と回帰上限。",
+      "risk": "本番への負荷注入を初期工程に含めず、専用環境・停止条件・費用上限を置く。ラベルと生ログは個人情報・秘密を含めない。",
+      "decisions": "正式人数・期間・対象機、SLO、停止値、測定予算、セル分割を比較する条件。 正式SLOの決定は第2段階。暫定基準は第1段階の引渡し前に設計担当とレビュー担当が固定し、未固定時は計測のみを進め性能合否を判定しない。",
+      "current": "**P1・具体化不足。** Prometheusや負荷計画が既にあるため、監視そのものを未検討とはしない。補うのは、機能別待機時間、実行時間、接続枠、Busy率、再試行量、outbox最古年齢、影響ユーザー数から分離を判断する基準である。",
+      "refs": "[負荷計画](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/20-load-capacity.md:22)、[DB分割の判断](P:/UnityProjects/SeamlessMMO/docs/economy-partitioning-design_20260910.md:105)、[H1の範囲外](P:/UnityProjects/SeamlessMMO/docs/home-hosting-h1-h3-migration-plan_20261011.md:12)。",
+      "conditional": [],
+      "dependency_contracts": [],
+      "wave": 0
+    },
+    {
+      "id": 9,
+      "code": "SEP-09",
+      "title": "永続所属とオンライン情報の所有者",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "09-social-ownership.md",
+      "deps": [
+        6,
+        7
+      ],
+      "related": [
+        4,
+        11
+      ],
+      "scope": "永続Guild/Friend、一時Party、presence、接続route、Zoneのvitalsの正本を区別する。既存Redis共有とremote Guild APIを再利用する。",
+      "design": "データ別の所有者・revision・TTL・再検証点・読取cacheを一覧化する。脱退・追放・接続移動とchat/入場/倉庫の競合順を定める。 presence TTLと権限revisionはRedis物理配置に依存しない論理契約とし、SEP-04の配置選択を前提にしない。",
+      "mvp": "一つのParty/Guild変更と別Gatewayの読取・配送で、正本からの再同期と古いrevision拒否を統一する。",
+      "test": "二Gatewayで同時招待・承諾・追放・脱退・再接続・通知逆順を実行し、現在権限と表示の収束を確認する。",
+      "ac": [
+        "各データに正本・有効期限・更新担当が一意に定義され、ローカルcacheを資産権限の正本にしない。",
+        "同時変更でも一ユーザーの所属と役職が確定順へ収束し、古いrevisionが復活しない。",
+        "HP/MP等の高頻度情報を永続所属更新から分け、別Gatewayへの再同期が上限内で完了する。"
+      ],
+      "handoff": "Socialデータ所有者表、membership/権限revision、presence TTLと再同期契約。",
+      "risk": "Partyの一時状態とGuildの永続状態を同じ耐久性とみなさない。所有者切替時は世代を進め、二重writerを残さない。",
+      "decisions": "Party寿命、Guild/Friendの正本経路、presence表示の遅延、退会時所属処理。",
+      "current": "**P1・具体化不足。** Party、Guild、Friend、presenceは既に存在する。分離候補を検討する際、Guildの永続所属・権限、Partyの一時的編成、presenceの有効期限、接続ルート、ZoneのHP/MPを別の正本として定義する必要がある。現在PartyがGateway内でもRedisで共有されることは確認できる。",
+      "refs": "[Party構築](P:/UnityProjects/SeamlessMMO/backend/GatewayServer/GatewayComposition.cs:211)、[Guild API](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/Program.cs:244)、[倉庫権限と所属の設計](P:/UnityProjects/SeamlessMMO/docs/economy-partitioning-design_20260910.md:97)。",
+      "conditional": [],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        }
+      ],
+      "wave": 2
+    },
+    {
+      "id": 10,
+      "code": "SEP-10",
+      "title": "ブロックと公開範囲の横断契約",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "10-block-and-visibility.md",
+      "deps": [
+        6,
+        9
+      ],
+      "related": [
+        25
+      ],
+      "scope": "chat、招待、Friend、住宅、募集、通知に一貫したブロックと公開範囲を適用する。各機能の強制箇所を決める。",
+      "design": "対象ID、片方向/双方、例外、既存所属への影響、policy revision、cache反映期限、障害時の扱いを定める。",
+      "mvp": "chatとParty招待の二入口に同じ契約を適用し、ブロック正本の変更と配信中の競合を処理する。",
+      "test": "別Gateway、cache遅延、block/unblock競合、転送、再接続、旧資格の再利用を確認する。 Redis/pubsub等の失効伝播経路をSEP-04が変更した場合、期限と欠落時の再同期を再確認する。",
+      "ac": [
+        "対象機能と例外が利用者へ説明され、異なる入口で同じ対象IDの規則を守る。",
+        "ブロック変更が決めた期限内に各入口へ反映され、旧cacheで私的情報を漏らさない。",
+        "policy取得不可時の拒否・継続範囲を守り、解除時は新revisionだけを適用する。"
+      ],
+      "handoff": "対象機能・例外表、policy ID/revision、反映期限、強制箇所と障害契約。",
+      "risk": "policy変更を元に戻す場合もrevisionを進める。旧通知・招待を再配信する際は現在policyを再検証する。",
+      "decisions": "account/character対象、既存Party内の例外、muteとの違い、公開情報の範囲。",
+      "current": "**P1・具体化不足。** 通報・ブロックは計画済み。分離後にチャット、Friend、Party招待、住宅訪問、募集、オフライン通知がそれぞれ違うブロック判定をすると、拒否した相手が別機能から接触できる。",
+      "refs": "[ブロックの対象と例外の受入](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/25-moderation-support.md:41)。",
+      "conditional": [],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        }
+      ],
+      "wave": 3
+    },
+    {
+      "id": 11,
+      "code": "SEP-11",
+      "title": "アカウント削除と失効の横断処理",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "11-account-deletion-revocation.md",
+      "deps": [
+        5,
+        6
+      ],
+      "related": [
+        23,
+        25,
+        26
+      ],
+      "scope": "管理Auth削除と利用者向け退会を区別する。第1段階は05・06の最小契約だけで共通削除契約とfixtureを提供し、第2段階で現行の採用済み担当を登録・統合する。初期登録候補をAuthのaccount/資格、Progressの所持品・通貨・クエスト、Guild/Friend、GatewayのParty、Housing DB、取引outbox、Redisのpresence/sessionと列挙する。この一覧は削除ハンドラが実装済みという意味ではない。採用と実配備・保存先を棚卸しして対象/適用外と担当を記録する。未採用Mail・通知・投影・音声等は採用時に登録してから実退会対応を有効にする。",
+      "design": "削除受付ID、tombstone、入場停止、処理状態、各正本の完了条件、保持・匿名化・復元時の拒否を定める。Auth行削除だけを完了にしない。 削除ハンドラ登録契約には、対象kind、tombstone版と受理位置、保持/削除/匿名化の宣言、未完了資産の処置、完了報告IDを含める。tombstoneと削除受付ログはAuth/Progressの片側復元だけで消えない独立した耐久保存先に置くか、再入場前に最新削除ログを必ず再適用する復元ゲートを選び、設計段階で保存先と手順を固定する。 第1段階の共通fixture仕様はsubject kind/ID、tombstone ID/単調版、受理位置、event ID/版、保存先復元位置、期待する拒否/保持/匿名化/完了結果を固定する。共通テストベクタに削除前、削除中、削除済み、旧版再送、遅着event、バックアップ復元、rebuildを含め、各利用先が独自に削除の意味を変えない。各ハンドラはtombstone受理後の遅着event・再送・rebuildを拒否または無視し、許可された監査保持以外に個人データや参加/付与資格を再生成しない。復元ゲートは登録済みの全ハンドラの保存先が対象であり、Housing DB、採用後のMail/通知store/投影を含む。一つだけ復元しても、最新tombstoneと完了報告の照合・再適用が済むまで利用者向け読取・更新・参加を遮断し、隔離された検査のみ許す。削除ログの最新性を証明できない場合も遮断を維持する。",
+      "mvp": "第1段階では状態機械、登録契約、共通fixture仕様とテストベクタを作り、05・06の設計受理後にW1で引き渡す。fixture成功を実退会の合格にしない。第2段階は07・09・10の該当契約を受け取り、隔離accountで入場停止→失効→一つのProgress/所属処理→照合を実証し、失敗地点から再開する。",
+      "test": "処理の各境界で停止し、ログイン・旧token・取引・所属変更・バックアップ復元・同一要求再送を確認する。 共通ベクタを全登録ハンドラへ適用し、各保存先の単独復元とtombstone照合不可、完了報告再適用前の遮断、遅着/再送/rebuild後の非復活を必須確認する。",
+      "ac": [
+        "削除中と削除済みの主体が旧token・新規ログイン・再接続でゲームへ復帰しない。",
+        "部分失敗の状態を照会でき、同じ要求で安全に再開し、IDを別ユーザーへ再利用しない。",
+        "全登録保存先を個別復元しても、最新tombstoneと完了報告の照合・再適用前に利用者へ公開しない。遅着event・再送・rebuildが削除済みのデータ・資格を復活させない。"
+      ],
+      "handoff": "第1段階: 退会状態機械、削除ハンドラ登録契約、共通fixture仕様とテストベクタ、tombstoneの耐久保存先と復元ゲート方式の決定・受理位置/保存先復元位置の意味、候補担当/保存先と対象・適用外の台帳。03・13・14・15・18・19・24は削除ベクタ検証の前にこの版を必須で受け取り、本来の最小実証は止めない。第2段階: 該当する07・09・10の受理、実ハンドラ登録・失効・全保存先の復元ゲートと完了報告。",
+      "risk": "削除は単純rollbackできない。dry-run・隔離DB・バックアップ照合を先行し、資産の保持と確定済み取引を勝手に取り消さない。 登録済みの全ハンドラの保存先を個別に復元した後は最新tombstoneを照合・再適用するまで入場を閉じる。削除ログの保存場所と復元ゲートを未確定のまま退会を提供しない。",
+      "decisions": "利用者向け退会の採用、本人確認、保持方針、猶予、処理完了の定義。",
+      "current": "**P1・具体化不足。** 回復と既存セッション失効は計画済み。一方、管理パネルのアカウント削除はゲーム進行削除とトークン・接続の即時失効を伴わないと明記されている。これは既存機能の明示された範囲であり、完成した利用者向け退会経路ではない。",
+      "refs": "[削除範囲](P:/UnityProjects/SeamlessMMO/docs/control-panel-data-management_20260923.md:15)、[回復後失効](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/26-account-recovery.md:42)。",
+      "conditional": [
+        [
+          7,
+          "第2段階の独立配備・API/保存形式の変更時に互換契約を受け取る。第1段階の状態機械と共通fixtureは待たない。"
+        ],
+        [
+          9,
+          "第2段階で所属/presenceの実削除と失効を統合する前に所有者契約を受け取る。"
+        ],
+        [
+          10,
+          "第2段階でpolicyの実失効を統合する前に現在revision契約を受け取る。"
+        ]
+      ],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": 1,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": 1,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": 2,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "第2段階の独立配備・API/保存形式の変更時に互換契約を受け取る。第1段階の状態機械と共通fixtureは待たない。",
+          "trigger_id": "deletion_external_contract_or_storage_change"
+        },
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": 2,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "第2段階で所属/presenceの実削除と失効を統合する前に所有者契約を受け取る。",
+          "trigger_id": "deletion_membership_presence_integration"
+        },
+        {
+          "contract_id": "SEP-10",
+          "provider": "SEP-10",
+          "provider_stage": null,
+          "consumer_stage": 2,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "第2段階でpolicyの実失効を統合する前に現在revision契約を受け取る。",
+          "trigger_id": "deletion_policy_revocation_integration"
+        }
+      ],
+      "wave": 1
+    },
+    {
+      "id": 12,
+      "code": "SEP-12",
+      "title": "アカウントとキャラクターと名前の分離",
+      "priority": "P2",
+      "classification": "具体化不足",
+      "file": "12-account-character-names.md",
+      "deps": [
+        6,
+        7,
+        9
+      ],
+      "related": [
+        3,
+        12,
+        26
+      ],
+      "scope": "複数character採用時にaccount主体、プレイ主体、公開名、共有資産、character所属を分ける。採用しない場合は現行userIdの責務を文書化して終了できる。",
+      "design": "共有/個別データ表、安定ID、名前の一意範囲・正規化・予約・改名・削除、現行userIdからの移行を定める。",
+      "mvp": "採用時のみ隔離データで一account二characterの選択と共有/個別保存を実装し、一意な名前予約を確定する。",
+      "test": "同時作成・改名、選択中切断、character変更、削除との取引競合、旧データ移行を確認する。",
+      "ac": [
+        "account/character/表示名の権威と共有資産の単位が一意で、表示名を保存キーにしない。",
+        "同時作成と改名でも名前の一意規則を守り、予約期限とID再利用を制御できる。",
+        "character切替・再送・移行で共有資産を二重付与せず、旧データを照合して復元できる。"
+      ],
+      "handoff": "主体と保存キーの対応、名前契約、共有資産表、採否と移行判断。",
+      "risk": "本番の保存キーを一括変更しない。移行対応表を永続保持し、切戻し時の新characterデータを読める条件を確認する。",
+      "decisions": "複数characterの採否、共有倉庫/通貨、ワールド移転、名前の範囲と変更規則。",
+      "conditional": [
+        [
+          11,
+          "character削除を提供する場合、退会状態機械とID失効を拡張して引き継ぐ。"
+        ]
+      ],
+      "current": "**P2・具体化不足。** 複数キャラクターと共有資産の必要性は経済設計に言及されている。さらにログイン主体、プレイ主体、公開名、account共有倉庫、character単位の所属・進行の責務を決める必要がある。専用CharacterServerの採用は未確定。",
+      "refs": "[account集約の未決事項](P:/UnityProjects/SeamlessMMO/docs/economy-partitioning-design_20260910.md:39)、[現行Auth API](P:/UnityProjects/SeamlessMMO/backend/Protos/Auth/auth.proto:8)。",
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "character_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "character削除を提供する場合、退会状態機械とID失効を拡張して引き継ぐ。",
+          "trigger_id": "character_deletion_integration"
+        }
+      ],
+      "wave": 3
+    },
+    {
+      "id": 13,
+      "code": "SEP-13",
+      "title": "オフライン通知と配送",
+      "priority": "P2",
+      "classification": "検討記録なし候補",
+      "file": "13-offline-notifications.md",
+      "deps": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "related": [
+        25
+      ],
+      "scope": "利用者向け通知の永続保存・既読・期限・複数端末配送を扱う。Progress invalidationと取引outboxの正本配送は置き換えない。",
+      "design": "通知ID、確定元イベント、受取先、既読位置、集約、保持と削除、上限、再配送、現在policy検証を定める。表示通知から資産付与しない。 削除統合はSEP-11のハンドラ登録契約を利用する。対象データ、保持/削除/匿名化、未完了処理、完了報告を宣言し、独自に削除主体への付与・参加を再開しない。 新着郵便は通知の一種別とし、通知の既読は告知の既読だけを表す。郵便本文の既読と経済確定receiptに基づく受取表示はSEP-14が所有し、資産claimの正本は既存経済側に置く。通知TTLが郵便期限より短くても郵便一覧と受取権利は残る。 SEP-11#1の必須受理が止めるのは削除ベクタ検証だけで、本計画本来の資源隔離/投影/配送等の最小実証は止めない。先行した本体実証を削除検証済みとは表示せず、削除ACと実退会統合の受入は別に残す。",
+      "mvp": "一種類の確定済み通知でオフライン保存と次回読取を行い、接続中pushと同じ通知IDを使う。",
+      "test": "オフライン→再接続、通知重複・逆順・欠番、二端末既読、配送停止、対象削除・blockを確認する。 SEP-11の実連携前は合成tombstone fixtureで拒否と保持・完了報告を検証し、接続後に実際の削除途中の同じシナリオを再実行する。 SEP-11第1段階の共通ベクタを使用し、担当保存先の単独復元、tombstone後の遅着event・再送・rebuild、完了報告再適用を確認する。削除対象の再生成と付与/参加を拒否し、法定等の監査保持は宣言済み範囲だけに限定する。",
+      "ac": [
+        "確定イベントと通知IDが対応し、再送・push/readの重複でも受取側が収束する。",
+        "既読・期限・保持量が契約どおりで、既読操作が資産の受領状態を変更しない。",
+        "配送停止が正本の確定を巻き戻さず、再開時に現在の受取資格と公開方針を守る。"
+      ],
+      "handoff": "通知IDと配送/既読契約、容量・保持規則、offline/read/push経路。",
+      "risk": "通知store切替時は配送位置を固定する。失効済み通知や削除主体へ再配信せず、移行で未読を二重生成しない。",
+      "decisions": "採用する通知種別、保持期間、端末同期、重要通知の保存保証。",
+      "current": "**P2・検討記録なし候補。** Progressの更新通知、取引outbox、Party/Guild配信は存在するが、利用者向けオフライン通知の保存・既読・期限・複数端末配送を統合する責務は確認できなかった。既存outboxを無いものと扱わず、表示用通知と正本の変更配送を分ける。",
+      "refs": "evidence.jsonのdelivery検索は0件。比較対象は[既存Progress更新通知](P:/UnityProjects/SeamlessMMO/docs/ordinary-progress-integration-validation_20260910.md:36)と[取引通知契約](P:/UnityProjects/SeamlessMMO/docs/trade-contract_20260910.md:147)。",
+      "conditional": [
+        [
+          11,
+          "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。"
+        ]
+      ],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-10",
+          "provider": "SEP-10",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#1",
+          "provider": "SEP-11",
+          "provider_stage": 1,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "deletion_vector_validation",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "trigger_id": "deletion_vector_validation"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "real_account_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。",
+          "trigger_id": "sep_13_real_account_deletion_integration"
+        }
+      ],
+      "wave": 4
+    },
+    {
+      "id": 14,
+      "code": "SEP-14",
+      "title": "ゲーム内郵便と添付資産",
+      "priority": "P2",
+      "classification": "検討記録なし候補",
+      "file": "14-mail-and-attached-assets.md",
+      "deps": [
+        2,
+        6,
+        7,
+        11
+      ],
+      "related": [
+        9,
+        23
+      ],
+      "scope": "郵便本文・一覧と添付資産の預かり/受取権利/引出しを分ける。採用時は既存経済の原子性と操作IDを再利用する。",
+      "design": "送付ID、資産escrow、受取ID、期限・返品・満杯・削除主体・一括補填を定義する。本文サービスはInventoryへ直接加算しない。 削除統合はSEP-11のハンドラ登録契約を利用する。対象データ、保持/削除/匿名化、未完了処理、完了報告を宣言し、独自に削除主体への付与・参加を再開しない。 資産の預かりとclaimは既存経済設計の受取保留・操作ID・原子性・正本APIを再利用し、郵便側に独自escrow台帳を作らない。必要な経済契約が実装・検証されていなければ確定イベントと受取権利のfixtureまでに限定し、実資産を扱わない。郵便本文の既読はMail正本が管理する。添付受取表示は経済側の確定receiptから導出し、Mail側の表示状態を資産claimの判定根拠にしない。本文既読・受取表示を新着告知の既読・TTLと連動させない。 claim・期限切れ・返品・運営補填による添付処置は、既存経済側の同一受取権利行に対する期待版CASまたは同一TXの排他的遷移とする。権利ID、操作IDと入力を固定し、経済正本の時刻で期限を検証する。pendingからclaim/期限切れ処置の一つだけを確定し、確定済みの権利を別所有者へ再付与しない。運営補填が別の新規資産を必要とする場合は、この権利の再利用ではなく承認・収支付きの別発行として扱う。Mailの期限/返品/受取表示は確定receiptから導出し、経済状態を先回りして書き換えない。 SEP-11#1の必須受理が止めるのは削除ベクタ検証だけで、本計画本来の資源隔離/投影/配送等の最小実証は止めない。先行した本体実証を削除検証済みとは表示せず、削除ACと実退会統合の受入は別に残す。",
+      "mvp": "システム発の一通・一種類の添付を対象とする。既存経済側の受取保留・操作ID・原子性・正本APIが検証済みの場合だけ実資産で預かりと引出しを実証する。未成立なら確定イベントと受取権利fixtureまでとし、独自escrowを作らない。ユーザー間郵便・通知連携・実退会は対応する条件付き契約の後続工程とする。",
+      "test": "引出しcommitの応答断、同時受取、満杯、期限境界、返品、担当停止、削除途中で資産収支を照合する。 SEP-11の実連携前は合成tombstone fixtureで拒否と保持・完了報告を検証し、接続後に実際の削除途中の同じシナリオを再実行する。 新着通知が期限切れ・既読でも郵便本文/受取は契約どおり残り、二端末の本文既読がMail正本へ収束することを確認する。 SEP-11第1段階の共通ベクタを使用し、担当保存先の単独復元、tombstone後の遅着event・再送・rebuild、完了報告再適用を確認する。削除対象の再生成と付与/参加を拒否し、法定等の監査保持は宣言済み範囲だけに限定する。 期限境界でclaimと返品/期限切れjobを同時実行し、両側のcommit順、commit後応答喪失と再送、補填処置との競合を試す。一つの経済遷移だけが勝ち、敗者は同じ確定receiptへ収束し、資産総量を照合する。",
+      "ac": [
+        "本文既読はMail正本、添付受取表示は経済確定receiptに基づき、告知既読とは独立する。資産claimは既存経済正本だけが判定し、添付を一度しか引き出せない。fixtureの成功を実資産の受入に数えない。",
+        "同一受取権利の受取・期限切れ・返品・補填処置がCASまたは同一TXで排他となり、期限境界でも受取人の取得と送り主への返品が両立しない。満杯・応答喪失でも収支と確定receiptを保持し、部分確定を成功表示しない。",
+        "大量送付と受取がSEP-02の保存予算を守り、監査で預かりと最終所有を追跡できる。"
+      ],
+      "handoff": "Mail本文/既読/期限と既存経済受取権利へのadapter契約、再利用する操作IDと資産収支、返品状態機械。経済未成立時はfixtureの成立範囲と未実証箇所。 同一受取権利のclaim/期限切れ/返品/補填処置の排他遷移とreceipt導出、期限境界の競合結果。",
+      "risk": "有効な預かり資産を持つ郵便を単に削除しない。切戻しは新規送付停止→未完了照合→受取継続可否の判断で行う。",
+      "decisions": "郵便の採否、送付対象、期限、手数料、返品、運営補填の許可。",
+      "current": "**P2・検討記録なし候補。** 郵便一覧・本文・期限と、添付アイテム・通貨の預かり・受取権利・引出しを分ける設計を確認できなかった。郵便はMMORPGで使われる候補だが、この作品への採用は未確定。",
+      "refs": "evidence.jsonのdelivery検索は0件。[既存の市場受取権利](P:/UnityProjects/SeamlessMMO/docs/economy-partitioning-design_20260910.md:84)は関連設計だが郵便の完成契約ではない。",
+      "conditional": [
+        [
+          11,
+          "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。"
+        ],
+        [
+          13,
+          "新着郵便の通知連携を採用する工程だけ通知IDと配送契約を受け取る。"
+        ],
+        [
+          10,
+          "ユーザー間郵便または受取公開方針にblockを適用する工程だけ現在policy契約を受け取る。"
+        ]
+      ],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-02",
+          "provider": "SEP-02",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#1",
+          "provider": "SEP-11",
+          "provider_stage": 1,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "deletion_vector_validation",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "trigger_id": "deletion_vector_validation"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "real_account_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。",
+          "trigger_id": "sep_14_real_account_deletion_integration"
+        },
+        {
+          "contract_id": "SEP-13",
+          "provider": "SEP-13",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "新着郵便の通知連携を採用する工程だけ通知IDと配送契約を受け取る。",
+          "trigger_id": "mail_notification_adoption"
+        },
+        {
+          "contract_id": "SEP-10",
+          "provider": "SEP-10",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "ユーザー間郵便または受取公開方針にblockを適用する工程だけ現在policy契約を受け取る。",
+          "trigger_id": "user_mail_block_adoption"
+        }
+      ],
+      "wave": 2
+    },
+    {
+      "id": 15,
+      "code": "SEP-15",
+      "title": "自動パーティ募集とマッチメイク",
+      "priority": "P2",
+      "classification": "検討記録なし候補",
+      "file": "15-party-finder-matchmaking.md",
+      "deps": [
+        9,
+        10,
+        17,
+        11
+      ],
+      "related": [
+        4,
+        5
+      ],
+      "scope": "募集候補の検索、マッチ成立、Party確定、Dungeon予約を別責務にする。既存Partyの招待と自動募集を混同しない。",
+      "design": "募集ticket、条件、ロール、成立版、参加承諾、期限・取消、Party正本と予約の確定順を定義する。手動募集からの拡張も比較する。 削除統合はSEP-11のハンドラ登録契約を利用する。対象データ、保持/削除/匿名化、未完了処理、完了報告を宣言し、独自に削除主体への付与・参加を再開しない。 SEP-11#1の必須受理が止めるのは削除ベクタ検証だけで、本計画本来の資源隔離/投影/配送等の最小実証は止めない。先行した本体実証を削除検証済みとは表示せず、削除ACと実退会統合の受入は別に残す。",
+      "mvp": "一コンテンツの手動募集と参加承諾から始め、採用する場合だけ自動編成を追加する。MMRや高度な最適化は初期範囲にしない。",
+      "test": "同時参加、通常招待との競合、成立中脱退、予約失敗、欠員、再接続、block変更を確認する。 SEP-11の実連携前は合成tombstone fixtureで拒否と保持・完了報告を検証し、接続後に実際の削除途中の同じシナリオを再実行する。 SEP-11第1段階の共通ベクタを使用し、担当保存先の単独復元、tombstone後の遅着event・再送・rebuild、完了報告再適用を確認する。削除対象の再生成と付与/参加を拒否し、法定等の監査保持は宣言済み範囲だけに限定する。",
+      "ac": [
+        "一ユーザーが複数の成立済み組と入場予約へ同時確定しない。",
+        "Party確定とinstance予約の部分失敗が定義した取消・保留へ収束し、孤児枠が残らない。",
+        "検索量・ticket保持・成立処理が有限で、現在membershipとblockを確定時に検証する。"
+      ],
+      "handoff": "募集ticketと成立状態機械、Party/instanceとの確定順、期限・取消契約。",
+      "risk": "切戻し時は新ticket受付を止め、成立済みticketを同じIDで完了または取消する。既存Partyを無断解散しない。",
+      "decisions": "採否、手動/自動、ロール条件、言語/遅延条件、公平性、欠員補充。",
+      "current": "**P2・検討記録なし候補。** Partyの作成・招待とDungeonの割当があることは、自動募集の存在を意味しない。ロール・レベル・コンテンツ条件・言語・遅延などで候補を組む責務の設計を確認できなかった。",
+      "refs": "evidence.jsonのgrouping検索1件は参加待ちオブジェクトのコメントで、募集機能ではない。[既存Party仕様](P:/UnityProjects/SeamlessMMO/docs/party-system-spec.md)と[Dungeon設計](P:/UnityProjects/SeamlessMMO/docs/dungeon-system-design_20260909.md)を照合。 [Dungeonの満員待機に関する既存未決事項](P:/UnityProjects/SeamlessMMO/docs/dungeon-system-design_20260909.md:24)。募集ticket、ログイン待機券、instance満員待機は別の対象単位として採否を決める。",
+      "conditional": [
+        [
+          11,
+          "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。"
+        ]
+      ],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-10",
+          "provider": "SEP-10",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-17",
+          "provider": "SEP-17",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#1",
+          "provider": "SEP-11",
+          "provider_stage": 1,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "deletion_vector_validation",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "trigger_id": "deletion_vector_validation"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "real_account_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。",
+          "trigger_id": "sep_15_real_account_deletion_integration"
+        }
+      ],
+      "wave": 4
+    },
+    {
+      "id": 16,
+      "code": "SEP-16",
+      "title": "ログイン待機列と全体の入場制御",
+      "priority": "P2",
+      "classification": "検討記録なし候補",
+      "file": "16-login-queue-admission.md",
+      "deps": [
+        5,
+        6,
+        8,
+        17
+      ],
+      "related": [
+        20,
+        26
+      ],
+      "scope": "Auth成功と待機券と入場予約とplacement確定を区別し、複数Gatewayで全体とZone別の容量を守る。",
+      "design": "待機券ID、順番、資格、容量単位、期限、再接続猶予、予約返却、復旧後の一斉再接続を定義する。小規模ではBusy案も比較する。",
+      "mvp": "隔離構成で一つの満員条件を作り、有限待機列と一意な入場予約を実証する。既存playerの復帰枠を区別する。 最小fixtureでは隔離した有限予約storeを使い、共有Redisへの実配備は条件付き前提を満たしてから行う。",
+      "test": "Gateway増減、再送、券偽装、満員Zone、予約期限、Redis停止、復旧直後の集中を確認する。",
+      "ac": [
+        "同じ券を複数Gatewayへ送っても一つの予約しか得られず、総枠とZone枠を越えない。",
+        "満員・切替・再接続時の順番と猶予が決めた公平性を守り、既存playerの枠を奪わない。",
+        "待機・予約・再試行量が有限で、依存障害時は新規入場を安全に停止・再開できる。"
+      ],
+      "handoff": "待機券と入場予約契約、容量・公平性、全体/Zone別受付の測定。",
+      "risk": "待機列切替時に予約数をゼロへ戻さない。処理中placementと既存playerを照合してから新規枠を解放する。",
+      "decisions": "待機列の採否、容量単位、公平性、復帰猶予、入場の案内。",
+      "current": "**P2・検討記録なし候補。** 認証制限、Zone容量、placement受付、負荷試験計画はある。これらとは別に、満員時の待機券・順番・再接続猶予を複数Gatewayで管理する専用契約は確認できなかった。",
+      "refs": "evidence.jsonのgrouping検索にログイン待機設計は無し。[既存負荷シナリオ](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/20-load-capacity.md:22)。",
+      "conditional": [
+        [
+          4,
+          "待機券・入場予約を共有Redisへ保存する工程、またはRedis配置を変える工程だけ用途/容量/失効契約を受け取る。"
+        ]
+      ],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-17",
+          "provider": "SEP-17",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-04",
+          "provider": "SEP-04",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "待機券・入場予約を共有Redisへ保存する工程、またはRedis配置を変える工程だけ用途/容量/失効契約を受け取る。",
+          "trigger_id": "shared_redis_admission_storage"
+        }
+      ],
+      "wave": 3
+    },
+    {
+      "id": 17,
+      "code": "SEP-17",
+      "title": "常設世界と一時インスタンスの実行資源",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "17-world-instance-resources.md",
+      "deps": [
+        5,
+        7,
+        8
+      ],
+      "related": [
+        5,
+        20,
+        23
+      ],
+      "scope": "常設Zone、一時Dungeon、Housing、イベント会場の寿命と実行予算を分ける。allocationとsimulationの権威を混同しない。",
+      "design": "予約ID、用途、容量、起動世代、warm pool、lease、再入場、drain、空instanceと孤児予約の回収を定める。 参加中・回復中の判定源は既存Dungeonの予約ID/zone incarnationと現在placement/admissionの正本とし、Party一覧だけから空instanceと判定しない。将来membershipを資格に使う範囲だけSEP-09を追加で受け取る。",
+      "mvp": "常設Zoneを維持した専用構成で、一用途の一時instanceを予約→起動→参加→退出→回収まで通す。",
+      "test": "同時作成、起動失敗、party解散、接続断、再入場、drain、allocator停止、孤児予約を確認する。 競合burstあり/なしで変更前の干渉を確認し、変更後の同一burstありtraceで事前固定した正の改善幅を判定する。変更なしの対照が同じ値を返すケースを暫定合格としない。 現行のinstance規模が小さくても、同じ隔離fixtureの用途別予算なし診断runを対照として干渉の実在を確認し、同じ集中traceの予算ありrunで正の改善を要求する。対照の診断差分を明示し、本番の予算を解除しない。 予算あり/なしの診断runは同じbuild・instance起動/予約/配置/回収・workerのコード経路を通し、差分を予算設定だけに限定する。予算なし専用のmock・別scheduler・別allocatorへ置換せず、設定差分と主要call path/traceで同じ経路であることを確認する。 同一経路の合否基準は試験前にspan辞書・対応付け規則・除外対象を固定する。両runで同じ起動/予約/配置/回収/worker要求IDを対応付け、予算チェック・予算待機・拒否そのもののspanだけを除いた正規化call span種別と親子のcall edge集合が一致することを必須とする。予算拒否で後続に進めない要求は同一受付/予算判定点までの経路を比較し、別途両runで受付成功する共通probeで後続全経路の一致を確認する。出現回数と待機時間は一致を要求せず性能差として測る。未対応要求/欠測、固定した除外外のspan/edge差分、専用mock/別実装への迂回があれば同一経路は不合格とし、隔離の暫定合格にも数えない。 共通probeの選択基準・要求一覧/入力・起動/予約/配置/回収/worker各経路のカバレッジ・両runで受付成功する条件も試験前に固定する。結果を見て成功した要求だけをprobeへ選び直さず、予定probeが拒否/欠測なら同一経路証明は不成立として再設計・改版後に試験をやり直す。",
+      "ac": [
+        "一時instanceの集中で常設ZoneのCPU/入場枠SLOを破らず、用途別資源予算を守る。 性能はSEP-08第1段階の変更前同一混合負荷基準線と事前固定した相対許容で暫定判定し、正式SLO未決時に正式合格とせず、確定後に再判定する。 評価kindはisolation_improvement。変更前に干渉がばらつきを超えて実在し、変更後に事前固定した方向の改善量の信頼下限が正の最小改善幅を超えることを要求する。同等/ノイズ内または干渉なしでは暫定合格にしない。他の重要指標の回帰上限も守る。",
+        "予約と起動世代を照合し、旧instanceへ参加させず、同じ予約の二重起動を拒否する。",
+        "空instanceと孤児予約を期限内に回収し、参加中・回復中のplayerを誤って破棄しない。"
+      ],
+      "handoff": "用途別資源予算、allocation/lease/drain/回収状態機械、最小対向経路。",
+      "risk": "台数縮小だけでZoneを破棄しない。現在参加とdurable状態を照合し、常設世界のsource retirementを既存契約に従わせる。",
+      "decisions": "各用途の台数/CPU/メモリ、warm数、再入場期限、Agones採否と配備環境。",
+      "current": "**P1・具体化不足。** ダンジョン、住宅、blue/green、Agonesの計画を活かし、常設世界、一時Dungeon、Housing、イベント会場の容量予算と寿命を分ける。割当設計自体は検討済みなので新機能として数えない。",
+      "refs": "[Dungeon予約](P:/UnityProjects/SeamlessMMO/docs/dungeon-system-design_20260909.md:169)、[H1のFleet配置](P:/UnityProjects/SeamlessMMO/docs/home-hosting-h1-h3-migration-plan_20261011.md:98)。 [Dungeonの満員待機に関する既存未決事項](P:/UnityProjects/SeamlessMMO/docs/dungeon-system-design_20260909.md:24)。募集ticket、ログイン待機券、instance満員待機は別の対象単位として採否を決める。",
+      "conditional": [
+        [
+          9,
+          "Party/Guild membershipをinstance資格・再入場判断へ追加する工程だけ現在権限revision契約を受け取る。"
+        ]
+      ],
+      "performance_evaluation": {
+        "ac_id": "AC-SEP-17-1",
+        "kind": "isolation_improvement",
+        "control": "isolated_instance_run_without_budget"
+      },
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "Party/Guild membershipをinstance資格・再入場判断へ追加する工程だけ現在権限revision契約を受け取る。",
+          "trigger_id": "instance_membership_eligibility"
+        }
+      ],
+      "wave": 2
+    },
+    {
+      "id": 18,
+      "code": "SEP-18",
+      "title": "市場検索と資産確定と履歴保守",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "18-market-projection-history.md",
+      "deps": [
+        2,
+        6,
+        7,
+        8,
+        11
+      ],
+      "related": [
+        9,
+        23
+      ],
+      "scope": "経済の検索投影と履歴workerを資産確定から隔離する。既存の経済分割設計を再利用し、Inventory/Walletを最初から別DBにしない。",
+      "design": "確定event ID、projection版、再構築位置、遅延表示、検索予算、履歴保持と操作ID重複拒否の寿命を定める。 削除統合はSEP-11のハンドラ登録契約を利用する。対象データ、保持/削除/匿名化、未完了処理、完了報告を宣言し、独自に削除主体への付与・参加を再開しない。 SEP-11#1の必須受理が止めるのは削除ベクタ検証だけで、本計画本来の資源隔離/投影/配送等の最小実証は止めない。先行した本体実証を削除検証済みとは表示せず、削除ACと実退会統合の受入は別に残す。",
+      "mvp": "一種類の確定済み出品または取引結果を投影し、読取とrebuildを別worker予算で実証する。市場未実装なら確定イベントfixtureまでを先行する。",
+      "test": "投影停止・重複・逆順・rebuild、古い出品への購入/取消、履歴清掃、Primaryの混合負荷を確認する。 SEP-11の実連携前は合成tombstone fixtureで拒否と保持・完了報告を検証し、接続後に実際の削除途中の同じシナリオを再実行する。 SEP-11第1段階の共通ベクタを使用し、担当保存先の単独復元、tombstone後の遅着event・再送・rebuild、完了報告再適用を確認する。削除対象の再生成と付与/参加を拒否し、法定等の監査保持は宣言済み範囲だけに限定する。",
+      "ac": [
+        "検索結果が古くても資産担当が正本を再検証し、二重販売・不正取消を起こさない。",
+        "投影停止とrebuildが資産保存予算を守り、正本から一意に再構築できる。",
+        "履歴清掃で必要な重複拒否・再送結果・監査を失わず、保持上限を満たす。"
+      ],
+      "handoff": "投影eventと位置契約、rebuild/清掃worker、Primaryへの負荷上限。",
+      "risk": "projectionを正本へ昇格しない。切戻しではindex版を切り替え、資産TXを巻き戻さない。履歴削除は再送期限と世代失効の条件を守る。",
+      "decisions": "市場の先行範囲、検索条件、許容遅延、履歴保持、read store。",
+      "current": "**P1・具体化不足。** 検索投影・履歴分離は既に経済設計にある。追加するのは、投影workerの実行担当、再構築、遅延の表示、削除・廃止、読取サービスの容量、障害時に市場の何を継続するかである。",
+      "refs": "[読取投影と履歴](P:/UnityProjects/SeamlessMMO/docs/economy-partitioning-design_20260910.md:49)、[購入時正本再検証](P:/UnityProjects/SeamlessMMO/docs/economy-partitioning-design_20260910.md:91)。",
+      "conditional": [
+        [
+          11,
+          "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。"
+        ]
+      ],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-02",
+          "provider": "SEP-02",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#1",
+          "provider": "SEP-11",
+          "provider_stage": 1,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "deletion_vector_validation",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "trigger_id": "deletion_vector_validation"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "real_account_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。",
+          "trigger_id": "sep_18_real_account_deletion_integration"
+        }
+      ],
+      "wave": 2
+    },
+    {
+      "id": 19,
+      "code": "SEP-19",
+      "title": "分析と監査証拠と不正検知と処分",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "19-analytics-audit-sanctions.md",
+      "deps": [
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "related": [
+        24,
+        25,
+        28
+      ],
+      "scope": "任意欠測を許す分析、耐久が必要な資産監査、検知、案件管理、処分を配送保証と権限で分ける。",
+      "design": "event辞書、ID・版、欠測と重複、証拠保持、閲覧権限、検知rule版、承認、処分/解除IDを定める。 削除統合はSEP-11のハンドラ登録契約を利用する。対象データ、保持/削除/匿名化、未完了処理、完了報告を宣言し、独自に削除主体への付与・参加を再開しない。 SEP-11#1の必須受理が止めるのは削除ベクタ検証だけで、本計画本来の資源隔離/投影/配送等の最小実証は止めない。先行した本体実証を削除検証済みとは表示せず、削除ACと実退会統合の受入は別に残す。",
+      "mvp": "一イベントの分析と監査を分け、検知は監視モードで案件化する。自動BANは初期範囲に含めない。",
+      "test": "分析停止、監査配送断、証拠遅着、rule再評価、重複案件、誤処分解除、削除主体を確認する。 SEP-11の実連携前は合成tombstone fixtureで拒否と保持・完了報告を検証し、接続後に実際の削除途中の同じシナリオを再実行する。 SEP-11第1段階の共通ベクタを使用し、担当保存先の単独復元、tombstone後の遅着event・再送・rebuild、完了報告再適用を確認する。削除対象の再生成と付与/参加を拒否し、法定等の監査保持は宣言済み範囲だけに限定する。",
+      "ac": [
+        "分析停止がゲームSLOと必須監査の保存を妨げず、分析の欠測を検出できる。 性能はSEP-08第1段階の変更前同一混合負荷基準線と事前固定した相対許容で暫定判定し、正式SLO未決時に正式合格とせず、確定後に再判定する。 評価kindはregression_guardであり、受付率低下・遅延増加等の事前固定した回帰上限を超えないことを要求し、改善必須のACとは区別する。",
+        "検知担当が直接広い処分権限を持たず、証拠・rule版・承認・解除を追跡できる。",
+        "再配送・再評価・担当停止で重複処分せず、証拠保持と閲覧制限を守る。"
+      ],
+      "handoff": "分析/監査の配送保証、event辞書、検知から案件・処分への権限契約。",
+      "risk": "欠測可能なqueueに必要監査を混在させない。rule切戻しで既存処分を無条件解除せず、処分は別の監査付き操作にする。",
+      "decisions": "必須監査の分類、保持と閲覧権限、対応体制、承認基準、検知の監視期間。",
+      "current": "**P1・具体化不足。** 分析・検知・処分・案件管理は別計画として存在する。重要なのは、任意に欠測できる分析と、資産監査や処分判断に必要な記録を同じ配送保証・保持期間にしないこと。",
+      "refs": "[分析計画](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/28-gameplay-analytics.md)、[検知・処分分離](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/24-abuse-detection.md:54)、[案件保存](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/25-moderation-support.md:43)。",
+      "conditional": [
+        [
+          11,
+          "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。"
+        ]
+      ],
+      "performance_evaluation": {
+        "ac_id": "AC-SEP-19-1",
+        "kind": "regression_guard"
+      },
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#1",
+          "provider": "SEP-11",
+          "provider_stage": 1,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "deletion_vector_validation",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "trigger_id": "deletion_vector_validation"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "real_account_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。",
+          "trigger_id": "sep_19_real_account_deletion_integration"
+        }
+      ],
+      "wave": 2
+    },
+    {
+      "id": 20,
+      "code": "SEP-20",
+      "title": "期間イベントと耐久した時間処理",
+      "priority": "P2",
+      "classification": "具体化不足",
+      "file": "20-durable-scheduling.md",
+      "deps": [
+        5,
+        6,
+        7,
+        21
+      ],
+      "related": [
+        32
+      ],
+      "scope": "採用する期間イベントの切替・期限・補填等を、再起動後も再開できる業務jobとして扱う。OS schedulerやbackup cronで業務確定を代替しない。",
+      "design": "job ID、操作IDと入力hash、実行世代、期間版、適用版、停止revision、予定時刻と期限をcommandへ載せる。SEP-21の事前確認だけで確定を許さない。対象scopeの資産/期間変更を受ける正本（Progress等）は同一TX内で同一操作IDの保存済み結果を先に照合し、同一入力の再送なら停止中・適用版変更後も元receiptを返す。入力不一致は拒否する。対象scopeの未確定の新規操作だけは、耐久した実行fenceの停止revision・実行世代・適用版・期間資格・期限を同じTXで検証して資産更新とreceiptを確定する。fence更新と資産commandを同じ直列化点へ置き、停止fence確定後の旧commandを拒否する。SEP-21の停止完了は全対象正本のfence耐久確定ACK後であり、pubsub受信だけでは成立しない。期間版に遅延方針expire（初期既定）または期限付きcatch-upと終了期限を固定する。停止解除で窓を過ぎたjobはその方針に従い、時計を戻して再開催せず、期間版・操作IDを変えて同じ報酬を再付与しない。catalog切戻し時は停止revisionと実行世代を進め、切戻し前の適用版を参照する未確定jobを保留する。再開は新適用版が当該期間版を明示許可し、新fenceを受理した場合だけとする。許可されなければ期限切れ/取消に収束する。 このfence検証はcatalog/期間版/操作カテゴリで指定した支配対象jobだけに適用し、通常の保存・取引・非支配報酬に横断適用しない。commandにscope keyも載せ、正本がallowlistとの対応を検証する。SEP-21到達不能時は対象scopeの既知running fenceをlease内だけ使い、失効後の新規対象操作を拒否する。scopeごとのunavailable_closed/stopping_unconfirmed、decommissionと再開の契約はSEP-21から受け取る。 governedなcatalog/期間版参照を持つcommandはallowlist漏れでもscopeなし/不一致を拒否するdeny-by-referenceを正本で適用する。 governed集合と参照契約は正本ローカルの版付き・起動時検証済み耐久キャッシュから解決し、分類のためにSEP-21へライブ照会しない。分類不能の拒否は実際にcatalog/期間版参照がありローカル集合で解決できない要求だけに限定する。参照なしの通常要求は非支配として継続し、governedなjobだけは分類後にscope fence/leaseを照合する。 分類版変更は既存非支配参照のgoverned追加も含めSEP-21の全対象耐久ACK後に有効化する。参照ありcommandへclassificationVersion/hashを載せ、正本は分類分岐前の参照別minClassificationVersion guardを付与TXと同じ直列化点で検証し、旧非支配版による新規付与を許さない。pending対象は閉じ、最低版未満/省略/不一致を拒否し、確定済み同一操作の再送は先に保存結果を返す。分類cache破損時は既存非支配参照の通常要求も閉じ、参照なし操作は継続する。ネットワーク分断のみで正常cacheを使える既知非支配参照は継続する。 判定順は「同一操作ID・入力hashの保存済み結果 → 通常command契約 → 最低版guard → 分類キャッシュ → scopeのfence/lease」の一本の列とする。最初の保存結果照合は従来の認証・操作所有者照合後に行い、一致した確定済み操作は分類版が旧版でも元のreceiptだけを返し、再付与しない。操作IDが同じで入力hashが異なる要求は拒否する。保存結果がない新規操作だけを後続の判定へ進め、参照なし要求は通常command契約による従来検証を続け、参照用guard/cacheとscopeのfence/leaseを適用しない。参照ありの既知非支配要求にはguard/cacheまでを適用し、governed対象だけscopeのfence/leaseを要求する。各資料の「guardは分類分岐より先」は保存済み結果照合より先という意味ではない。再送の入力hashは初回と同じ正本の入力正規化契約を使い、古いclassificationVersionを理由に保存結果照合を飛ばさない。 分類変更pendingのdeadline・中止版・全対象ACK・単調guard・停止との排他はSEP-21の契約を使い、期限超過だけで旧版へ戻したりjobを新規確定しない。中止版受理まで対象新規jobを拒否し、既存の有限期間/expire契約を維持する。 classificationVersion/hash（分類版番号と分類集合hash）は認可用メタデータであり、冪等性の入力hashの対象外とする。正本が同じ入力正規化契約で算出する業務入力hashと分類集合hashを別の値として扱い、呼出側の申告hashだけで同一入力と認定しない。業務入力（対象主体・command種別・報酬/資産/数量・catalog ID・期間版など確定結果を変える値）の変更は入力hashへ反映し、分類メタデータの除外を業務入力の除外へ広げない。確定済み同一操作ID・同一業務入力なら、旧版でも新版でもclassificationVersion/hashだけが変わった再送には元のreceiptを返し、新規付与しない。保存結果がない新規要求では分類メタデータを最低版guard/cache/fenceの認可判定に使い続ける。",
+      "mvp": "無料イベント一回の開始/終了jobを実証し、影響する要求で期間版も検証する。全ユーザーの一斉書換えを初期既定にしない。",
+      "test": "担当停止、二重起動、時計差、延期、開始前後の再送、未受取報酬、緊急停止を確認する。 SEP-21の停止を実行直前・途中へ入れ、古いjobが新規付与を再開せず、確定済み操作は同じ結果へ収束することを確認する。 事前確認通過後→command到着前、正本TX直前/競合中、commit後応答喪失に停止を挿入する。fence確定後の新規拒否、保存済み同一操作の停止中再送、窓外expire/catch-up、catalog切戻し、旧世代job、fence伝播欠落を必須統合ケースとして確認する。",
+      "ac": [
+        "重複jobでも正本TXの操作IDとfence検証で一度だけ確定する。停止中の同一入力再送は保存済みreceiptを返し、対象scopeの新規操作と旧実行世代は拒否し、非支配の通常資産更新にはfenceを要求しない。",
+        "停止解除後の窓外jobは期間版のexpire/catch-up期限に従い、catalog切戻しで未許可の期間版を実行しない。延期・再起動・応答喪失でも同じ報酬を再付与しない。",
+        "job量・再試行・保持が有限で、緊急停止後も確定済み報酬と恒久進行を保持する。"
+      ],
+      "handoff": "commandのjob ID/操作ID/入力hash/実行世代/期間版/適用版/停止revision、正本TXのfence検証と保存済みreceipt再送契約、期間版ごとのexpire/catch-up期限、切戻し時の保留/再開条件、停止統合試験結果。 支配scope keyとallowlist、到達不能時の有限再試行/期限と非支配操作継続、scope別閉鎖区分。",
+      "risk": "時刻を戻してイベントを再開催しない。取消は未確定jobに限定し、確定済み資産は同じ操作結果で照合する。",
+      "decisions": "期間イベントの採否、遅延job期限、猶予、clock源、補填承認。 遅延方針は期間版に事前固定し、未指定はexpire。停止反映の暫定上限とACK・leaseはSEP-21契約を受け取り、未実装ならfixtureに限定する。",
+      "current": "**P2・具体化不足。** 期間境界、時刻差、報酬、停止はシーズン計画済み。追加で、Gatewayが再起動しても実行される開催切替・期限処理・補填配送の担当と、重複実行を拒否する契約を決める。",
+      "refs": "[シーズン段階](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/32-seasons-live-content.md:32)。",
+      "conditional": [],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-05",
+          "provider": "SEP-05",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-21",
+          "provider": "SEP-21",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        }
+      ],
+      "wave": 3
+    },
+    {
+      "id": 21,
+      "code": "SEP-21",
+      "title": "カタログ配布と有効化と緊急停止",
+      "priority": "P1",
+      "classification": "具体化不足",
+      "file": "21-catalog-activation.md",
+      "deps": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "related": [
+        27,
+        29,
+        32
+      ],
+      "scope": "catalog配布、正本での有効化、緊急停止を分ける。Gateway/Progress/Zone/Clientの部分配布を安全に扱う。",
+      "design": "manifest hash、catalog版、適用版、承認権限、互換性、旧Zoneイベントの評価版、受付停止、既存資産/進行中操作の扱いを定める。 適用版・許可Client版・新規受付停止状態はSEP-21だけが正本を持つ。既存SEP-07の互換表に基づいて有効化する。共通release manifest schemaとhashを定義し、配送位置等のtransport metadataは正本から参照するだけとする。 実行fenceのscope keyはcatalog ID/期間版/操作カテゴリとし、SEP-21が支配する期間報酬・catalog依存付与だけを対象にする。採用時に対象command allowlistとconsumerの担当scopeを固定し、commandのscopeを正本で検証する。支配対象をscopeなしの通常操作へ偽装することは拒否する。通常の進行保存・取引・SEP-21非支配の戦闘報酬は従来の正本契約を維持し、このfence/leaseを要求せず、SEP-21の停止・分断・未採用で停止させない。明示的にcatalog支配へ追加した戦闘報酬だけは対象となり、採用前にSEP-05へ影響を記録する。対象scopeのfence更新と対象commandは同一TXの直列化点で検証するが、無関係なscopeや全資産TXを一本の共通lockにしない。停止revisionと実行世代はscopeごとに切戻しでも単調増加し、検証用fenceはSEP-21 policyを写したもので独立に許可を決定しない。停止はrequest受付→stopping→そのscopeの全対象正本のfence耐久確定ACK→stoppedとする。停止完了前に旧fenceで確定した結果は保持し、完了後の対象scopeの新規確定は拒否する。実証用暫定停止反映上限は耐久request受付から全対象fence確定まで1秒。対象scopeだけの許可leaseは時計差込み1秒以内に失効するよう予算を事前固定する。SEP-21到達不能時は停止要求の有無にかかわらず、最後に耐久受理したrunning fenceをlease有効期間内だけ使い、有効期限後は対象scopeの新規付与を拒否する。自動の無期限保留queueを作らず、有限jobはその期間版のexpire/catch-up期限で再試行する。既知の停止fenceはleaseが残っていても即拒否する。停止要求なしでlease失効した対象scopeはunavailable_closedと表示し、停止完了とは扱わない。停止要求ありでACKが欠け、lease失効で閉じた場合はstopping_unconfirmed（対象の閉鎖確認済み/未確認を台帳に記録）とし、stoppedと区別する。1秒超過は暫定試験不合格で、未確認のconsumerを閉鎖済みと推測しない。復旧時は最新scope fenceと新leaseの耐久受理後だけ再開し、旧leaseを再利用しない。consumer追加・復元・再起動時も対象scopeの最新fence受理前に対象付与を遮断する。consumer永久除外はdecommissioningとして新規対象受付を止め、未完了jobのdrain/取消/移管とreceipt保持を照合し、consumer incarnationを単調失効させる。旧consumerから対象付与を確定できないことを正本の耐久fence ACK、またはlease失効の時計差込み証跡と確定権限の剥奪で確認してから台帳版を進め除外する。heartbeat欠落だけでは除外せず、確認できない限り停止ACKの対象に残す。 deny-by-referenceとして、正本が解決したcommand入力・報酬定義・参照IDにgovernedなcatalog ID/期間版が含まれる場合、commandがallowlistに漏れていてもscopeなし・scope不一致なら拒否し、監査に分類漏れを記録する。governed/非支配の分類集合とcommandの参照契約は正本ローカルの版付き耐久キャッシュに保存し、起動時に版・hash・契約整合を検証する。要求ごとの分類はこの検証済みローカル集合だけで行い、SEP-21のライブ応答やleaseの有効性を分類情報の取得条件にしない。参照の有無はローカルのcommand契約と正本の報酬定義から導出し、呼出側の自己申告や必須参照の省略を信頼しない。分類不能はcatalog ID/期間版の参照を持つが、その参照または分類定義が検証済みローカル集合に存在しない要求に限定し、その要求だけを拒否する。参照契約の不備・必須参照省略は入力不正として拒否する。catalog/期間版参照を一切持たない通常要求は常に非支配として従来の正本検証を続け、SEP-21停止/分断や分類キャッシュの更新不可を理由に拒否しない。起動時にキャッシュを検証できない場合も対象参照要求だけを閉じ、参照なし通常要求を巻き込まない。新catalog/期間版と既存参照のgoverned追加は全対象正本が対応する分類版と最低版guardを耐久ACKしてから有効化し、旧分類版にない参照を非支配と推測しない。分類後にgovernedと判定した対象だけは、別途scopeの停止fence/leaseを検証する。 参照なし通常要求の判定は正本に組み込まれた通常command契約から行い、catalog分類キャッシュの検証成功を前提にしない。分類キャッシュを検証できない場合も、通常command契約で参照なしと確認した要求は従来の入力・権限・資産検証を継続する。 分類版の変更は既存参照の非支配→governed追加も対象とする。変更対象の参照と全対象正本/consumer incarnationの台帳を凍結し、新分類版とhashを配布する。各正本は新分類集合に加えて参照ごとの単調なminClassificationVersionを耐久保存し、対象参照の付与TXと同じ直列化点で更新する。guardは分類分岐より先に照合し、旧キャッシュが既知の非支配と判定しても最低版未満・分類版省略・hash不一致のcommandを拒否する。参照ありcommandにはclassificationVersion/hashを載せ、正本が受理済みのその版で再解決して判定する。呼出側が新しい版だけを名乗って旧参照契約を使う要求も拒否する。準備中の変更対象参照は新規付与を保留/拒否し、無関係な参照や参照なし操作は閉じない。耐久ACKは分類集合・最低版guard・pending閉鎖が付与経路へ実際に適用され、先行する旧TXの完了/排他が照合された後だけ返す。全対象正本の耐久ACKが揃うまで新分類版と非支配→governed変更を有効化しない。未ACKの旧consumerをheartbeat欠落だけで対象から外さず、旧契約だけを理解するconsumerは有効化前に更新または既存decommission契約で確定権限を失効させる。ACK待ちでは変更pendingを表示し、新分類による停止完了を表示しない。全ACK後の有効化もdurable activation revisionとして受理し、governed対象の停止fenceを照合してからpending閉鎖を解除する。切戻しでも最低分類版とguard世代を下げず、保存結果の同一入力再送を先に照合する。cache復元/再起動でguard最新性を証明できなければ該当参照の新規付与を閉じ、旧非支配へのfallbackを禁止する。分類版切替直後の停止でも全対象に最低版guardと新分類が入っていることが停止成立の前提になる。 分類情報源の優先順は、正本に組み込まれた通常command契約で参照有無/必須入力を判定し、参照ありは耐久最低版guardを照合してから検証済み分類キャッシュで解決する。通常command契約だけから参照ありを非支配と推測するfallbackはしない。分類cacheを検証できないローカル障害時は、既存の非支配reward/quest catalog参照を持つ通常要求も含め、全ての参照あり新規要求をclassification_cache_unavailableとして閉鎖する採用前ユーザー判断待ちの暫定安全側案を記す。参照なし通常要求は従来の入力/権限/資産検証を継続する。SEP-21到達不能でもローカルcacheが検証済みなら既知非支配参照は継続できるため、ネットワーク分断とローカルcache破損を同じ状態として扱わない。未採用SEP-21の既存経路にはこの新しいcache要件を追加しない。復旧は分類cacheの版/hash/guard整合を再検証し、governed対象のfenceも受理してから対象経路を再開する。既存catalogの起動時検証でgovernance分類も代替できるという推定は採用しない。 判定順は「同一操作ID・入力hashの保存済み結果 → 通常command契約 → 最低版guard → 分類キャッシュ → scopeのfence/lease」の一本の列とする。最初の保存結果照合は従来の認証・操作所有者照合後に行い、一致した確定済み操作は分類版が旧版でも元のreceiptだけを返し、再付与しない。操作IDが同じで入力hashが異なる要求は拒否する。保存結果がない新規操作だけを後続の判定へ進め、参照なし要求は通常command契約による従来検証を続け、参照用guard/cacheとscopeのfence/leaseを適用しない。参照ありの既知非支配要求にはguard/cacheまでを適用し、governed対象だけscopeのfence/leaseを要求する。各資料の「guardは分類分岐より先」は保存済み結果照合より先という意味ではない。再送の入力hashは初回と同じ正本の入力正規化契約を使い、古いclassificationVersionを理由に保存結果照合を飛ばさない。 分類変更pendingには耐久開始時刻・deadline・中止責任者・変更IDを持たせ、最大待機時間とdeadline算出時計/許容差を実証前に凍結する。数値未決なら切替実証/採用を開始しない。期限超過で新分類の有効化を中止し、対象の新規付与を閉じたまま、旧分類の意味を再現するより高い新しい分類版を発行する。元の旧版へ戻さず、minClassificationVersionとguard世代は単調に進め、中止版の集合/hash/guard/pendingを同じ全対象台帳で耐久ACKし、有効化revisionを受理してから閉鎖を解除する。未ACK正本は復帰/更新または既存decommission契約による確定権限失効を待ち、中止版の全ACK前には自動再開しない。deadlineは中止開始の上限であり、分断中の安全な再開時刻を保証するものではない。期限超過後は担当者へエスカレーションし、閉鎖継続・未ACK対象・次の復旧手順を記録する。独立の緊急停止が重なった場合は中止版を用いて停止を迂回せず、停止対象の閉鎖とscope fenceを維持し、停止解除を別の受理済み操作として確認する。保存済み結果の再送と無関係な参照/参照なし操作はpending/中止中も継続する。 classificationVersion/hash（分類版番号と分類集合hash）は認可用メタデータであり、冪等性の入力hashの対象外とする。正本が同じ入力正規化契約で算出する業務入力hashと分類集合hashを別の値として扱い、呼出側の申告hashだけで同一入力と認定しない。業務入力（対象主体・command種別・報酬/資産/数量・catalog ID・期間版など確定結果を変える値）の変更は入力hashへ反映し、分類メタデータの除外を業務入力の除外へ広げない。確定済み同一操作ID・同一業務入力なら、旧版でも新版でもclassificationVersion/hashだけが変わった再送には元のreceiptを返し、新規付与しない。保存結果がない新規要求では分類メタデータを最低版guard/cache/fenceの認可判定に使い続ける。",
+      "mvp": "一catalogの候補検証→事前配布→有効化→新規受付停止を実証し、既存結果の再送を同じ版で処理する。",
+      "test": "部分配布、破損、参照欠落、旧Zone、活性化中の再送、緊急停止、切戻しを確認する。 SEP-20と正本の統合で停止request/fence反映/資産TXの競合順を変え、通信分断・ACK喪失・時計差・再起動と切戻しを試す。停止完了後の対象scopeの新規commitがなく、停止前commitの同一操作再送が元receiptを返すこと、1秒以内の反映/lease失効を測る。 停止要求を一度も出さずSEP-21だけを停止/分断し、対象scopeはlease期間後にunavailable_closed、非支配の保存・取引・戦闘報酬は継続することを確認する。scope A停止中のscope B、scope偽装拒否、更新lock競合の範囲、ACK欠落のstopping_unconfirmed、旧incarnationによるdecommission後の遅着commandを試す。 allowlistから意図的に経路を漏らし、governed参照を持つscopeなしcommandとscope不一致command、未知の参照を正本が拒否することを確認する。正しく非支配と判定した通常操作は継続する。 必須統合ケースとしてSEP-21停止/分断中にcatalog/期間版参照なしの通常保存・取引・戦闘報酬を実行し、分類にライブ照会せず拒否されないことを確認する。参照ありの既知非支配、既知governed、未知参照とキャッシュ検証不可を分け、未知/未検証は対象参照要求だけを拒否し、governedはlease失効時に閉じる。参照必須のcommandが参照を省略して通常要求へ偽装する場合も拒否する。 必須ケースとして二正本A/Bで既存非支配参照をgovernedへ変更し、Bの分類更新/ACKを遅らせる。全ACK前の有効化拒否、旧consumerの最低版未満/分類版省略command拒否、分類版切替直後の緊急停止、旧TXとの競合、cache/guard復元、ローリング更新/decommissionを確認する。旧版で既知非支配だった参照から停止後の新規付与がないことを照合する。ローカルcache破損中は既存非支配catalog参照の通常報酬/クエスト要求もclassification_cache_unavailableで拒否し、参照なし通常操作は継続する。SEP-21分断だけでcacheが正常な場合は既知非支配参照も継続することを対照確認する。 第7回N1の必須ケースは分類切替前に付与確定して応答を失い、切替/停止/cache破損後に旧classificationVersionと同じ操作ID・入力hashで再送して元receiptが返り再付与ゼロとなること。同一IDの異なるhashは拒否し、保存結果なしの旧版新規要求はguardで拒否する。pending期限超過では未ACKのBを残し、高い旧分類再現版で中止を開始するが全ACK前は閉鎖継続、B復帰または適正decommission後の全ACKで再開する。deadline/中止処理の再起動、最低版非減少、同時緊急停止で解除されないことも確認する。 第8回P1の必須ケースは確定後の応答喪失とGateway更新を挟み、同一操作ID・同一業務入力で旧classificationVersion/hashと新classificationVersion/hashの双方から再送する。分類メタデータだけの変更では正本算出の入力hashが同一で元receiptが返り、付与回数は1のままとする。報酬/数量/対象/catalog ID/期間版など業務入力を変更した同一IDは拒否し、保存結果なしの最低版未満新規要求も拒否する。",
+      "ac": [
+        "検証済み版だけが有効化され、不一致のconsumerは受付前に停止または互換経路へ限定される。 既存非支配参照のgoverned追加を含め、全対象正本が新分類版・参照別minClassificationVersion guard・pending閉鎖を付与TXと同じ直列化点で耐久ACKした後だけ有効化する。全ACK前は変更対象の新規付与を閉じ、旧版consumer・最低版未満/分類版省略/hash不一致の新規commandを拒否する。",
+        "対象scopeの停止は全対象正本のfence耐久確定ACKで完了し、その後の対象新規付与を拒否する。暫定上限1秒、lease失効、ACK欠落と到達不能時の区分を守り、停止未確認をstoppedと表示しない。非支配の通常保存・取引・報酬はSEP-21停止/分断でも従来どおり継続する。 SEP-21分断のみで検証済みローカルcacheが正常なら既知非支配catalog参照も継続する。ローカルcache破損/検証不可で既存非支配reward/quest参照を含む参照あり新規要求を閉鎖するか継続するかは、ユーザーが決定した方針を〔決定記録〕へ記載し、その記録どおりに実装・検証する。決定までは当該受入条件を未決と表示し、合格/採用開始にしない。参照なし操作は継続する。",
+        "旧event・進行中操作・切戻しでも既存資産を失わず、同じ報酬を再付与しない。 旧classificationVersionでの同一操作ID・入力hash再送にも、guard/cache/fence判定より先に元のreceiptを返し再付与しない。入力hash不一致は拒否する。pending期限超過時の中止も最低版/guard世代を下げず、より高い旧分類再現版の全対象耐久ACK後だけ再開する。未ACK対象や停止fenceを迂回して再開しない。 classificationVersion/hashは冪等性の入力hashから除外した認可用メタデータとし、旧版/新版それぞれで同一操作ID・同一業務入力を再送しても元receiptを返し再付与ゼロとなる。業務入力変更はhash不一致として拒否する。"
+      ],
+      "handoff": "manifest/適用版、catalog ID/期間版/操作カテゴリのscopeと対象command allowlist、非支配操作の継続表、scope別fence/ACKと最大1秒の実証用lease・時計差予算、stopped/unavailable_closed/stopping_unconfirmedの区別、consumer追加・decommission契約、切戻し時の期間版許可表。 正本ローカルの版付き耐久分類集合と起動時検証、分類不能の対象限定、分類版受理と有効化の順序、参照なし通常要求の非支配継続。 非支配→governed切替の全対象耐久ACKとpending閉鎖、commandのclassificationVersion/hash、参照別minClassificationVersionと単調guard、情報源の優先順、ローカルcache破損時の既存非支配参照も含む閉鎖方針。 保存結果優先の一本の判定順、pending deadline/中止責任者・高い旧分類再現版の全ACKと単調guard、ACK待ち/中止待ちの専用表示、cache破損時の通常報酬閉鎖に関するユーザー判断記録。 冪等性業務入力hashと分類認可メタデータの分離、旧版/新版再送のreceipt一致、cache障害方針の決定記録と未決AC、長期閉鎖許容時間/超過時判断者。",
+      "risk": "catalogを消して所有品やreceiptを捨てない。旧版定義を保持し、切戻しは新規受付と適用版を制御する。",
+      "decisions": "catalog単位、旧版保持、live変更範囲、承認者、正式停止反映期限（実証用暫定上限は1秒）、lease方式と時計差予算、期間版許可表。 ユーザー判断事項: ローカル分類cache破損時に既存非支配reward/quest参照の通常報酬まで閉じる安全側の暫定案を製品方針として採用するか、別の検証済み情報源を設計して可用性を確保するか。影響範囲・復旧所要・代替案を提示して開始前にユーザー判断を得る。現行文書は閉鎖案の受入条件を記すが製品承認済みとはしない。pending最大待機時間・時計予算・中止責任者・復旧時の利用者表示も開始前に固定する。 〔決定記録〕は現時点で未決。ユーザー判断後に記録ID/版・判断者・日時・対象経路・cache破損時の閉鎖/継続・継続なら検証済み代替情報源/guard整合・復旧条件を記載し、設計/試験/SEP-05採用時改版の暫定閉鎖案を決定内容へ揃えて再受理する。長期閉鎖時の最大許容時間と超過時の判断者も未決で、採用前に閉鎖開始時点/時計・対象経路・通知先・判断期限を固定する。超過だけでguardや全ACKを省略して再開せず、判断者は閉鎖継続/復旧/既存decommission手順など安全条件を守る対応を決める。",
+      "current": "**P1・具体化不足。** 制作pipeline、版・廃止ルール、事前配信と有効化の分離は計画済み。Gateway、Progress、Zone、Clientへ異なる版が届いた場合の整合点と、誰が有効化を許可するかが残る。",
+      "refs": "[制作の版管理](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/29-content-pipeline.md:32)、[事前配信と有効化](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/32-seasons-live-content.md:33)、[カタログの起動検証](P:/UnityProjects/SeamlessMMO/backend/ProgressServer/Program.cs:44)。",
+      "conditional": [],
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-01",
+          "provider": "SEP-01",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-08",
+          "provider": "SEP-08",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        }
+      ],
+      "wave": 2
+    },
+    {
+      "id": 22,
+      "code": "SEP-22",
+      "title": "ランキング表示と締切と報酬確定",
+      "priority": "P2",
+      "classification": "具体化不足",
+      "file": "22-ranking-settlement.md",
+      "deps": [
+        6,
+        7,
+        18,
+        19
+      ],
+      "related": [
+        9,
+        32
+      ],
+      "scope": "表示用順位と、競争の締切snapshot・不正確認・報酬確定を区別する。ランキング競争の採用時だけ実装する。",
+      "design": "順位の正本event、集計版、同点規則、遅着期限、締切snapshot、調査中の保留、報酬操作IDを定める。",
+      "mvp": "一ランキングを読取投影で表示し、固定期間または確定回のsnapshotから一度だけ報酬claimする。",
+      "test": "締切付近の遅延・同点・重複event、rebuild、不正調査、担当停止、再claimを確認する。",
+      "ac": [
+        "表示cacheを報酬正本にせず、同じ集計版・snapshotから同じ順位が得られる。",
+        "締切と遅着・同点・調査中保留が契約どおりで、再計算の理由と版を追跡できる。",
+        "再計算・担当停止・claim再送でも報酬を二重付与せず、確定済み資産を巻き戻さない。"
+      ],
+      "handoff": "順位とsettlement snapshotの契約、報酬ID、遅着/同点/調査規則。",
+      "risk": "未確定表示へ戻すことと資産取消を混同しない。順位訂正は新しい版と明示した運営操作で扱う。",
+      "decisions": "競争の採否、順位対象、同点、締切猶予、調査と報酬公開の順。",
+      "conditional": [
+        [
+          20,
+          "シーズンランキングを採用する場合、期間版と締切jobを受け取る。"
+        ]
+      ],
+      "current": "**P2・具体化不足。** 読取ランキングは経済設計にあるが、競争の採用、順位の正本、締切snapshot、不正判定の扱い、報酬確定担当を具体化する必要がある。シーズン初回はランキング競争が対象外と明記されている。",
+      "refs": "[読取ランキング](P:/UnityProjects/SeamlessMMO/docs/economy-partitioning-design_20260910.md:49)、[初回シーズンの対象外](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/32-seasons-live-content.md:22)。",
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-18",
+          "provider": "SEP-18",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-19",
+          "provider": "SEP-19",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-20",
+          "provider": "SEP-20",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "conditional_adoption",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "シーズンランキングを採用する場合、期間版と締切jobを受け取る。",
+          "trigger_id": "seasonal_ranking_adoption"
+        }
+      ],
+      "wave": 3
+    },
+    {
+      "id": 23,
+      "code": "SEP-23",
+      "title": "コンテンツ配信とゲーム中継",
+      "priority": "P2",
+      "classification": "具体化不足",
+      "file": "23-content-delivery.md",
+      "deps": [
+        7,
+        21
+      ],
+      "related": [
+        22,
+        27,
+        29,
+        33
+      ],
+      "scope": "Client patchと大きなasset配信を、ゲーム中継・内部保存・管理jobから隔離する。配信方式は更新量と保守費用から選ぶ。",
+      "design": "配信manifest、公開allowlist、hash/署名の検証、版の固定、旧版保持、cache、破損・部分更新時のログイン契約を定める。 manifest schema・hash・適用版・許可Client版・停止状態はSEP-21を再利用し、別の許可リストや有効化正本を作らない。SEP-23はbundle配送とClient検証だけを担当する。古いbundleがcacheから配られても参加判定は最新SEP-21状態を照合し、禁止版を許可しない。",
+      "mvp": "一Client候補bundleを非公開の配信経路へ置き、取得→検証→有効化を実証する。CDNや新規契約は比較結果を受けて決める。",
+      "test": "配信集中、破損、途中切断、古いcache、非公開ファイル混入、半端なClient更新とゲーム同時通信を確認する。 cacheに禁止Client版が残る状態でSEP-21を停止・改版し、配送成功でも参加を許可しないことを確認する。",
+      "ac": [
+        "配信負荷がゲーム中継SLOを破らず、公開物に秘密・内部artifactが混入しない。 性能はSEP-08第1段階の変更前同一混合負荷基準線と事前固定した相対許容で暫定判定し、正式SLO未決時に正式合格とせず、確定後に再判定する。 評価kindはregression_guardであり、受付率低下・遅延増加等の事前固定した回帰上限を超えないことを要求し、改善必須のACとは区別する。",
+        "不一致hash・不完全bundleを有効化せず、許可したClient版だけが参加できる。",
+        "旧版保持とcache invalidationと切戻しで、利用者の進行を失わず配信を再開できる。"
+      ],
+      "handoff": "配信manifestとallowlist、Client検証、配信停止と版切替の契約。",
+      "risk": "公開済みartifactの上書きを避け版付きで配布する。配信停止とゲーム保存の停止を分け、旧版参加の可否はSEP-07の互換表をSEP-21が適用して決める。",
+      "decisions": "配信方式、更新サイズ/頻度、保持期間、対象端末、帯域/費用上限。",
+      "current": "**P2・具体化不足。** ビルドworkerと制作計画は存在する。さらにClientのpatch・大きなアセット配信をゲームUDP・管理ジョブ・内部保存から隔離する配信経路を決める必要がある。CDNやobject storageを使うかは費用・対象端末・更新量次第。",
+      "refs": "[既存artifact経路](P:/UnityProjects/SeamlessMMO/docs/admin-client-implementation_20260921.md:40)、[制作pipeline](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/29-content-pipeline.md)。",
+      "conditional": [],
+      "performance_evaluation": {
+        "ac_id": "AC-SEP-23-1",
+        "kind": "regression_guard"
+      },
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-07",
+          "provider": "SEP-07",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-21",
+          "provider": "SEP-21",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        }
+      ],
+      "wave": 3
+    },
+    {
+      "id": 24,
+      "code": "SEP-24",
+      "title": "音声チャットの通信と参加資格",
+      "priority": "P3",
+      "classification": "検討記録なし候補",
+      "file": "24-voice-authorization.md",
+      "deps": [
+        6,
+        9,
+        10,
+        11
+      ],
+      "related": [
+        25,
+        33
+      ],
+      "scope": "採用する場合、音声relayとParty/Guild/近接会話の参加資格を分ける。音声通信をZone tickやゲームUDPへ追加しない。",
+      "design": "channel ID、短期token、membership/policy revision、追放・失効、近接範囲、mute、再接続、音声停止の継続契約を定める。 削除統合はSEP-11のハンドラ登録契約を利用する。対象データ、保持/削除/匿名化、未完了処理、完了報告を宣言し、独自に削除主体への付与・参加を再開しない。 SEP-11#1の必須受理が止めるのは削除ベクタ検証だけで、本計画本来の資源隔離/投影/配送等の最小実証は止めない。先行した本体実証を削除検証済みとは表示せず、削除ACと実退会統合の受入は別に残す。",
+      "mvp": "契約・費用・端末条件を確認して採用した後、Party音声一channelで資格発行と追放を実証する。録音は初期範囲に含めない。",
+      "test": "古いtoken、Party追放、block変更、音声側停止、二端末、再接続、マイク許可拒否を確認する。 SEP-11の実連携前は合成tombstone fixtureで拒否と保持・完了報告を検証し、接続後に実際の削除途中の同じシナリオを再実行する。 SEP-11第1段階の共通ベクタを使用し、担当保存先の単独復元、tombstone後の遅着event・再送・rebuild、完了報告再適用を確認する。削除対象の再生成と付与/参加を拒否し、法定等の監査保持は宣言済み範囲だけに限定する。",
+      "ac": [
+        "現在membershipとpolicyを確認した短期資格だけを発行し、追放後の旧資格を期限内に失効できる。",
+        "音声の帯域・遅延・障害がゲーム移動と保存のSLOへ波及しない。 性能はSEP-08第1段階の変更前同一混合負荷基準線と事前固定した相対許容で暫定判定し、正式SLO未決時に正式合格とせず、確定後に再判定する。 評価kindはregression_guardであり、受付率低下・遅延増加等の事前固定した回帰上限を超えないことを要求し、改善必須のACとは区別する。",
+        "mute・マイク許可拒否・端末再接続で安全に停止/復帰でき、利用者に通信状態が分かる。"
+      ],
+      "handoff": "音声参加資格と失効契約、relayとの責務、採否・費用・端末の比較結果。",
+      "risk": "relay切替時に旧tokenを継続許可しない。音声停止中もゲームPartyは保持し、音声失敗をゲーム脱退へ変換しない。",
+      "decisions": "音声の採否、提供方式、規約と費用、対応端末、近接音声、失効期限。",
+      "current": "**P3・検討記録なし候補。** 音声チャットのサービス設計を確認できなかった。音響計画は環境音やゲーム音の計画であり、プレイヤー音声のrelayとは区別する。採用は任意である。",
+      "refs": "evidence.jsonのvoice検索は0件。[既存音響計画](P:/UnityProjects/SeamlessMMO/docs/aaa-mmorpg-plans_20260928/18-audio.md)とは対象が異なる。",
+      "conditional": [
+        [
+          11,
+          "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。"
+        ]
+      ],
+      "performance_evaluation": {
+        "ac_id": "AC-SEP-24-2",
+        "kind": "regression_guard"
+      },
+      "dependency_contracts": [
+        {
+          "contract_id": "SEP-06",
+          "provider": "SEP-06",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-09",
+          "provider": "SEP-09",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-10",
+          "provider": "SEP-10",
+          "provider_stage": null,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "behavior_change_integration",
+          "blocks_core_mvp": true,
+          "mandatory_when_triggered": true,
+          "trigger_id": "behavior_change_integration"
+        },
+        {
+          "contract_id": "SEP-11#1",
+          "provider": "SEP-11",
+          "provider_stage": 1,
+          "consumer_stage": null,
+          "relation": "required",
+          "required_when": "deletion_vector_validation",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "trigger_id": "deletion_vector_validation"
+        },
+        {
+          "contract_id": "SEP-11#2",
+          "provider": "SEP-11",
+          "provider_stage": 2,
+          "consumer_stage": null,
+          "relation": "conditional",
+          "required_when": "real_account_deletion_integration",
+          "blocks_core_mvp": false,
+          "mandatory_when_triggered": true,
+          "condition": "SEP-11#2は実退会統合を提供する前に、登録済み実ハンドラ・全保存先復元ゲート・完了報告の契約を必須受理する。SEP-11#1は削除ベクタ検証前だけ必須で、本来の最小実証は止めない。fixtureを実退会合格にしない。 この利用計画の実退会統合採用で個別に発動し、他計画の同時採用は要求しない。ただし退会完了に必要な登録済み全ハンドラの処理を免除しない。",
+          "trigger_id": "sep_24_real_account_deletion_integration"
+        }
+      ],
+      "wave": 4
+    }
+  ]
+}

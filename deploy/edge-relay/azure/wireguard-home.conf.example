@@ -1,0 +1,14 @@
+# 自宅側（Pi k3s）の WireGuard 設定例。
+# 秘密鍵はリポジトリに置かない。手順は README ステップ3・5。
+#
+
+[Interface]
+Address = 10.99.0.2/30
+PrivateKey = <Pi の秘密鍵>
+
+[Peer]
+# Azure VM
+PublicKey = <VM 側の公開鍵>
+Endpoint = <AZURE_VM_PUBLIC_IP>:51820
+AllowedIPs = 10.99.0.1/32
+PersistentKeepalive = 25

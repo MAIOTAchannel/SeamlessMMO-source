@@ -1,0 +1,88 @@
+ M backend/AuditLog.Server/AuditLog.Server.csproj
+ M backend/AuditLog.Server/Program.cs
+ M backend/AuthServer/AuthServer.cs
+ M backend/AuthServer/AuthServer.csproj
+ M backend/GatewayLegacyProofServer/GatewayLegacyProofServer.csproj
+ M backend/GatewayServer/GatewayServer.cs
+ M backend/GatewayServer/GatewayServer.csproj
+ M backend/ProgressServer/Program.cs
+ M backend/ProgressServer/ProgressServer.csproj
+ M backend/ZoneManagerServer/ZoneManagerServer.cs
+ M backend/ZoneManagerServer/ZoneManagerServer.csproj
+ M tools/control-panel/README.md
+ M tools/control-panel/control-panel.cmd
+ M tools/control-panel/data-management.integration.test.js
+ M tools/control-panel/public/index.html
+ M tools/control-panel/server.js
+ M tools/control-panel/tests/k3s-mixed-env.test.js
+ M tools/control-panel/tests/launch-args.test.js
+ M tools/control-panel/tests/local-remote-startup.test.js
+ M tools/control-panel/tests/p2-data-target-and-cluster.test.js
+ M tools/control-panel/tests/placement.test.js
+ M unity/Assets/Tests/OfflineDebug/EditMode/OfflineDebugPlayerTests.cs
+ M "unity/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset"
+ M "unity/Assets/_Client/Fonts/NotoSansJP-Regular UITK.asset"
+ M "unity/Assets/_Client/Resources/Fonts/NotoSansJP-Regular SDF.asset"
+ M unity/Assets/_Client/Scripts/Debug/OfflineDebugPlayerBootstrap.cs
+ M unity/Assets/_Shared/Resources/Admin/EnemyCatalog.asset
+ M unity/Assets/_Shared/Resources/Admin/WorldScenes.asset
+ M unity/Assets/_zProject/Settings/PC_RPAsset.asset
+ M unity/Assets/_zProject/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/ProjectSettings/EditorBuildSettings.asset
+ M unity/ProjectSettings/GraphicsSettings.asset
+ M unity/ProjectSettings/ProjectSettings.asset
+ M unity/ProjectSettings/ShaderGraphSettings.asset
+?? .worktrees/
+?? backend/GatewayServer.Tests/InviteSweepMaintenanceTests.cs
+?? backend/GatewayServer/InviteSweepMaintenance.cs
+?? tools/control-panel/audit-producer-bridge.js
+?? tools/control-panel/audit-producer-slots.js
+?? tools/control-panel/audit-runtime-control.js
+?? tools/control-panel/compose-zone-lifecycle.js
+?? tools/control-panel/game-postgres-secret.ps1
+?? tools/control-panel/game-postgres-store.js
+?? tools/control-panel/local-audit-launcher.js
+?? tools/control-panel/tests/audit-auth-runtime.integration.test.js
+?? tools/control-panel/tests/audit-collector-pool.integration.test.js
+?? tools/control-panel/tests/audit-collector-port.integration.test.js
+?? tools/control-panel/tests/audit-producer-bridge.test.js
+?? tools/control-panel/tests/audit-producer-slots.test.js
+?? tools/control-panel/tests/compose-zone-lifecycle.test.js
+?? tools/control-panel/tests/game-postgres-store.test.js
+?? tools/control-panel/tests/local-audit-launcher.test.js
+?? tools/control-panel/tests/progress-schema.postgres.test.js
+?? tools/control-panel/tests/progress-schema.test.js
+?? tools/control-panel/tests/store-ownership.integration.test.js
+?? tools/control-panel/tests/store-ownership.test.js
+?? tools/control-panel/tests/unity-build-workspace.test.js
+?? tools/control-panel/tests/unity-recovery.test.js
+?? tools/control-panel/tests/unity-worker.test.js
+?? tools/control-panel/tests/window-visibility.test.js
+?? tools/control-panel/tests/world-launch-guard.test.js
+?? tools/control-panel/unity-build-worker.js
+?? tools/control-panel/unity-build-workspace.js
+?? tools/control-panel/unity-worker-client.js
+?? tools/control-panel/world-launch-guard.js
+?? unity/Assets/Editor/ClientDebugBoundaryCatalogBuilder.cs
+?? unity/Assets/Editor/ClientDebugBoundaryCatalogBuilder.cs.meta
+?? unity/Assets/Editor/Tests/ClientDebugTests.cs
+?? unity/Assets/Editor/Tests/ClientDebugTests.cs.meta
+?? unity/Assets/Tests/DebugClient.meta
+?? unity/Assets/Tests/DebugClient/
+?? unity/Assets/_Client/DebugData.meta
+?? unity/Assets/_Client/DebugData/
+?? unity/Assets/_Client/Resources/Debug.meta
+?? unity/Assets/_Client/Resources/Debug/
+?? unity/Assets/_Client/Resources/SeamlessUI/ClientDebug.uss
+?? unity/Assets/_Client/Resources/SeamlessUI/ClientDebug.uss.meta
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugBoundaryCatalog.cs
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugBoundaryCatalog.cs.meta
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugBoundaryCatalogLink.cs
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugBoundaryCatalogLink.cs.meta
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugBoundaryView.cs
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugBoundaryView.cs.meta
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugLogBuffer.cs
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugLogBuffer.cs.meta
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugOverlay.cs
+?? unity/Assets/_Client/Scripts/Debug/ClientDebugOverlay.cs.meta
+?? unity/Assets/_Shared/Scripts/Logging.meta

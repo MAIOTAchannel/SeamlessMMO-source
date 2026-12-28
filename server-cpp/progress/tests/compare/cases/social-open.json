@@ -1,0 +1,722 @@
+[
+  {
+    "name": "Guild health on migrated database",
+    "path": "/health/guild",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "name": "Ready cutover and authenticated consumers",
+    "sql": "UPDATE trade_proof.guild_cutover_state SET state='Ready',operation_id='00000000-0000-0000-0000-000000000504',source_manifest_sha256=repeat('a',64),batch_manifest_sha256=repeat('a',64),started_at='2026-01-01Z',ready_at='2026-01-01Z',updated_at='2026-01-01Z' WHERE id=1 AND state!='Ready';\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('alice',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('alice','auth-v3:00000000-0000-0000-0000-000000000010',1,'2026-01-01Z','00000000-0000-0000-0000-000000000010');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('alice',1,'00000000-0000-0000-0000-000000000010',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('bob',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('bob','auth-v3:00000000-0000-0000-0000-000000000011',1,'2026-01-01Z','00000000-0000-0000-0000-000000000011');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('bob',1,'00000000-0000-0000-0000-000000000011',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('cara',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('cara','auth-v3:00000000-0000-0000-0000-000000000012',1,'2026-01-01Z','00000000-0000-0000-0000-000000000012');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('cara',1,'00000000-0000-0000-0000-000000000012',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('dan',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('dan','auth-v3:00000000-0000-0000-0000-000000000013',1,'2026-01-01Z','00000000-0000-0000-0000-000000000013');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('dan',1,'00000000-0000-0000-0000-000000000013',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nBEGIN;\nINSERT INTO trade_proof.guild_state(guild_id,state,name,master_user_id,revision,next_join_order) VALUES('fixture-guild','Active','Fixture','dan',1,2);\nINSERT INTO trade_proof.guild_member(user_id,guild_id,join_order) VALUES('dan','fixture-guild',1);\nCOMMIT;"
+  },
+  {
+    "name": "Guild health with social fixture",
+    "path": "/health/guild",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "withLock": {
+      "sql": "SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('legacy-progress-import-cutover',0));",
+      "whileHeld": [
+        {
+          "name": "Guild health while runtime gate is held",
+          "path": "/health/guild",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "guild/create: unauthorized",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "guild/create: malformed JSON",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "guild/create: extra key",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "guild/create: incorrect type",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "guild/create: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "guild/create: stale fencing token",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": ""
+    }
+  },
+  {
+    "name": "guild/accept-invite: unauthorized",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "guild/accept-invite: malformed JSON",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "guild/accept-invite: extra key",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "guild/accept-invite: incorrect type",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "guild/accept-invite: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "guild/accept-invite: stale fencing token",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "",
+      "GuildId": "fixture-guild",
+      "FromUserId": "dan",
+      "InviteRevision": 1000
+    }
+  },
+  {
+    "name": "guild/leave: unauthorized",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "guild/leave: malformed JSON",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "guild/leave: extra key",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "guild/leave: incorrect type",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "guild/leave: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "guild/leave: stale fencing token",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": ""
+    }
+  },
+  {
+    "name": "guild/kick: unauthorized",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "guild/kick: malformed JSON",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "guild/kick: extra key",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "guild/kick: incorrect type",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "guild/kick: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "guild/kick: stale fencing token",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "bob"
+    }
+  },
+  {
+    "name": "guild/recorded-command: unauthorized",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "guild/recorded-command: malformed JSON",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "guild/recorded-command: extra key",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "guild/recorded-command: incorrect type",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "guild/recorded-command: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "guild/recorded-command: stale fencing token",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": ""
+    }
+  },
+  {
+    "name": "guild/own-snapshot: unauthorized",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "guild/own-snapshot: malformed JSON",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "guild/own-snapshot: extra key",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "guild/own-snapshot: incorrect type",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "guild/own-snapshot: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "guild/own-snapshot: stale fencing token",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": ""
+    }
+  },
+  {
+    "name": "guild/invite-eligibility: unauthorized",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "guild/invite-eligibility: malformed JSON",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "guild/invite-eligibility: extra key",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "guild/invite-eligibility: incorrect type",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "guild/invite-eligibility: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "guild/invite-eligibility: stale fencing token",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "bob"
+    }
+  },
+  {
+    "name": "friends/command: unauthorized",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "friends/command: malformed JSON",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "friends/command: extra key",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "friends/command: incorrect type",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "friends/command: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "friends/command: stale fencing token",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Request",
+      "TargetUserId": "bob"
+    }
+  },
+  {
+    "name": "friends/read: unauthorized",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "incorrect"
+    },
+    "body": {}
+  },
+  {
+    "name": "friends/read: malformed JSON",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{"
+  },
+  {
+    "name": "friends/read: extra key",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "Unexpected": true
+    }
+  },
+  {
+    "name": "friends/read: incorrect type",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": 42
+    }
+  },
+  {
+    "name": "friends/read: protocol outside Int32",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2147483648
+    }
+  },
+  {
+    "name": "friends/read: stale fencing token",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Request",
+      "TargetUserId": ""
+    }
+  },
+  {
+    "name": "Request friendship",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000300",
+      "Operation": "Request",
+      "TargetUserId": "cara",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "Create a fixed guild for cross-implementation replay",
+    "sql": "BEGIN; INSERT INTO trade_proof.guild_state(guild_id,state,name,master_user_id,revision,next_join_order) VALUES('interop-guild','Active','Interop','interop-master',1,2); INSERT INTO trade_proof.guild_member(user_id,guild_id,join_order) VALUES('interop-master','interop-guild',1); COMMIT;"
+  },
+  {
+    "name": "Record one guild join before any implementation switch",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000215",
+      "GuildId": "interop-guild",
+      "FromUserId": "interop-master",
+      "InviteRevision": 1000
+    }
+  }
+]

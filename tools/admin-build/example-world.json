@@ -1,0 +1,37 @@
+{
+  "SchemaVersion": 1,
+  "WorldId": "admin-example",
+  "Revision": 1,
+  "SavedAtUnixMilliseconds": 0,
+  "ZoneSpecifications": [
+    {
+      "ZoneName": "Zone_Default",
+      "ClientScene": "Assets/_Client/Scenes/DebugScene.unity",
+      "ServerScene": "Assets/_Server/Scenes/DebugScene_PP.unity"
+    }
+  ],
+  "Placements": [
+    {
+      "ObjectId": "example-cube",
+      "ZoneName": "Zone_Default",
+      "Kind": 0,
+      "Persistent": true,
+      "PrefabId": "Admin/Builtin/Cube",
+      "EnemyDefinitionId": "",
+      "SpawnMaxAlive": 0,
+      "SpawnRadius": 0,
+      "PositionX": 5,
+      "PositionY": 1,
+      "PositionZ": 5,
+      "RotationX": 0,
+      "RotationY": 0,
+      "RotationZ": 0,
+      "RotationW": 1,
+      "ScaleX": 2,
+      "ScaleY": 2,
+      "ScaleZ": 2,
+      "MetadataJson": ""
+    }
+  ],
+  "EnemyTuningOverrides": []
+}

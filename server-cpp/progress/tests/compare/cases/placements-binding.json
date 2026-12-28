@@ -1,0 +1,22 @@
+[
+  {"name":"prepare bad first","method":"POST","path":"/api/progress/placements/prepare","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":false,\"ProtocolVersion\":2}"},
+  {"name":"prepare bad string first","method":"POST","path":"/api/progress/placements/prepare","headers":{"X-Progress-Secret":"compare"},"body":"{\"UserId\":7,\"UserId\":\"alice\"}"},
+  {"name":"prepare all valid","method":"POST","path":"/api/progress/placements/prepare","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":1,\"protocolversion\":\"+02\",\"UserId\":null,\"UserId\":\"alice\",\"ZoneId\":\"other\",\"ZoneId\":\"\"}"},
+  {"name":"activate bad first","method":"POST","path":"/api/progress/placements/activate","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":false,\"ProtocolVersion\":2}"},
+  {"name":"activate bad string first","method":"POST","path":"/api/progress/placements/activate","headers":{"X-Progress-Secret":"compare"},"body":"{\"UserId\":7,\"UserId\":\"alice\"}"},
+  {"name":"activate all valid","method":"POST","path":"/api/progress/placements/activate","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":1,\"protocolversion\":\"+02\",\"UserId\":null,\"UserId\":\"alice\",\"ZoneId\":\"other\",\"ZoneId\":\"\"}"},
+  {"name":"close bad first","method":"POST","path":"/api/progress/placements/close","headers":{"X-Progress-Secret":"compare"},"body":"{\"Placement\":{\"ProtocolVersion\":false,\"ProtocolVersion\":2}}"},
+  {"name":"close bad string first","method":"POST","path":"/api/progress/placements/close","headers":{"X-Progress-Secret":"compare"},"body":"{\"Placement\":{\"UserId\":7,\"UserId\":\"alice\"}}"},
+  {"name":"close all valid","method":"POST","path":"/api/progress/placements/close","headers":{"X-Progress-Secret":"compare"},"body":"{\"Placement\":{\"ProtocolVersion\":1,\"protocolversion\":\"+02\",\"UserId\":null,\"UserId\":\"alice\",\"ZoneId\":\"other\",\"ZoneId\":\"\"}}"},
+  {"name":"switch bad first","method":"POST","path":"/api/progress/placements/switch","headers":{"X-Progress-Secret":"compare"},"body":"{\"Destination\":{\"ProtocolVersion\":false,\"ProtocolVersion\":2}}"},
+  {"name":"switch bad string first","method":"POST","path":"/api/progress/placements/switch","headers":{"X-Progress-Secret":"compare"},"body":"{\"Destination\":{\"UserId\":7,\"UserId\":\"alice\"}}"},
+  {"name":"switch all valid","method":"POST","path":"/api/progress/placements/switch","headers":{"X-Progress-Secret":"compare"},"body":"{\"Destination\":{\"ProtocolVersion\":1,\"protocolversion\":\"+02\",\"UserId\":null,\"UserId\":\"alice\",\"ZoneId\":\"other\",\"ZoneId\":\"\"}}"},
+  {"name":"prepared/cancel bad first","method":"POST","path":"/api/progress/placements/prepared/cancel","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":false,\"ProtocolVersion\":2}"},
+  {"name":"prepared/cancel bad string first","method":"POST","path":"/api/progress/placements/prepared/cancel","headers":{"X-Progress-Secret":"compare"},"body":"{\"UserId\":7,\"UserId\":\"alice\"}"},
+  {"name":"prepared/cancel all valid","method":"POST","path":"/api/progress/placements/prepared/cancel","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":1,\"protocolversion\":\"+02\",\"UserId\":null,\"UserId\":\"alice\",\"ZoneId\":\"other\",\"ZoneId\":\"\"}"},
+  {"name":"orphan/close bad first","method":"POST","path":"/api/progress/placements/orphan/close","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":false,\"ProtocolVersion\":2}"},
+  {"name":"orphan/close bad string first","method":"POST","path":"/api/progress/placements/orphan/close","headers":{"X-Progress-Secret":"compare"},"body":"{\"UserId\":7,\"UserId\":\"alice\"}"},
+  {"name":"orphan/close all valid","method":"POST","path":"/api/progress/placements/orphan/close","headers":{"X-Progress-Secret":"compare"},"body":"{\"ProtocolVersion\":1,\"protocolversion\":\"+02\",\"UserId\":null,\"UserId\":\"alice\",\"ZoneId\":\"other\",\"ZoneId\":\"\"}"},
+  {"name":"close invalid first nested object","method":"POST","path":"/api/progress/placements/close","headers":{"X-Progress-Secret":"compare"},"body":"{\"Placement\":{\"ProtocolVersion\":false},\"Placement\":{}}"},
+  {"name":"switch invalid first nested object","method":"POST","path":"/api/progress/placements/switch","headers":{"X-Progress-Secret":"compare"},"body":"{\"Source\":{\"ZoneId\":false},\"SOURCE\":{},\"Destination\":{}}"}
+]

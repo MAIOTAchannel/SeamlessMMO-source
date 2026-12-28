@@ -1,0 +1,63 @@
+//GatewayServer And ZoneManager
+syntax = "proto3";
+
+option csharp_namespace = "GatewayServer.ZoneManager.V1";
+
+package gateway.zone_manager.v1;
+
+service GatewayAndZoneManager {
+  // ZoneManager が内部の player_count を基に最適ゾーンを選択して返す
+  rpc GetZone(GetZoneRequest) returns (GetZoneReply);
+
+  // セッションの割り当て予約だけを取り消す。
+  // GetZone は「前の予約を消して新しく取り直す」ので、取り消しには使えない
+  // （別ゾーンに 15 秒残る幽霊の予約ができ、そのゾーンの実効人数が歪む）。
+  rpc ReleaseZone(ReleaseZoneRequest) returns (ReleaseZoneReply);
+
+  // Gateway が全live Zoneのruntime topologyを一度に取得する。
+  // runtime_zone_id を持たない旧Zoneは分散Ghost対象にできないため返さない。
+  rpc GetRuntimeZoneTopology(RuntimeZoneTopologyRequest) returns (RuntimeZoneTopologyReply);
+}
+
+message ReleaseZoneRequest {
+  string session_id = 1;
+}
+
+message ReleaseZoneReply {
+  // 実際に取り消した予約の数。0 なら既に期限切れか、そもそも予約が無かった。
+  int32 released = 1;
+}
+
+message GetZoneRequest {
+  string preferred_zone_name = 1;
+  string excluded_zone_name = 2;
+}
+
+message ZoneInfo {
+  string zone_id   = 1;
+  string zone_name = 2;
+  string ip        = 3;
+  int32  port      = 4;
+}
+
+message GetZoneReply {
+  bool     found = 1;
+  ZoneInfo zone  = 2;
+}
+
+message RuntimeZoneTopologyRequest {}
+
+message RuntimeZoneTopologyEntry {
+  // ZoneManagerが払い出したGUID。runtime_zone_idとは別の永続的なregistry identity。
+  string manager_zone_id = 1;
+  int32 runtime_zone_id = 2;
+  int64 generation = 3;
+  string zone_name = 4;
+  string ip = 5;
+  int32 port = 6;
+  int64 expires_unix_time_ms = 7;
+}
+
+message RuntimeZoneTopologyReply {
+  repeated RuntimeZoneTopologyEntry zones = 1;
+}

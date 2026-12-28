@@ -1,0 +1,11 @@
+# 5 分ごとに DDNS を確認する。配置: /etc/systemd/system/cloudflare-ddns.timer
+[Unit]
+Description=Periodic Cloudflare DDNS update
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target

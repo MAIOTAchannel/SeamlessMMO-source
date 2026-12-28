@@ -1,0 +1,1223 @@
+[
+  {
+    "name": "trade-b AcceptOffer 1",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-b",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "AcceptOffer",
+        "TradeId": "${tradeId}",
+        "OfferVersion": 1,
+        "OfferHash": "${hash}",
+        "CommandEpoch": 1,
+        "Sequence": 1
+      }
+    },
+    "generated": {
+      "Trade.TradeId": "trade",
+      "Trade.ExpiresAtUnixMs": "expiry"
+    }
+  },
+  {
+    "name": "derive input hash from request",
+    "sql": "SELECT jsonb_build_object('key',1,'hash',upper(encode(sha256(convert_to(concat_ws('|','AcceptOffer',${tradeId}::text,'','1',${hash}::text,'0'),'UTF8')),'hex')))::text",
+    "generated": {
+      "hash": "input-hash"
+    }
+  },
+  {
+    "parallel": [
+      {
+        "name": "simultaneous final accept 1 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 3,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      },
+      {
+        "name": "simultaneous final accept 2 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 1,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      },
+      {
+        "name": "simultaneous final accept 3 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 3,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      },
+      {
+        "name": "simultaneous final accept 4 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 1,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      },
+      {
+        "name": "simultaneous final accept 5 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 3,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      },
+      {
+        "name": "simultaneous final accept 6 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 1,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      },
+      {
+        "name": "simultaneous final accept 7 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 3,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      },
+      {
+        "name": "simultaneous final accept 8 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        },
+        "retryOnce": {
+          "status": 200,
+          "body": {
+            "Outcome": "Busy",
+            "Recorded": false,
+            "CommandEpoch": 1,
+            "NextSequence": 1,
+            "Trade": null,
+            "Player": null,
+            "Message": "Trade participants changed; retry the same command.",
+            "NotificationEventId": ""
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "derive input hash from request",
+    "sql": "SELECT jsonb_build_object('key',1,'hash',upper(encode(sha256(convert_to(concat_ws('|','AcceptOffer',${tradeId}::text,'','1',${hash}::text,'0'),'UTF8')),'hex')))::text",
+    "generated": {
+      "hash": "input-hash"
+    }
+  },
+  {
+    "name": "trade-a GetActiveTrade 0",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-a",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "GetActiveTrade"
+      }
+    }
+  },
+  {
+    "name": "trade-a ReadOutbox 0",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-a",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "ReadOutbox"
+      }
+    },
+    "generated": {
+      "Trade.TradeId": "trade",
+      "Trade.ExpiresAtUnixMs": "expiry",
+      "NotificationEventId": "event"
+    },
+    "capture": {
+      "event": "NotificationEventId"
+    }
+  },
+  {
+    "name": "trade-a AckOutbox 0",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-a",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "AckOutbox",
+        "EventId": "${event}"
+      }
+    },
+    "generated": {
+      "NotificationEventId": "event"
+    }
+  },
+  {
+    "parallel": [
+      {
+        "name": "replay 1.1 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 1.2 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 1.3 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 1.4 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 1.5 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 1.6 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 1.7 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 1.8 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "name": "replay 2.1 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 2.2 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 2.3 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 2.4 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 2.5 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 2.6 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 2.7 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 2.8 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "name": "replay 3.1 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 3.2 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 3.3 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 3.4 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 3.5 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 3.6 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 3.7 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 3.8 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "name": "replay 4.1 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 4.2 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 4.3 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 4.4 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 4.5 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 4.6 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 4.7 trade-a AcceptOffer 3",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-a",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 3
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      },
+      {
+        "name": "replay 4.8 trade-b AcceptOffer 1",
+        "method": "POST",
+        "path": "/api/progress/command",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "trade-b",
+          "SessionEpoch": 1,
+          "Command": {
+            "Operation": "AcceptOffer",
+            "TradeId": "${tradeId}",
+            "OfferVersion": 1,
+            "OfferHash": "${hash}",
+            "CommandEpoch": 1,
+            "Sequence": 1
+          }
+        },
+        "generated": {
+          "Trade.TradeId": "trade",
+          "Trade.ExpiresAtUnixMs": "expiry"
+        }
+      }
+    ]
+  },
+  {
+    "name": "verify balances inventory and ledger",
+    "sql": "DO $$ BEGIN IF (SELECT balance FROM trade_proof.wallet WHERE user_id='trade-a') IS DISTINCT FROM 93 OR (SELECT balance FROM trade_proof.wallet WHERE user_id='trade-b') IS DISTINCT FROM 107 OR (SELECT quantity FROM trade_proof.inventory_stack WHERE user_id='trade-a') IS DISTINCT FROM 3 OR (SELECT quantity FROM trade_proof.inventory_stack WHERE user_id='trade-b') IS DISTINCT FROM 7 OR (SELECT count(*) FROM trade_proof.asset_ledger) IS DISTINCT FROM 6 OR (SELECT count(*) FROM trade_proof.trade_result) IS DISTINCT FROM 1 THEN RAISE EXCEPTION 'asset mismatch'; END IF; END $$"
+  },
+  {
+    "name": "identify inventory slots",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,slot_no),'id',stack_id)::text FROM trade_proof.inventory_stack ORDER BY jsonb_build_array(user_id,slot_no)",
+    "generated": {
+      "id": "stack"
+    }
+  },
+  {
+    "name": "identify result creation times",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,epoch,sequence),'ts',created_at)::text FROM trade_proof.command_result ORDER BY jsonb_build_array(user_id,epoch,sequence)",
+    "generated": {
+      "ts": "result-created"
+    }
+  },
+  {
+    "name": "check expiry against returned milliseconds",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_a,user_b,trade_revision),'expiry',expires_at,'ms',floor(extract(epoch from expires_at)*1000)::bigint,'done',completed_at)::text FROM trade_proof.trade ORDER BY jsonb_build_array(user_a,user_b,trade_revision)",
+    "generated": {
+      "expiry": "trade-expiry-db",
+      "ms": "expiry",
+      "done": "trade-completed"
+    }
+  },
+  {
+    "name": "identify outbox rows by revision and recipient",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(recipient_user_id,trade_revision,event_sequence),'event',event_id,'delivered',delivered_at)::text FROM trade_proof.progress_outbox ORDER BY jsonb_build_array(recipient_user_id,trade_revision,event_sequence)",
+    "generated": {
+      "event": "event",
+      "delivered": "delivered"
+    }
+  },
+  {
+    "name": "identify settlement timestamps",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(revision_a,revision_b),'ts',completed_at)::text FROM trade_proof.trade_result ORDER BY jsonb_build_array(revision_a,revision_b)",
+    "generated": {
+      "ts": "result-completed"
+    }
+  }
+]

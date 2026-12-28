@@ -1,0 +1,253 @@
+# Prometheus Operator(kube-prometheus-stack) 用のアラートルール定義。
+# 出典: docs/performance-cost-investigation_20260901.md §7 (SLO) および docs/operations-runbook.md §4
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: seamless-infrastructure-rules
+  namespace: monitoring
+  labels:
+    release: kube-prom
+    role: alert-rules
+spec:
+  groups:
+    - name: seamless-infrastructure.rules
+      rules:
+        # -------------------------------------------------------------
+        # 1. CPU Throttling 比率 (SLO §7: 共通 / CPU throttling比率 1%未満)
+        # 根拠: CFSクォータの超過によるスロットリングはゲームループ（tick）や中継遅延の
+        #       ジッター・スパイクに直結する。5分間平均で1%を超えた場合に警告。
+        # -------------------------------------------------------------
+        - alert: CPUThrottlingHigh
+          expr: |
+            (
+              sum by (namespace, pod, container) (rate(container_cpu_cfs_throttled_periods_total{container!="", container!="POD"}[5m]))
+              /
+              sum by (namespace, pod, container) (rate(container_cpu_cfs_periods_total{container!="", container!="POD"}[5m]))
+            ) * 100 > 1
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Container CPU throttling ratio exceeded 1% (pod: {{ $labels.pod }}, container: {{ $labels.container }})"
+            description: "CPU throttling ratio is {{ printf \"%.2f\" $value }}% (threshold: 1%). Limit may be insufficient or work loop spiked."
+
+        # -------------------------------------------------------------
+        # 2. Pod メモリ使用率 (要求事項: Pod のメモリが limit の 90% 超)
+        # 根拠: cgroup の working set が limit の 100% に達すると Linux カーネルにより
+        #       即座に OOMKill される。90% 超過を検知して事前に対処する猶予を確保する。
+        # -------------------------------------------------------------
+        - alert: PodMemoryNearLimit
+          expr: |
+            (
+              container_memory_working_set_bytes{container!="", container!="POD"}
+              /
+              on (namespace, pod, container) group_left
+              kube_pod_container_resource_limits{resource="memory"}
+            ) * 100 > 90
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod memory working set > 90% of limit (pod: {{ $labels.pod }}, container: {{ $labels.container }})"
+            description: "Memory working set is {{ printf \"%.1f\" $value }}% of limit. Risk of OOMKill."
+
+        # -------------------------------------------------------------
+        # 3. PVC 容量低下 (要求事項: PVC の空き容量悪化)
+        # 根拠: Auth / Gateway の SQLite は PVC（auth.db, gateway.db）を使用する。
+        #       残容量 15% 未満で警告、5% 未満で致命的。容量枯渇は DB 破損や書き込み失敗を招く。
+        # -------------------------------------------------------------
+        - alert: PVCLowDiskSpace
+          expr: |
+            (
+              kubelet_volume_stats_available_bytes
+              /
+              kubelet_volume_stats_capacity_bytes
+            ) * 100 < 15
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "PVC available space < 15% (persistentvolumeclaim: {{ $labels.persistentvolumeclaim }})"
+            description: "Available disk space is {{ printf \"%.1f\" $value }}%."
+
+        - alert: PVCCriticalDiskSpace
+          expr: |
+            (
+              kubelet_volume_stats_available_bytes
+              /
+              kubelet_volume_stats_capacity_bytes
+            ) * 100 < 5
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "PVC available space < 5% (persistentvolumeclaim: {{ $labels.persistentvolumeclaim }})"
+            description: "Available disk space is critically low: {{ printf \"%.1f\" $value }}%."
+
+        # -------------------------------------------------------------
+        # 4. ディスク書き込みレイテンシ悪化 (要求事項: PVC 書き込みレイテンシ悪化)
+        # 根拠（暫定）: ノードディスクの書き込み完了所要時間が平均 50ms 超過。
+        #       Pi の microSD / USB ストレージやディスクの I/O 飽和を示し、
+        #       SQLite の WAL checkpoint や fsync が遅延する前兆を検知する。
+        # -------------------------------------------------------------
+        - alert: DiskWriteLatencyDegraded
+          expr: |
+            (
+              rate(node_disk_write_time_seconds_total[5m])
+              /
+              rate(node_disk_writes_completed_total[5m])
+            ) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Disk write latency > 50ms (device: {{ $labels.device }})"
+            description: "Average disk write latency is {{ printf \"%.1f\" $value }}s (threshold: 50ms). May stall SQLite commits."
+
+        # -------------------------------------------------------------
+        # 5. UDP 受信バッファエラー増加 (要求事項: UDP socket drop / RcvbufErrors)
+        # 根拠: OS カーネルの UDP 受信バッファ（SO_RCVBUF）溢れ。Gateway (9050) や
+        #       ZoneServer (10000) が受信パケットを処理しきれていないか、バーストに対して
+        #       バッファサイズが不足している。パケット欠損と再送の原因となる。定常時は 0 が前提（暫定）。
+        # -------------------------------------------------------------
+        - alert: UDPReceiveBufferErrors
+          expr: rate(node_netstat_Udp_RcvbufErrors[5m]) > 0
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "UDP socket receive buffer errors detected on node {{ $labels.instance }}"
+            description: "UDP RcvbufErrors rate is {{ printf \"%.2f\" $value }} drops/sec. Sockets may be dropping packets before userspace reads."
+
+        - alert: UDPInputErrors
+          expr: rate(node_netstat_Udp_InErrors[5m]) > 0
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "UDP input errors detected on node {{ $labels.instance }}"
+            description: "UDP InErrors rate is {{ printf \"%.2f\" $value }} errors/sec."
+
+        # -------------------------------------------------------------
+        # 6. Gateway メインループ遅延 (SLO §7: Gateway / loop lag p99 20ms未満)
+        # 根拠: docs/performance-cost-investigation_20260901.md §7。
+        #       ループの周回間隔 p99 が 20ms を超過するとパケット中継遅延が悪化する。
+        # -------------------------------------------------------------
+        - alert: GatewayLoopLagSLOViolation
+          expr: |
+            histogram_quantile(0.99, sum by (le) (rate(gateway_loop_interval_seconds_bucket[5m]))) > 0.020
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Gateway loop lag p99 exceeded 20ms SLO"
+            description: "Gateway loop interval p99 is {{ printf \"%.3f\" $value }}s (> 20ms)."
+
+        # -------------------------------------------------------------
+        # 7. ZoneServer フレーム予算超過 (SLO §7: ZoneServer / 33.3ms未満)
+        # 根拠: docs/performance-cost-investigation_20260901.md §7。
+        #       30FPS の予算 33.3ms を超えるとゲームシミュレーションの遅延・フレーム落ちが発生。
+        # 注意: zoneserver_tick_duration_seconds ではなく、ticks_total から平均 frame_interval を出すこと。
+        #       前者は NetManager.PollEvents だけを包んでおり、実測で 1μs 未満にしかならない。
+        #       それを 33.3ms と比べても永久に発火しない（2026-09-06 に実測して判明）。
+        # 注意2: stat="max" を予算判定に使わないこと。max はプロセス起動からの最大値で、
+        #       リセットされない。起動時やプレイヤー流入時の 1 フレームの引っかかりで
+        #       （20 bots・40 bots いずれの実測でも約 49ms）恒久的に超過扱いになり、
+        #       以後ずっと発火し続ける。この問題を避けるため一度は stat="last" を見ていたが、
+        #       30FPS へペーシングされた 1 サンプルは 33.3ms の両側へ普通に振れる。実測でも
+        #       200 bots が 33.4ms で違反、280 bots が 33.1ms で合格と、負荷と逆順になった。
+        #       そこで 1 フレームに 1 回増える zoneserver_ticks_total の 5 分間 rate を実効FPS、
+        #       その逆数を平均フレーム間隔として判定する。30FPS の予算にペーシングの揺らぎを
+        #       吸収する 5% の許容を置くため、閾値は 35.0ms（実効FPSでは約 28.6FPS）となる。
+        #       5 分平均へさらに for: 3m の継続条件を重ねると検知を余分に遅らせるため、for は置かない。
+        # 注意: 現行の Pi(arm64) クラスタでは ZoneServer が動かない（Unity Dedicated Server は
+        #       x86_64 専用ビルド）ため、この系列は存在せずアラートは発火しない。
+        #       ZoneServer を x86_64 ホストへ載せて初めて有効になる。2026-09-04 時点で
+        #       Prometheus 上の zoneserver_* の系列数は 0 で確認済み。
+        # -------------------------------------------------------------
+        - alert: ZoneServerFrameBudgetViolation
+          expr: 1 / rate(zoneserver_ticks_total[5m]) > 0.035
+          labels:
+            severity: warning
+          annotations:
+            summary: "ZoneServer mean frame interval exceeded the 35.0ms tolerated budget"
+            description: "ZoneServer mean frame interval over 5m is {{ printf \"%.3f\" $value }}s (> 35.0ms; 30FPS budget + 5% tolerance)."
+
+        # -------------------------------------------------------------
+        # 8. 進行保存失敗 (Runbook §4)
+        # 根拠: docs/operations-runbook.md §4。「5分で1件でも増えたら即通知。放置すると進行が消える」。
+        # 本番(remote 構成)で進行データを確定するのは ProgressServer。保存トランザクションが
+        # DB／スキーマ起因で失敗してロールバックされた回数 progress_save_failures_total を見る。
+        # -------------------------------------------------------------
+        - alert: ProgressSaveFailures
+          expr: sum(increase(progress_save_failures_total[5m])) > 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Progress save failure detected"
+            description: "ProgressServer write transactions failed {{ printf \"%.0f\" $value }} time(s) in the last 5 minutes (progress_save_failures_total). Data loss risk."
+
+        # -------------------------------------------------------------
+        # 9b. コンテナが起動できていない (実地で漏れが判明したため追加)
+        # 根拠: 2026-09-04 に Pi の gateway Pod が `CreateContainerConfigError`
+        #       （secret "gateway-secret" not found）で 88 分間起動できていなかったが、
+        #       下の PodCrashLooping では検知できなかった。コンテナが一度も起動しない場合、
+        #       kube_pod_container_status_restarts_total は 0 のままだからである。
+        #       「落ちて再起動を繰り返す」だけでなく「そもそも起動しない」も拾う。
+        # -------------------------------------------------------------
+        - alert: ContainerNotStarting
+          expr: |
+            kube_pod_container_status_waiting_reason{
+              reason=~"CreateContainerConfigError|CreateContainerError|CrashLoopBackOff|ImagePullBackOff|ErrImagePull|InvalidImageName"
+            } > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Container cannot start (pod: {{ $labels.pod }}, reason: {{ $labels.reason }})"
+            description: "Container {{ $labels.container }} has been waiting with reason {{ $labels.reason }} for over 5 minutes. It has never started, so restart-count alerts will not fire."
+
+        # -------------------------------------------------------------
+        # 9. Pod 再起動頻発 (Runbook §4)
+        # 根拠: docs/operations-runbook.md §4。「10分で3回以上で通知」。
+        # -------------------------------------------------------------
+        - alert: PodCrashLooping
+          expr: increase(kube_pod_container_status_restarts_total[10m]) >= 3
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod restarting frequently (pod: {{ $labels.pod }})"
+            description: "Pod has restarted {{ printf \"%.0f\" $value }} times in the last 10 minutes."
+
+        # -------------------------------------------------------------
+        # 10. gamelog の容量（gamelog は i3 の専用 PostgreSQL、固定サイズ 8G のボリュームに載る）
+        # postgres-exporter は入れていないので pg_database_size_bytes は取れない。代わりに
+        # gamelog-retention CronJob（Pi の k3s）が削除後に pg_database_size('gamelog') を確かめ、上限
+        # （既定 6GiB）を超えると Job を失敗させる。最後に成功した時刻が 26 時間より古いか、作成から
+        # 26 時間たっても一度も成功していなければ警告する（kube-state-metrics の値。削除の失敗・
+        # i3 につながらない・サイズ超過のどれでも鳴る）。
+        # 以前あった ProgressPostgresPVCSpaceLow は消した。k3s の local-path では kubelet_volume_stats_* が
+        # PVC ではなく SD カードのルート全体の値になり、配備直後から発火していたため。
+        # -------------------------------------------------------------
+        # 一度も成功していない場合は kube_cronjob_status_last_successful_time が出ないため、
+        # CronJob の作成（kube_cronjob_created）から 26 時間たっても成功時刻が無い場合も拾う。
+        # 作成からの経過時間を条件にするのは、配備直後（初回の 03:15 より前）の誤報を避けるため。
+        - alert: GamelogRetentionNotSucceeding
+          expr: |
+            (
+              time() - kube_cronjob_status_last_successful_time{namespace="default", cronjob="gamelog-retention"} > 93600
+            )
+            or
+            (
+              (time() - kube_cronjob_created{namespace="default", cronjob="gamelog-retention"} > 93600)
+              unless on (namespace, cronjob)
+              kube_cronjob_status_last_successful_time{namespace="default", cronjob="gamelog-retention"}
+            )
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "gamelog-retention has not succeeded for more than 26 hours"
+            description: "Either the retention delete failed or gamelog database size exceeded the limit checked by deploy/gamelog/retention-delete.sql. See the Job logs."

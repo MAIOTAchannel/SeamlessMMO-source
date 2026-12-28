@@ -1,0 +1,5 @@
+{
+  "trade_proof.progress_schema_state":{"applied_at":"Each migration uses its database clock."},
+  "trade_proof.progress_cutover_state":{"updated_at":"Each test fixture is initialized at a different time."},
+  "trade_proof.progress_cutover_operation":{"updated_at":"Each test fixture is initialized at a different time."}
+}

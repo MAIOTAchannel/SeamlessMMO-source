@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'E2ETests'">
+    <Compile Include="$(MSBuildThisFileDirectory)admin_world_reference.cs" />
+  </ItemGroup>
+</Project>

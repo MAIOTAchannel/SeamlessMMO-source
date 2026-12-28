@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  echo "Usage: zone-launch <zone-name>" >&2
+  exit 1
+fi
+
+ZONE_NAME="$1"
+if [[ ! "$ZONE_NAME" =~ ^[A-Za-z0-9_-]+$ ]]; then
+  echo "Invalid zone name: $ZONE_NAME" >&2
+  exit 1
+fi
+
+BASE_DIR="${ZONE_LAUNCH_BASE_DIR:-/home/maiota/seamless}"
+ZONES_DIR="${ZONE_LAUNCH_ZONES_DIR:-${BASE_DIR}/zones}"
+LOGS_DIR="${ZONE_LAUNCH_LOGS_DIR:-${BASE_DIR}/logs}"
+OUTBOX_BASE_DIR="${ZONE_LAUNCH_OUTBOX_BASE_DIR:-${BASE_DIR}/zone-outbox}"
+BUILDS_DIR="${ZONE_LAUNCH_BUILDS_DIR:-${BASE_DIR}/zone-builds}"
+CONF_PATH="${ZONECTL_CONF_PATH:-${BASE_DIR}/zonectl.conf}"
+
+ZONE_ENV_FILE="${ZONES_DIR}/${ZONE_NAME}.env"
+if [[ ! -f "$ZONE_ENV_FILE" ]]; then
+  echo "Unknown zone: $ZONE_NAME" >&2
+  exit 1
+fi
+
+ZONE_COMMON_ENV="${BASE_DIR}/zone-env.sh"
+ZONE_SECRETS_ENV="${BASE_DIR}/zone-secrets.env"
+if [[ ! -f "$ZONE_COMMON_ENV" || ! -f "$ZONE_SECRETS_ENV" ]]; then
+  echo "Missing zone-env.sh or zone-secrets.env in $BASE_DIR" >&2
+  exit 1
+fi
+
+# shellcheck disable=SC1090
+source "$ZONE_COMMON_ENV"
+# shellcheck disable=SC1090
+source "$ZONE_SECRETS_ENV"
+# shellcheck disable=SC1090
+source "$ZONE_ENV_FILE"
+
+if [[ -z "${ZONE_FOLDER:-}" || ! "${ZONE_FOLDER}" =~ ^[A-Za-z0-9_-]+$ ]]; then
+  echo "Invalid or missing ZONE_FOLDER in $ZONE_ENV_FILE" >&2
+  exit 1
+fi
+if [[ -z "${ZONE_PORT:-}" || -z "${ZONE_INT_ID:-}" ]]; then
+  echo "Missing ZONE_PORT or ZONE_INT_ID in $ZONE_ENV_FILE" >&2
+  exit 1
+fi
+
+export ZONEMANAGER_ADDRESS ZONE_ADVERTISE_HOST ZONE_OUTBOX_LEASE_ADDRESS ZONE_OUTBOX_STORAGE_ROOT \
+  ZONE_OUTBOX_LEASE_ACTIVE_CREDENTIAL="${ACTIVE_SECRET:-}" \
+  ZONE_OUTBOX_LEASE_RECOVERY_CREDENTIAL="${RECOVERY_SECRET:-}" \
+  ZONE_TRANSFER_HANDOFF_SECRET GATEWAY_SERVER_SECRET GATEWAY_CONNECTION_KEY SKILL_CATALOG_PATH \
+  ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS \
+  ZONE_OUTBOX_MAX_PENDING_EVENTS ZONE_OUTBOX_MAX_PENDING_PAYLOAD_BYTES \
+  ZONE_OUTBOX_MAX_OLDEST_AGE_SECONDS ZONE_OUTBOX_MAX_JOURNAL_BYTES
+
+LOG_MODE="${ZONECTL_LOG_MODE:-}"
+if [[ -z "$LOG_MODE" && -f "$CONF_PATH" ]]; then
+  while IFS='=' read -r k v; do
+    k="${k#"${k%%[![:space:]]*}"}"
+    k="${k%"${k##*[![:space:]]}"}"
+    [[ -z "$k" || "$k" == \#* ]] && continue
+    if [[ "$k" == "ZONECTL_LOG_MODE" ]]; then
+      v="${v#"${v%%[![:space:]]*}"}"
+      v="${v%"${v##*[![:space:]]}"}"
+      LOG_MODE="$v"
+    fi
+  done < "$CONF_PATH"
+fi
+LOG_MODE="${LOG_MODE:-journal}"
+
+case "$LOG_MODE" in
+  journal)
+    LOG_FILE_ARG="-"
+    ;;
+  file)
+    LOG_FILE_ARG="${LOGS_DIR}/ZoneServer-${ZONE_NAME}.log"
+    ;;
+  *)
+    echo "Invalid ZONECTL_LOG_MODE: $LOG_MODE" >&2
+    exit 1
+    ;;
+esac
+
+ZONE_BIN="${BUILDS_DIR}/${ZONE_FOLDER}/ZoneServer.x86_64"
+if [[ ! -x "$ZONE_BIN" ]]; then
+  echo "ZoneServer binary not executable: $ZONE_BIN" >&2
+  exit 1
+fi
+
+ZM_ADDR="${ZONEMANAGER_ADDRESS:-http://127.0.0.1:17061/}"
+ADV_HOST="${ZONE_ADVERTISE_HOST:-192.168.0.50}"
+Z_PORT="$ZONE_PORT"
+Z_INT_ID="$ZONE_INT_ID"
+
+unset ACTIVE_SECRET RECOVERY_SECRET ZONE_FOLDER ZONE_PORT ZONE_INT_ID
+
+WAIT_MAX_ATTEMPTS="${ZONE_LAUNCH_WAIT_MAX_ATTEMPTS:-30}"
+WAIT_INTERVAL_SEC="${ZONE_LAUNCH_WAIT_INTERVAL_SEC:-2}"
+CURL_BIN="${ZONE_LAUNCH_CURL_BIN:-curl}"
+
+reachable=0
+for ((attempt = 1; attempt <= WAIT_MAX_ATTEMPTS; attempt++)); do
+  if "$CURL_BIN" -sS -o /dev/null --max-time 2 "$ZM_ADDR" 2>/dev/null; then
+    reachable=1
+    break
+  fi
+  if ((attempt < WAIT_MAX_ATTEMPTS)); then
+    sleep "$WAIT_INTERVAL_SEC"
+  fi
+done
+
+if [[ "$reachable" -ne 1 ]]; then
+  echo "ZoneManager tunnel is not reachable at $ZM_ADDR after $WAIT_MAX_ATTEMPTS attempts" >&2
+  exit 1
+fi
+
+mkdir -p "${LOGS_DIR}" "${OUTBOX_BASE_DIR}/${ZONE_NAME}"
+
+exec "$ZONE_BIN" \
+  -batchmode \
+  -nographics \
+  -zoneName "$ZONE_NAME" \
+  -zonePort "$Z_PORT" \
+  -zoneIntId "$Z_INT_ID" \
+  -zoneManagerAddress "$ZM_ADDR" \
+  -zoneAdvertiseHost "$ADV_HOST" \
+  -logFile "$LOG_FILE_ARG"

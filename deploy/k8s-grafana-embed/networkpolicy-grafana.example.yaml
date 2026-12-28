@@ -1,0 +1,33 @@
+# Grafana Pod への受信制限案（R7）
+# 適用先ネームスペース: monitoring（kube-prometheus-stack の既定配置先）
+# 注意: 今は適用しない。NodePort 30030 経由の LAN からの接続を許可する規則が入っておらず、
+#       このまま適用すると LAN から Grafana を開けなくなる（README の「入れていない設定」）。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: grafana-allow-cloudflared-and-monitoring
+  namespace: monitoring
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: grafana
+  policyTypes:
+    - Ingress
+  ingress:
+    # seamless-panel の cloudflared Pod からの接続を許可
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: seamless-panel
+          podSelector:
+            matchLabels:
+              app: cloudflared
+      ports:
+        - protocol: TCP
+          port: 3000
+    # monitoring ネームスペース内（Prometheus 等の監視コンポーネント）からの通信を維持
+    - from:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 3000

@@ -1,0 +1,154 @@
+{
+  "packDigest": null,
+  "packShapeIds": {},
+  "runtimeShapeIds": {
+    "fixture/jump/floor": 11511979715233157138
+  },
+  "shapes": [
+    {
+      "id": 11511979715233157138,
+      "center": [
+        0,
+        -1.51,
+        0
+      ],
+      "half": [
+        10,
+        0.5,
+        10
+      ]
+    }
+  ],
+  "config": {},
+  "initial": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "horizontal": [
+      0,
+      0,
+      0
+    ],
+    "normal": [
+      0,
+      1,
+      0
+    ],
+    "grounded": false,
+    "buffer": 0,
+    "coyote": 0,
+    "jump": false
+  },
+  "frames": [
+    {
+      "frame": 1,
+      "tick": 1,
+      "dt": 0.125,
+      "input": {
+        "x": 0,
+        "z": 0,
+        "jump": true,
+        "sprint": false
+      },
+      "state": {
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "velocity": [
+          0,
+          8,
+          0
+        ],
+        "horizontal": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "grounded": false,
+        "buffer": 0,
+        "coyote": 0,
+        "jump": true
+      }
+    }
+  ],
+  "queries": [
+    {
+      "frame": 1,
+      "tick": 1,
+      "mask": 4294967241,
+      "kind": "sweep",
+      "a": [
+        0,
+        0.5,
+        0
+      ],
+      "b": [
+        0,
+        -0.5,
+        0
+      ],
+      "radius": 0.5,
+      "tolerance": 0.0001,
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.23,
+      "expected": {
+        "shape": 11511979715233157138,
+        "face": 4294967295,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "point": [
+          0,
+          -1.01,
+          0
+        ],
+        "distance": 0.01
+      }
+    },
+    {
+      "frame": 1,
+      "tick": 1,
+      "mask": 4294967241,
+      "kind": "sweep",
+      "a": [
+        0,
+        0.5,
+        0
+      ],
+      "b": [
+        0,
+        -0.5,
+        0
+      ],
+      "radius": 0.5,
+      "tolerance": 0.0001,
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.03,
+      "expected": null
+    }
+  ]
+}

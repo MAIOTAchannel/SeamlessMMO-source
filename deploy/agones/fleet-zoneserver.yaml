@@ -1,0 +1,235 @@
+# ゾーンサーバーの Agones Fleet 定義。
+#
+# 同名ゾーンを「blue / green の 2 インスタンス」で並走させる構成にしている。
+# これは計画的終了（drain）の退避先を常に確保するため:
+#   - 片方（例 blue）を drain すると、在席プレイヤーはもう片方（green）へシームレス移送され、
+#     退避完了後に blue が自己終了する。ローリング更新では blue→green の順に drain して入れ替える。
+#
+# 重要（zoneIntId の一意性）:
+#   同名ゾーンの各インスタンスは -zoneIntId を必ず別値にする（ここでは 1 と 2）。
+#   合成エンティティ ID の上位8bit と Gateway の整数ゾーンIDキーが衝突すると、ルーティングと
+#   エンティティ管理が破綻する（GatewayConnector.ResolveZoneIntId 参照）。値域は 1〜255。
+#
+# ゾーンを増やす場合はこのファイルを複製し、metadata.name / -zoneName / ラベル / -zoneIntId を変更する。
+# （zoneIntId は全ゾーン・全インスタンスを通して一意にすること）
+#
+# 前提:
+#   - クラスタに Agones がインストール済みであること (https://agones.dev/site/docs/installation/)
+#   - seamless-zoneserver イメージがクラスタから pull できること
+#
+# ライフサイクル:
+#   - Pod 起動 → AgonesBridge が ZoneManager 登録完了を待って SDK /ready を送信 → GameServer が Ready
+#   - AgonesBridge が 2 秒間隔で /health を送信（下記 health 設定と対応）
+#   - Pod 終了（SIGTERM）→ ZoneDrainController が Application.wantsToQuit を保留し、
+#     ZoneManager へ自分を drain 申告 → 在席プレイヤーを同名の別インスタンスへ退避 → 退避完了後に終了
+#     → AgonesBridge が /shutdown を送信して GameServer リソースを回収する
+#   - terminationGracePeriodSeconds は ZoneDrainController.drainDeadlineSec（既定60秒）より長くすること
+---
+apiVersion: agones.dev/v1
+kind: Fleet
+metadata:
+  name: zoneserver-zone-default-a
+  labels:
+    app: seamless-zoneserver
+    zone: zone-default
+    instance: a
+spec:
+  # 各インスタンスは 1 レプリカ。冗長化は blue/green の 2 Fleet で行う（同一 zoneIntId の重複を避けるため）。
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: seamless-zoneserver
+        zone: zone-default
+        instance: a
+    spec:
+      ports:
+        # Gateway はクラスタ内から Pod IP:containerPort へ直接 UDP 接続するため、
+        # 外部公開用の hostPort は実質未使用。クラスタ外に直接公開したくなった場合に
+        # そのまま使えるよう Dynamic を指定しておく。
+        - name: game
+          portPolicy: Dynamic
+          containerPort: 10000
+          protocol: UDP
+      health:
+        # AgonesBridge (unity/Assets/_Server/Scripts/AgonesBridge.cs) の送信間隔 2 秒に合わせる。
+        initialDelaySeconds: 15
+        periodSeconds: 5
+        failureThreshold: 3
+      template:
+        spec:
+          # SIGTERM 受信後、ZoneDrainController が全プレイヤーを退避しきるまでの猶予。
+          # drainDeadlineSec(60) + マージン。
+          terminationGracePeriodSeconds: 90
+          containers:
+            - name: zoneserver
+              image: seamless-zoneserver:latest
+              imagePullPolicy: IfNotPresent
+              ports:
+                - name: metrics
+                  containerPort: 11000
+                  protocol: TCP
+              # -zoneIntId はインスタンスごとに一意（a=1, b=2）。
+              args: ["-zoneName", "Zone_Default", "-zonePort", "10000", "-zoneIntId", "1"]
+              env:
+                - name: ZONEMANAGER_ADDRESS
+                  value: http://zonemanager:7060
+                # Gateway ⇔ Zone のサーバー間認証。Gateway と同じ Secret を参照させる
+                # （docs/system-gap-analysis.md 3.1、作成手順は deploy/k8s/secrets.example.yaml）。
+                - name: GATEWAY_SERVER_SECRET
+                  valueFrom:
+                    secretKeyRef:
+                      name: gateway-secret
+                      key: GATEWAY_SERVER_SECRET
+                - name: GATEWAY_CONNECTION_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: gateway-secret
+                      key: GATEWAY_CONNECTION_KEY
+                # Zone producer は active / recovery だけを受ける。validator credential は Gateway 専用。
+                - name: ZONE_OUTBOX_LEASE_ACTIVE_CREDENTIAL
+                  valueFrom:
+                    secretKeyRef:
+                      name: zone-outbox-lease-secret
+                      key: ACTIVE_SECRET
+                - name: ZONE_OUTBOX_LEASE_RECOVERY_CREDENTIAL
+                  valueFrom:
+                    secretKeyRef:
+                      name: zone-outbox-lease-secret
+                      key: RECOVERY_SECRET
+                - name: ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS
+                  valueFrom:
+                    configMapKeyRef:
+                      name: event-network-capacity
+                      key: ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS
+                - name: ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS
+                  valueFrom:
+                    configMapKeyRef:
+                      name: event-network-capacity
+                      key: ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS
+                - name: ZONE_TRANSFER_HANDOFF_SECRET
+                  valueFrom:
+                    secretKeyRef:
+                      name: zone-transfer-handoff-secret
+                      key: ZONE_TRANSFER_HANDOFF_SECRET
+                - name: SKILL_CATALOG_PATH
+                  value: /run/seamless-skill-catalog/skills.json
+              volumeMounts:
+                - name: skill-catalog
+                  mountPath: /run/seamless-skill-catalog
+                  readOnly: true
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 512Mi
+                limits:
+                  cpu: "1"
+                  memory: 1Gi
+          volumes:
+            - name: skill-catalog
+              configMap:
+                name: skill-catalog
+                items:
+                  - key: skills.json
+                    path: skills.json
+---
+apiVersion: agones.dev/v1
+kind: Fleet
+metadata:
+  name: zoneserver-zone-default-b
+  labels:
+    app: seamless-zoneserver
+    zone: zone-default
+    instance: b
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: seamless-zoneserver
+        zone: zone-default
+        instance: b
+    spec:
+      ports:
+        - name: game
+          portPolicy: Dynamic
+          containerPort: 10000
+          protocol: UDP
+      health:
+        initialDelaySeconds: 15
+        periodSeconds: 5
+        failureThreshold: 3
+      template:
+        spec:
+          terminationGracePeriodSeconds: 90
+          containers:
+            - name: zoneserver
+              image: seamless-zoneserver:latest
+              imagePullPolicy: IfNotPresent
+              ports:
+                - name: metrics
+                  containerPort: 11000
+                  protocol: TCP
+              # -zoneIntId はインスタンスごとに一意（a=1, b=2）。
+              args: ["-zoneName", "Zone_Default", "-zonePort", "10000", "-zoneIntId", "2"]
+              env:
+                - name: ZONEMANAGER_ADDRESS
+                  value: http://zonemanager:7060
+                # Gateway ⇔ Zone のサーバー間認証。Gateway と同じ Secret を参照させる
+                # （docs/system-gap-analysis.md 3.1、作成手順は deploy/k8s/secrets.example.yaml）。
+                - name: GATEWAY_SERVER_SECRET
+                  valueFrom:
+                    secretKeyRef:
+                      name: gateway-secret
+                      key: GATEWAY_SERVER_SECRET
+                - name: GATEWAY_CONNECTION_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: gateway-secret
+                      key: GATEWAY_CONNECTION_KEY
+                # Zone producer は active / recovery だけを受ける。validator credential は Gateway 専用。
+                - name: ZONE_OUTBOX_LEASE_ACTIVE_CREDENTIAL
+                  valueFrom:
+                    secretKeyRef:
+                      name: zone-outbox-lease-secret
+                      key: ACTIVE_SECRET
+                - name: ZONE_OUTBOX_LEASE_RECOVERY_CREDENTIAL
+                  valueFrom:
+                    secretKeyRef:
+                      name: zone-outbox-lease-secret
+                      key: RECOVERY_SECRET
+                - name: ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS
+                  valueFrom:
+                    configMapKeyRef:
+                      name: event-network-capacity
+                      key: ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS
+                - name: ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS
+                  valueFrom:
+                    configMapKeyRef:
+                      name: event-network-capacity
+                      key: ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS
+                - name: ZONE_TRANSFER_HANDOFF_SECRET
+                  valueFrom:
+                    secretKeyRef:
+                      name: zone-transfer-handoff-secret
+                      key: ZONE_TRANSFER_HANDOFF_SECRET
+                - name: SKILL_CATALOG_PATH
+                  value: /run/seamless-skill-catalog/skills.json
+              volumeMounts:
+                - name: skill-catalog
+                  mountPath: /run/seamless-skill-catalog
+                  readOnly: true
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 512Mi
+                limits:
+                  cpu: "1"
+                  memory: 1Gi
+          volumes:
+            - name: skill-catalog
+              configMap:
+                name: skill-catalog
+                items:
+                  - key: skills.json
+                    path: skills.json

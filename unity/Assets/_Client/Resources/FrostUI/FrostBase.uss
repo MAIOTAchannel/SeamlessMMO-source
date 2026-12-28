@@ -1,0 +1,351 @@
+:root {
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Regular UITK.asset");
+    color: var(--frost-ink);
+    font-size: var(--frost-size-body);
+}
+
+/* ---- ルートと層 ---- */
+.frost-root {
+    flex-grow: 1;
+}
+
+.frost-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.frost-hidden {
+    display: none;
+}
+
+.frost-sky {
+    flex-grow: 1;
+}
+
+/* ---- 文字 ---- */
+.frost-bold {
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-title {
+    font-size: var(--frost-size-title);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    letter-spacing: 2px;
+    color: var(--frost-ink);
+}
+
+.frost-text {
+    font-size: var(--frost-size-body);
+    color: var(--frost-ink);
+}
+
+.frost-note {
+    font-size: var(--frost-size-note);
+    color: var(--frost-ink-2);
+}
+
+.frost-hint {
+    font-size: var(--frost-size-note);
+    color: var(--frost-ink-3);
+}
+
+.frost-ok {
+    color: var(--frost-ok);
+}
+
+.frost-warn {
+    color: var(--frost-warn);
+}
+
+/* HUD は枠を描かず、白い文字に影を付けてワールドへ置く */
+.frost-hud-text {
+    color: #FFFFFF;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* ---- 白い面（角丸カードにしない） ---- */
+.frost-glass {
+    background-color: var(--frost-glass);
+    color: var(--frost-ink);
+}
+
+.frost-paper {
+    background-color: var(--frost-paper);
+    color: var(--frost-ink);
+}
+
+/* ---- キー表示 ---- */
+.frost-key {
+    min-width: var(--frost-key-size);
+    height: var(--frost-key-size);
+    padding-left: 7px;
+    padding-right: 7px;
+    background-color: var(--frost-paper);
+    color: var(--frost-ink);
+    font-size: var(--frost-size-note);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+    border-top-left-radius: var(--frost-radius-key);
+    border-top-right-radius: var(--frost-radius-key);
+    border-bottom-left-radius: var(--frost-radius-key);
+    border-bottom-right-radius: var(--frost-radius-key);
+    border-width: 1px;
+    border-color: var(--frost-line);
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(27, 42, 61, 0.25);
+}
+
+.frost-key--small {
+    display: none;
+    min-width: 22px;
+    height: 22px;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 12px;
+}
+
+/* ---- タブ（選択は下線） ---- */
+.frost-tabs {
+    flex-direction: row;
+    align-items: center;
+}
+
+.frost-tabs__strip {
+    flex-direction: row;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.frost-tab {
+    padding: 4px 12px 6px 12px;
+    font-size: var(--frost-size-body);
+    color: var(--frost-ink-2);
+    border-bottom-width: 4px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+}
+
+.frost-tab--selected {
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    border-bottom-color: var(--frost-accent);
+}
+
+/* ---- 縞の行（奇数・偶数は C# 側でクラスを付ける） ---- */
+.frost-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding-left: 16px;
+    padding-right: 16px;
+    font-size: var(--frost-size-body);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 3px;
+    border-left-color: rgba(0, 0, 0, 0);
+}
+
+.frost-row--striped {
+    background-color: var(--frost-stripe);
+}
+
+.frost-row:hover {
+    background-color: var(--frost-paper);
+}
+
+.frost-row--selected {
+    background-color: var(--frost-paper);
+    border-left-width: 3px;
+    border-left-color: var(--frost-accent);
+}
+
+/* ---- バー ---- */
+.frost-bar {
+    height: 6px;
+    background-color: var(--frost-line);
+    overflow: hidden;
+}
+
+.frost-bar__fill {
+    height: 100%;
+    background-color: var(--frost-hp);
+}
+
+.frost-bar--low .frost-bar__fill {
+    background-color: var(--frost-hp-low);
+}
+
+.frost-bar--mp .frost-bar__fill {
+    background-color: var(--frost-mp);
+}
+
+.frost-bar--exp .frost-bar__fill {
+    background-color: var(--frost-accent);
+}
+
+.frost-bar--exp-hud .frost-bar__fill {
+    background-color: var(--frost-exp-hud);
+}
+
+.frost-bar--thick {
+    height: 12px;
+}
+
+/* ---- アイテムタイル ---- */
+.frost-tile {
+    width: var(--frost-tile-size);
+    height: var(--frost-tile-size);
+    background-color: var(--frost-tile);
+    align-items: center;
+    justify-content: center;
+    border-top-left-radius: var(--frost-radius-tile);
+    border-top-right-radius: var(--frost-radius-tile);
+    border-bottom-left-radius: var(--frost-radius-tile);
+    border-bottom-right-radius: var(--frost-radius-tile);
+    border-width: 1px;
+    border-color: var(--frost-tile-ring);
+}
+
+.frost-tile--consumable {
+    background-color: var(--frost-tile-consumable);
+}
+
+.frost-tile--material {
+    background-color: var(--frost-tile-material);
+}
+
+.frost-tile--empty {
+    background-color: var(--frost-tile-empty);
+    border-width: 0;
+}
+
+.frost-tile--selected {
+    border-width: 3px;
+    border-color: var(--frost-accent);
+}
+
+.frost-tile__icon {
+    width: 86px;
+    height: 86px;
+}
+
+.frost-tile__glyph {
+    font-size: 44px;
+    color: #FFFFFF;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+}
+
+.frost-tile__count {
+    position: absolute;
+    right: 6px;
+    bottom: 3px;
+    color: #FFFFFF;
+    font-size: 16px;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.frost-tile__badge {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    padding-left: 4px;
+    padding-right: 4px;
+    background-color: #FFFFFF;
+    color: var(--frost-ink);
+    font-size: 11px;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+/* ---- スキル枠（円） ---- */
+.frost-orb {
+    width: var(--frost-orb-size);
+    height: var(--frost-orb-size);
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-bottom: 26px;
+    background-color: rgba(246, 249, 252, 0.9);
+    align-items: center;
+    justify-content: center;
+    border-top-left-radius: 42px;
+    border-top-right-radius: 42px;
+    border-bottom-left-radius: 42px;
+    border-bottom-right-radius: 42px;
+}
+
+.frost-orb--empty {
+    background-color: var(--frost-glass-soft);
+}
+
+.frost-orb__glyph {
+    font-size: 30px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-orb--empty .frost-orb__glyph {
+    font-size: 22px;
+    color: var(--frost-ink-3);
+}
+
+.frost-orb__key {
+    position: absolute;
+    left: -6px;
+    top: -6px;
+}
+
+.frost-orb__name {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    bottom: -24px;
+    font-size: 12px;
+    color: #FFFFFF;
+    -unity-text-align: middle-center;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.frost-orb__cooldown-pie {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.frost-orb__cooldown-text {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: #FFFFFF;
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+/* ---- 補助設定 (F9) ---- */
+.frost-large-text {
+    --frost-size-body: 21px;
+    --frost-size-note: 16px;
+}
+
+.frost-high-contrast {
+    --frost-glass: rgba(255, 255, 255, 0.96);
+    --frost-ink: #0B1522;
+    --frost-ink-2: #1E3249;
+    --frost-line: rgba(11, 21, 34, 0.3);
+}
+
+.frost-reduce-motion * {
+    transition-duration: 0s;
+}

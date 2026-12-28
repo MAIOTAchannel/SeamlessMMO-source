@@ -1,0 +1,1115 @@
+[
+  {
+    "name": "defaults",
+    "path": "/dto",
+    "bodyHex": "7b7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "root null",
+    "path": "/dto",
+    "bodyHex": "6e756c6c",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "root array",
+    "path": "/dto",
+    "bodyHex": "5b5d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "trailing bytes",
+    "path": "/dto",
+    "bodyHex": "7b7d207b7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "comment",
+    "path": "/dto",
+    "bodyHex": "7b2f2a636f6d6d656e742a2f22496e74223a327d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "trailing comma",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a322c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "unknown",
+    "path": "/dto",
+    "bodyHex": "7b224f74686572223a5b6e756c6c2c34322c7b2278223a747275657d5d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "known case insensitive",
+    "path": "/dto",
+    "bodyHex": "7b22694e74223a337d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:3,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "escaped member name",
+    "path": "/dto",
+    "bodyHex": "7b22495c753030366574223a337d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:3,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "non-ASCII ordinal casing match",
+    "path": "/dto",
+    "bodyHex": "7b2247415445574159494ec5bf74616e6365223a22796573222c22e284aa6579223a226f74686572227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "duplicate bad first",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a66616c73652c22496e74223a327d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "duplicate bad last",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a322c22496e74223a66616c73657d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "duplicate case aliases",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a322c22494e54223a332c22496e74223a347d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:4,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "duplicate nested replaced",
+    "path": "/dto",
+    "bodyHex": "7b224368696c64223a7b22436f6465223a332c224c6162656c223a226669727374227d2c224368696c64223a7b22436f6465223a357d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:{\u0022Code\u0022:5,\u0022Label\u0022:\u0022default\u0022},\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "duplicate nested null",
+    "path": "/dto",
+    "bodyHex": "7b224368696c64223a6e756c6c2c224368696c64223a7b22436f6465223a357d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:{\u0022Code\u0022:5,\u0022Label\u0022:\u0022default\u0022},\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "duplicate nested invalid",
+    "path": "/dto",
+    "bodyHex": "7b224368696c64223a7b224c6162656c223a66616c73657d2c224368696c64223a6e756c6c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "duplicate arrays invalid",
+    "path": "/dto",
+    "bodyHex": "7b224e756d62657273223a5b302c66616c73655d2c224e756d62657273223a5b315d7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int 0",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a307d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int -0",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a2d307d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int 2.0",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a322e307d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int 2e0",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a3265307d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int 2147483647",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a323134373438333634377d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:2147483647,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int 2147483648",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a323134373438333634387d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int -2147483648",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a2d323134373438333634387d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:-2147483648,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int -2147483649",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a2d323134373438333634397d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int null",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a6e756c6c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int false",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a66616c73657d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u0022\u002B2\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a222b32227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:2,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int \u0022-0\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a222d30227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int \u00220002\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a2230303032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:2,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int \u0022-0002\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a222d30303032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:-2,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int \u0022\u002B0002\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a222b30303032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:2,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int \u0022\\u002B2\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a225c753030324232227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:2,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int \u0022 2\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a222032227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u00222 \u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a223220227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u00222e0\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a22326530227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u00222.0\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a22322e30227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u0022\u002B-2\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a222b2d32227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u00222\\u0000\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a22325c7530303030227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u0022\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a22227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u002B2",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a2b327d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int 02",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a30327d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Long 9223372036854775807",
+    "path": "/dto",
+    "bodyHex": "7b224c6f6e67223a393232333337323033363835343737353830377d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:9223372036854775807,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Long -9223372036854775808",
+    "path": "/dto",
+    "bodyHex": "7b224c6f6e67223a2d393232333337323033363835343737353830387d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:-9223372036854775808,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Long 9223372036854775808",
+    "path": "/dto",
+    "bodyHex": "7b224c6f6e67223a393232333337323033363835343737353830387d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Long \u0022\u002B9223372036854775807\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224c6f6e67223a222b39323233333732303336383534373735383037227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:9223372036854775807,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Long \u0022-9223372036854775809\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224c6f6e67223a222d39323233333732303336383534373735383039227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Unsigned 0",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a307d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Unsigned -0",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a2d307d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Unsigned -1",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a2d317d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Unsigned 18446744073709551615",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a31383434363734343037333730393535313631357d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:18446744073709551615,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Unsigned 18446744073709551616",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a31383434363734343037333730393535313631367d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Unsigned \u0022\u002B2\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a222b32227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Unsigned \u0022-0\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a222d30227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Unsigned \u002202\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22556e7369676e6564223a223032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:2,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Flag true",
+    "path": "/dto",
+    "bodyHex": "7b22466c6167223a747275657d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:true,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Flag false",
+    "path": "/dto",
+    "bodyHex": "7b22466c6167223a66616c73657d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Flag \u0022true\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22466c6167223a2274727565227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Flag null",
+    "path": "/dto",
+    "bodyHex": "7b22466c6167223a6e756c6c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Flag 1",
+    "path": "/dto",
+    "bodyHex": "7b22466c6167223a317d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Maybe null",
+    "path": "/dto",
+    "bodyHex": "7b224d61796265223a6e756c6c7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Maybe \u0022\u002B1\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224d61796265223a222b31227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:1,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Maybe false",
+    "path": "/dto",
+    "bodyHex": "7b224d61796265223a66616c73657d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Text \u0022\u00F8\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a22c3b8227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:\u0022\u00F8\u0022,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text \u0022\\uD83D\\uDE00\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a225c75443833445c7544453030227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:\u0022\\uD83D\\uDE00\u0022,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text \u0022\\uD800\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a225c7544383030227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Text \u0022\\uDE00\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a225c7544453030227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Text null",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a6e756c6c7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text 1",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a317d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "ignored bad surrogate",
+    "path": "/dto",
+    "bodyHex": "7b22556e6b6e6f776e223a225c7544383030227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "bad surrogate key",
+    "path": "/dto",
+    "bodyHex": "7b225c7544383030223a327d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "ignored surrogate key nested",
+    "path": "/dto",
+    "bodyHex": "7b22556e6b6e6f776e223a7b225c7544383030223a327d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "invalid UTF8 string",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a22c0af227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "invalid UTF8 skipped",
+    "path": "/dto",
+    "bodyHex": "7b22556e6b6e6f776e223a22c0af227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "invalid UTF8 property",
+    "path": "/dto",
+    "bodyHex": "7b22c0af223a66616c73657d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Numbers null",
+    "path": "/dto",
+    "bodyHex": "7b224e756d62657273223a6e756c6c7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Numbers []",
+    "path": "/dto",
+    "bodyHex": "7b224e756d62657273223a5b5d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:[],\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Numbers [1,\u0022\u002B02\u0022,-3]",
+    "path": "/dto",
+    "bodyHex": "7b224e756d62657273223a5b312c222b3032222c2d335d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:[1,2,-3],\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Numbers [null]",
+    "path": "/dto",
+    "bodyHex": "7b224e756d62657273223a5b6e756c6c5d7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Numbers {}",
+    "path": "/dto",
+    "bodyHex": "7b224e756d62657273223a7b7d7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Children null",
+    "path": "/dto",
+    "bodyHex": "7b224368696c6472656e223a6e756c6c7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Children [null,{\u0022Code\u0022:3}]",
+    "path": "/dto",
+    "bodyHex": "7b224368696c6472656e223a5b6e756c6c2c7b22436f6465223a337d5d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:[null,{\u0022Code\u0022:3,\u0022Label\u0022:\u0022default\u0022}],\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Children [1]",
+    "path": "/dto",
+    "bodyHex": "7b224368696c6472656e223a5b315d7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Choice 0",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a307d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Choice 1",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a317d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:1,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Choice 77",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a37377d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:77,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Choice 255",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a3235357d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:255,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Choice 256",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a3235367d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Choice -1",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a2d317d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Choice 1.0",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a312e307d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Choice \u00221\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a2231227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Choice \u0022First\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a224669727374227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Choice null",
+    "path": "/dto",
+    "bodyHex": "7b2243686f696365223a6e756c6c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Id \u002200112233-4455-6677-8899-AABBCCDDEEFF\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224964223a2230303131323233332d343435352d363637372d383839392d414142424343444445454646227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200112233-4455-6677-8899-aabbccddeeff\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Id \u002200112233445566778899aabbccddeeff\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224964223a223030313132323333343435353636373738383939616162626363646465656666227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Id \u0022{00112233-4455-6677-8899-aabbccddeeff}\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224964223a227b30303131323233332d343435352d363637372d383839392d6161626263636464656566667d227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Id \u0022 00112233-4455-6677-8899-aabbccddeeff\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224964223a222030303131323233332d343435352d363637372d383839392d616162626363646465656666227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Id \u002200112233\\u002d4455-6677-8899-aabbccddeeff\u0022",
+    "path": "/dto",
+    "bodyHex": "7b224964223a2230303131323233335c7530303264343435352d363637372d383839392d616162626363646465656666227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200112233-4455-6677-8899-aabbccddeeff\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Id null",
+    "path": "/dto",
+    "bodyHex": "7b224964223a6e756c6c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Id 1",
+    "path": "/dto",
+    "bodyHex": "7b224964223a317d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d3031227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a3330227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33305a227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59.0123000Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392e303132333030305a227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:59.0123\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59.0123456789012345\u002B13:30\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392e303132333435363738393031323334352b31333a3330227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:59.0123456\u002B13:30\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59.01234567890123456Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392e30313233343536373839303132333435365a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59-00:00\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392d30303a3030227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:59\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59\u002B14:01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392b31343a3031227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59\u002B02\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392b3032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:59\u002B02:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01t12:30:00z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30317431323a33303a30307a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01 12:30:00Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30312031323a33303a30305a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-02-29T00:00:00Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30322d32395430303a30303a30305a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222024-02-29T24:00:00Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032342d30322d32395432343a30303a30305a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00220001-01-01T00:00:00\u002B00:01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22303030312d30312d30315430303a30303a30302b30303a3031227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00229999-12-31T23:59:59-00:01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22393939392d31322d33315432333a35393a35392d30303a3031227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When null",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a6e756c6c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Date \u00222025-03-01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a22323032352d30332d3031227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00222025-03-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Date \u00222025-03-01T12:30Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a22323032352d30332d30315431323a33305a227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00222025-03-01T12:30:00Z\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Date \u00222025-03-01T12:30:59\u002B02:00\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a22323032352d30332d30315431323a33303a35392b30323a3030227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00222025-03-01T10:30:59\u002B00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Date null",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a6e756c6c7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "depth 63",
+    "path": "/dto",
+    "bodyHex": "7b22556e6b6e6f776e223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b305d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "depth 64",
+    "path": "/dto",
+    "bodyHex": "7b22556e6b6e6f776e223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b305d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "depth 65",
+    "path": "/dto",
+    "bodyHex": "7b22556e6b6e6f776e223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b305d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "strict success",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a387d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:8,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "strict case",
+    "path": "/strict",
+    "bodyHex": "7b22696e74223a387d",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  },
+  {
+    "name": "strict duplicate",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a382c22496e74223a397d",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  },
+  {
+    "name": "strict quoted",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a2238227d",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  },
+  {
+    "name": "strict extra",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a382c224f74686572223a307d",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  },
+  {
+    "name": "strict malformed",
+    "path": "/strict",
+    "bodyHex": "7b",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  },
+  {
+    "name": "Int \u0022000000000000000000000000000000000000000000002\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a22303030303030303030303030303030303030303030303030303030303030303030303030303030303030303032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:2,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Int \u0022\uFF11\uFF12\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a22efbc91efbc92227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Int \u0022\u002B0\u0022",
+    "path": "/dto",
+    "bodyHex": "7b22496e74223a222b30227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59\u002B0200\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392b30323030227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01T12:30.5Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33302e355a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:60Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a36305a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59,5Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392c355a227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59\u002B14\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392b3134227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:59\u002B14:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "When \u00222025-03-01T12:30:59.000000001Z\u0022",
+    "path": "/dto",
+    "bodyHex": "7b225768656e223a22323032352d30332d30315431323a33303a35392e3030303030303030315a227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00222025-03-01T12:30:59\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Date \u00220001-01-01T00:00:00\u002B00:01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a22303030312d30312d30315430303a30303a30302b30303a3031227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Date \u00229999-12-31T23:59:59-00:01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a22393939392d31322d33315432333a35393a35392d30303a3031227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "unknown oversized number",
+    "path": "/dto",
+    "bodyHex": "7b22556e6b6e6f776e223a3165313030303030307d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "empty application body",
+    "path": "/dto",
+    "bodyHex": "",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "strict null",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a6e756c6c7d",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  },
+  {
+    "name": "strict escaped member",
+    "path": "/strict",
+    "bodyHex": "7b22495c753030366574223a387d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:8,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "strict invalid escaped member",
+    "path": "/strict",
+    "bodyHex": "7b225c7544383030223a387d",
+    "status": 500,
+    "body": ""
+  },
+  {
+    "name": "strict invalid escaped member with valid member",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a382c225c7544383030223a397d",
+    "status": 500,
+    "body": ""
+  },
+  {
+    "name": "strict unknown before invalid member",
+    "path": "/strict",
+    "bodyHex": "7b224f74686572223a382c225c7544383030223a397d",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  },
+  {
+    "name": "strict invalid UTF8 property",
+    "path": "/strict",
+    "bodyHex": "7b22c0af223a66616c73657d",
+    "status": 500,
+    "body": ""
+  },
+  {
+    "name": "invalid UTF8 property with escape",
+    "path": "/dto",
+    "bodyHex": "7b225c7530303534c0af223a66616c73657d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:null,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text \u0022\u002B2\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a222b32227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:\u0022\u002B2\u0022,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text \u0022 2\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a222032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:\u0022 2\u0022,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text \u00222.0\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a22322e30227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:\u00222.0\u0022,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text \u00222e0\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a22326530227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:\u00222e0\u0022,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Text \u00220002\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2254657874223a2230303032227d",
+    "status": 200,
+    "body": "{\u0022Int\u0022:0,\u0022Long\u0022:0,\u0022Unsigned\u0022:0,\u0022Flag\u0022:false,\u0022Maybe\u0022:null,\u0022Text\u0022:\u00220002\u0022,\u0022Child\u0022:null,\u0022Numbers\u0022:null,\u0022Children\u0022:null,\u0022Choice\u0022:0,\u0022Id\u0022:\u002200000000-0000-0000-0000-000000000000\u0022,\u0022When\u0022:\u00220001-01-01T00:00:00\u002B00:00\u0022,\u0022Date\u0022:\u00220001-01-01T00:00:00\u0022,\u0022GatewayInstance\u0022:null,\u0022Key\u0022:null}"
+  },
+  {
+    "name": "Date \u00222025-03-01T12:30:59\u002B14:01\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a22323032352d30332d30315431323a33303a35392b31343a3031227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "Date \u00222025-03-01T12:30:59\u002B15:00\u0022",
+    "path": "/dto",
+    "bodyHex": "7b2244617465223a22323032352d30332d30315431323a33303a35392b31353a3030227d",
+    "status": 400,
+    "body": ""
+  },
+  {
+    "name": "strict invalid UTF8 value",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a22c0af227d",
+    "status": 500,
+    "body": ""
+  },
+  {
+    "name": "strict invalid UTF16 escape value",
+    "path": "/strict",
+    "bodyHex": "7b22496e74223a225c7544383030227d",
+    "status": 200,
+    "body": "{\u0022Outcome\u0022:\u0022InvalidInput\u0022}"
+  }
+]

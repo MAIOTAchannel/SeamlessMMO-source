@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="list-page" class="frost-page">
+        <ui:Label name="page-title" class="frost-page__title" />
+        <ui:Label name="page-sub" class="frost-page__sub" />
+        <ui:VisualElement name="page-chips" class="frost-bag__filters frost-page__chips" />
+        <ui:VisualElement name="page-extra" class="frost-page__extra frost-hidden" />
+        <ui:ScrollView name="page-scroll" class="frost-page__scroll">
+            <ui:VisualElement name="page-list" />
+        </ui:ScrollView>
+        <ui:VisualElement name="page-detail" class="frost-bag__detail frost-paper frost-hidden">
+            <ui:Label name="page-detail-text" class="frost-page__detail-text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="page-actions" class="frost-page__actions" />
+    </ui:VisualElement>
+</ui:UXML>

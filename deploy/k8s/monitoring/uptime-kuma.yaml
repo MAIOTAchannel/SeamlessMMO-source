@@ -1,0 +1,84 @@
+# Uptime Kuma — アプリ死活監視の Web ダッシュボード。
+# 各サーバーの HTTP エンドポイントを定期チェックして Up/Down・応答時間・履歴を可視化する。
+# 監視対象はクラスタ内 Service 名で到達できる（同一 namespace: monitoring から別 namespace へは
+# <service>.<namespace>.svc.cluster.local で指定）。初回のみ Web UI から下記モニターを登録する:
+#   - Auth        : HTTP(s)  http://auth.default.svc.cluster.local:7070/api/auth/stats
+#   - ZoneManager : HTTP(s)  http://zonemanager.default.svc.cluster.local:7060/api/zones
+#   - Gateway     : HTTP(s)  http://gateway-metrics.default.svc.cluster.local:9184/metrics
+#                   ゲームプレイの待ち受けは UDP で Kuma から叩けないが、Prometheus 用の
+#                   /metrics は TCP なのでこれで死活を見る（uptime-kuma-monitors.json に登録済み）。
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uptime-kuma-data
+  namespace: monitoring
+  labels:
+    app: uptime-kuma
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uptime-kuma
+  namespace: monitoring
+  labels:
+    app: uptime-kuma
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate        # SQLite を持つため単一 Pod
+  selector:
+    matchLabels:
+      app: uptime-kuma
+  template:
+    metadata:
+      labels:
+        app: uptime-kuma
+    spec:
+      containers:
+        - name: uptime-kuma
+          image: louislam/uptime-kuma:1   # multi-arch（arm64 対応）
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3001
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: uptime-kuma-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: uptime-kuma
+  namespace: monitoring
+  labels:
+    app: uptime-kuma
+spec:
+  type: LoadBalancer      # ブラウザから開くため公開（NodePort でも可）
+  selector:
+    app: uptime-kuma
+  ports:
+    - name: http
+      port: 3001
+      targetPort: 3001
+      protocol: TCP

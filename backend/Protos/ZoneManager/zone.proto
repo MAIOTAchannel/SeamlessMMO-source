@@ -1,0 +1,50 @@
+//ZoneServer And ZoneManager
+syntax = "proto3";
+
+option csharp_namespace = "Zone.ZoneManager.V1";
+
+package zone.zone_manager.v1;
+
+service ZoneAndZoneManager {
+  rpc Register(RegisterRequest) returns (RegisterReply);
+  rpc UpdateStatus(UpdateStatusRequest) returns (UpdateStatusReply);
+}
+
+message RegisterRequest {
+  string zone_name = 1;
+  int32  port      = 2;
+  // GatewayConnector が解決済みの 1..255 の runtime ZoneId。
+  // optional のため、旧ZoneServerはこのfieldを送らずに引き続き登録できる。
+  optional int32 runtime_zone_id = 3;
+  // Gateway から到達可能なゾーンの公開アドレス。未指定なら ZoneManager が接続元 IP を使う。
+  optional string advertise_host = 4;
+  // 直前に受け取った登録（ZoneManager が死活報告を拒否した後の再登録で使う）。ZoneManager は、この
+  // runtime ZoneId に対してこれより新しい generation を発行していなければ、同じ generation で登録を戻す。
+  // 生きているゾーンが新しい generation に切り替わると、入場中の全員の通常退出が成立しなくなるため。
+  optional string resume_zone_id = 5;
+  optional int64  resume_zone_generation = 6;
+}
+
+message RegisterReply {
+  bool   success = 1;
+  string zone_id = 2;
+  // Registration generation is a fencing input for durable zone outboxes.  The
+  // field is additive so an older ZoneManager reply remains wire compatible.
+  int64  zone_generation = 3;
+}
+
+// zone_id は gRPC メタデータヘッダー "zone-id" で渡す
+message UpdateStatusRequest {
+  int32 player_count = 1;
+  // Runtime Zone registrations must echo the generation returned by Register.
+  // Legacy registrations may omit this additive field.
+  int64 zone_generation = 2;
+  // ZoneServer が単調増加させる状態 snapshot 番号。legacy client が未送信の場合は容量席を安全側で保持する。
+  int64 snapshot_sequence = 3;
+  // プレウォームを除き、この snapshot で実体として数えた session。
+  repeated string active_session_ids = 4;
+}
+
+message UpdateStatusReply {
+  bool accepted = 1;
+}

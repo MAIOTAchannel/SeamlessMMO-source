@@ -1,0 +1,6 @@
+{
+ "SchemaVersion":1,"WorldId":"default","Revision":1,
+ "ZoneSpecifications":[{"ZoneName":"Zone_Default","ClientScene":"Assets/_Client/Scenes/DebugScene.unity","ServerScene":"Assets/_Server/Scenes/DebugScene_PP.unity"}],
+ "Placements":[{"ObjectId":"example-cube","ZoneName":"Zone_Default","Kind":0,"Persistent":true,"PrefabId":"Admin/Builtin/Cube","PositionX":5,"PositionY":2,"PositionZ":5,"RotationW":1,"ScaleX":1,"ScaleY":1,"ScaleZ":1,"MetadataJson":""}],
+ "EnemyTuningOverrides":[]
+}

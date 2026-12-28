@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    spec:
+      containers:
+        - name: gateway
+          env:
+            # GATEWAY_ID（Pod UID）は deploy/k8s/gateway.yaml から引き継ぐ。
+            # direct にしてはならない。ほかの Gateway が受け持つ Zone へゴーストが届かなくなる。
+            - name: GATEWAY_GHOST_TRANSPORT
+              value: "redis"
+            - name: GATEWAY_PROGRESS_HTTP_CONCURRENCY
+              value: "16"
+            - name: GATEWAY_PROGRESS_POLL_HTTP_CONCURRENCY
+              value: "8"
+---
+# 同じ送信元 IP の UDP を同じ Pod へ送る。Local は送信元 IP を保ち、ノード間の再転送を避ける。
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+spec:
+  externalTrafficPolicy: Local
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800

@@ -1,0 +1,131 @@
+# HELP zoneserver_ticks_total Total number of server ticks executed.
+# TYPE zoneserver_ticks_total counter
+zoneserver_ticks_total 0
+# HELP zoneserver_frame_interval_seconds Wall time between consecutive frames. This is the 30FPS budget figure; zoneserver_tick_duration_seconds is network polling only. stat=max is the worst frame since process start and is never reset, so a single startup hitch keeps it above budget forever - alert on stat=last instead.
+# TYPE zoneserver_frame_interval_seconds gauge
+zoneserver_frame_interval_seconds{stat="last"} 0
+zoneserver_frame_interval_seconds{stat="max"} 0
+# HELP zoneserver_tick_duration_seconds Duration of NetManager.PollEvents only. Not the frame time - use zoneserver_frame_interval_seconds for the 30FPS budget.
+# TYPE zoneserver_tick_duration_seconds gauge
+zoneserver_tick_duration_seconds{stat="last"} 0
+zoneserver_tick_duration_seconds{stat="max"} 0
+# HELP zoneserver_frame_phase_seconds_total Cumulative time spent in each phase of the frame. Take the difference across a window and divide by the frames in that window (zoneserver_ticks_total) to get the per-frame cost of a phase. Phases do not nest, so the frame time they do not account for is the difference against zoneserver_frame_interval_seconds.
+# TYPE zoneserver_frame_phase_seconds_total counter
+zoneserver_frame_phase_seconds_total{phase="poll"} 0
+zoneserver_frame_phase_seconds_total{phase="movement_input"} 0
+zoneserver_frame_phase_seconds_total{phase="movement_publish"} 0
+zoneserver_frame_phase_seconds_total{phase="interest"} 0
+zoneserver_frame_phase_seconds_total{phase="vitals"} 0
+zoneserver_frame_phase_seconds_total{phase="ghost"} 0
+zoneserver_frame_phase_seconds_total{phase="npc"} 0
+zoneserver_frame_phase_seconds_total{phase="send_flush"} 0
+zoneserver_frame_phase_seconds_total{phase="simulate"} 0
+# HELP zoneserver_frame_span_seconds_total Cumulative time spent inside a region of the frame. Unlike the phases these DO contain the phases, so never add the two together: a span minus the phases inside it is MonoBehaviour work with no timer on it, and the frame interval minus the spans is Unity's own physics step, engine work and 30FPS wait.
+# TYPE zoneserver_frame_span_seconds_total counter
+zoneserver_frame_span_seconds_total{span="update_to_lateupdate"} 0
+zoneserver_frame_span_seconds_total{span="fixedupdate"} 0
+zoneserver_frame_span_seconds_total{span="update"} 0
+zoneserver_frame_span_seconds_total{span="between_update_and_lateupdate"} 0
+zoneserver_frame_span_seconds_total{span="lateupdate"} 0
+# HELP zoneserver_gc_heap_bytes Managed heap in use, from GC.GetTotalMemory.
+# TYPE zoneserver_gc_heap_bytes gauge
+zoneserver_gc_heap_bytes 0
+# HELP zoneserver_gc_collections_total Garbage collections since process start.
+# TYPE zoneserver_gc_collections_total counter
+zoneserver_gc_collections_total{generation="0"} 0
+# HELP zoneserver_interest_refresh_duration_seconds Duration of interest calculation in seconds.
+# TYPE zoneserver_interest_refresh_duration_seconds gauge
+zoneserver_interest_refresh_duration_seconds 0
+# HELP zoneserver_interest_pairs Total number of visible entity pairs evaluated.
+# TYPE zoneserver_interest_pairs gauge
+zoneserver_interest_pairs 0
+# HELP zoneserver_ghost_broadcast_duration_seconds Duration of ghost entity broadcast in seconds.
+# TYPE zoneserver_ghost_broadcast_duration_seconds gauge
+zoneserver_ghost_broadcast_duration_seconds 0
+# HELP zoneserver_ghost_entities Number of owned entities being broadcast as ghosts.
+# TYPE zoneserver_ghost_entities gauge
+zoneserver_ghost_entities{type="player"} 0
+zoneserver_ghost_entities{type="npc"} 0
+# HELP zoneserver_physics_casts_total Total number of physics queries executed.
+# TYPE zoneserver_physics_casts_total counter
+zoneserver_physics_casts_total{type="capsule"} 0
+zoneserver_physics_casts_total{type="sphere"} 0
+zoneserver_physics_casts_total{type="ray"} 0
+zoneserver_physics_casts_total{type="check"} 0
+# HELP zoneserver_gateway_packets_total Total packets sent to Gateways.
+# TYPE zoneserver_gateway_packets_total counter
+zoneserver_gateway_packets_total 0
+# HELP zoneserver_gateway_bytes_total Total bytes sent to Gateways.
+# TYPE zoneserver_gateway_bytes_total counter
+zoneserver_gateway_bytes_total 0
+# HELP zoneserver_connected_gateways Number of connected Gateway peers.
+# TYPE zoneserver_connected_gateways gauge
+zoneserver_connected_gateways 0
+# HELP zoneserver_active_players Number of active player sessions in this zone.
+# TYPE zoneserver_active_players gauge
+zoneserver_active_players 0
+# HELP zoneserver_active_npcs Number of active NPC entities in this zone.
+# TYPE zoneserver_active_npcs gauge
+zoneserver_active_npcs 0
+# HELP zoneserver_zone_event_assemblies Current and peak bounded channel-3 fragment assemblies.
+# TYPE zoneserver_zone_event_assemblies gauge
+zoneserver_zone_event_assemblies{state="current"} 0
+zoneserver_zone_event_assemblies{state="peak"} 0
+# HELP zoneserver_zone_event_assembly_bytes Current and peak reserved channel-3 assembly bytes.
+# TYPE zoneserver_zone_event_assembly_bytes gauge
+zoneserver_zone_event_assembly_bytes{state="current"} 0
+zoneserver_zone_event_assembly_bytes{state="peak"} 0
+# HELP zoneserver_zone_event_reorder_bytes Current and peak reserved channel-3 reorder-window bytes.
+# TYPE zoneserver_zone_event_reorder_bytes gauge
+zoneserver_zone_event_reorder_bytes{state="current"} 0
+zoneserver_zone_event_reorder_bytes{state="peak"} 0
+# HELP zoneserver_zone_event_rejects Channel-3 policy rejects since this Zone process started.
+# TYPE zoneserver_zone_event_rejects gauge
+zoneserver_zone_event_rejects 0
+# HELP zoneserver_zone_event_expiries Channel-3 fragment expiries since this Zone process started.
+# TYPE zoneserver_zone_event_expiries gauge
+zoneserver_zone_event_expiries 0
+zoneserver_source_retire_events_total{event="RequestObserved"} 0
+zoneserver_source_retire_events_total{event="NormalCloseProofAbsent"} 0
+zoneserver_source_retire_events_total{event="ActiveSessionPeerMismatch"} 0
+zoneserver_source_retire_events_total{event="ConnectorUnavailable"} 0
+zoneserver_source_retire_events_total{event="OutboxPeerNotCurrent"} 0
+zoneserver_source_retire_events_total{event="TrustedContextAbsent"} 0
+zoneserver_source_retire_events_total{event="SwitchGateRejected"} 0
+zoneserver_source_retire_events_total{event="PacketInvalid"} 0
+zoneserver_source_retire_events_total{event="TrustedNotAuthenticated"} 0
+zoneserver_source_retire_events_total{event="CoordinatorDisposed"} 0
+zoneserver_source_retire_events_total{event="ExistingRequestRejected"} 0
+zoneserver_source_retire_events_total{event="ActiveLifecycleAbsent"} 0
+zoneserver_source_retire_events_total{event="ActiveLifecycleTupleMismatch"} 0
+zoneserver_source_retire_events_total{event="CapacityBlocked"} 0
+zoneserver_source_retire_events_total{event="GatherBlocked"} 0
+zoneserver_source_retire_events_total{event="RuntimePlacementAbsent"} 0
+zoneserver_source_retire_events_total{event="RuntimeNotAdmitting"} 0
+zoneserver_source_retire_events_total{event="ShutdownRequested"} 0
+zoneserver_source_retire_events_total{event="WorkerUnavailable"} 0
+zoneserver_source_retire_events_total{event="RetirementAlreadyReserved"} 0
+zoneserver_source_retire_events_total{event="RecoveryBlocked"} 0
+zoneserver_source_retire_events_total{event="LeaseMismatch"} 0
+zoneserver_source_retire_events_total{event="AuthorityGateRejected"} 0
+zoneserver_source_retire_events_total{event="SealOrFinalMismatch"} 0
+zoneserver_source_retire_events_total{event="ControlCapacityBlocked"} 0
+zoneserver_source_retire_events_total{event="OutstandingTicket"} 0
+zoneserver_source_retire_events_total{event="PendingPersist"} 0
+zoneserver_source_retire_events_total{event="RequestAcceptedNew"} 0
+zoneserver_source_retire_events_total{event="RequestAcceptedExisting"} 0
+zoneserver_source_retire_events_total{event="RequestAcceptedConfirmed"} 0
+zoneserver_source_retire_events_total{event="PhysicalCompleted"} 0
+zoneserver_source_retire_events_total{event="CleanupBlocked"} 0
+zoneserver_source_retire_events_total{event="CurrentAuthorityLost"} 0
+zoneserver_source_retire_events_total{event="LeaveClaimIssued"} 0
+zoneserver_source_retire_events_total{event="LocalLeaveException"} 0
+zoneserver_source_retire_events_total{event="ReceiptReady"} 0
+zoneserver_source_retire_events_total{event="ReceiptQueueBlocked"} 0
+zoneserver_source_retire_events_total{event="ReceiptQueued"} 0
+zoneserver_source_retire_events_total{event="ReceiptPeerUnavailable"} 0
+zoneserver_source_retire_events_total{event="ReceiptSendAccepted"} 0
+zoneserver_source_retire_events_total{event="ReceiptSendRejected"} 0
+zoneserver_source_retire_events_total{event="PersistRejected"} 0
+zoneserver_source_retire_schema 1
+zoneserver_source_retire_snapshot_available 0

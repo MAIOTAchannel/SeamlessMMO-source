@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\GatewayServer\ItemCatalog.cs" Link="GatewayServer\ItemCatalog.cs" />
+    <Compile Include="..\GatewayServer\InventoryService.cs" Link="GatewayServer\InventoryService.cs" />
+    <Compile Include="..\GatewayServer\StatusService.cs" Link="GatewayServer\StatusService.cs" />
+    <Compile Include="..\GatewayServer\QuestCatalog.cs" Link="GatewayServer\QuestCatalog.cs" />
+    <Compile Include="..\GatewayServer\QuestService.cs" Link="GatewayServer\QuestService.cs" />
+    <Compile Include="..\GatewayServer\CompendiumService.cs" Link="GatewayServer\CompendiumService.cs" />
+    <Compile Include="..\GatewayServer\SkillCatalog.cs" Link="GatewayServer\SkillCatalog.cs" />
+    <Compile Include="..\GatewayServer\SkillService.cs" Link="GatewayServer\SkillService.cs" />
+    <Compile Include="..\GatewayServer\GatherService.cs" Link="GatewayServer\GatherService.cs" />
+    <Compile Include="..\GatewayServer\Persistence\PlayerProgressSnapshot.cs" Link="GatewayServer\Persistence\PlayerProgressSnapshot.cs" />
+    <Compile Include="..\GatewayServer\Persistence\AdventureOperationStateMachine.cs" Link="GatewayServer\Persistence\AdventureOperationStateMachine.cs" />
+    <Compile Include="..\GatewayServer\Persistence\AdventureOperationBusinessContext.cs" Link="GatewayServer\Persistence\AdventureOperationBusinessContext.cs" />
+    <Compile Include="..\GatewayServer\Persistence\AdventureOperationContracts.cs" Link="GatewayServer\Persistence\AdventureOperationContracts.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\ZoneTransferSkillHandoffProtocol.cs" Link="Shared\ZoneTransferSkillHandoffProtocol.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\ZoneTransferOrchestrationProtocol.cs" Link="Shared\ZoneTransferOrchestrationProtocol.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Server\Scripts\Progress\ZoneLifecycleAuthorityRecord.cs" Link="Shared\ZoneLifecycleAuthorityRecord.cs" />
+  </ItemGroup>
+</Project>

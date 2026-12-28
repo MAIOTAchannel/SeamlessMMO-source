@@ -1,0 +1,157 @@
+# Unity 側の品質ゲート（docs/system-gap-analysis.md 5.1）。
+#   コンパイル → EditMode テスト → Client/Server ビルド を順に実行し、
+#   結果とログを artifact として残す。
+#
+# 前提（一度だけ手動セットアップ）:
+#   ライセンス方式に応じて Secrets を登録する。未登録の場合、このワークフローは
+#   「設定されていない」ことを明示して skip する（赤い失敗で埋もれさせない）。
+#
+#   Personal ライセンス:
+#     UNITY_LICENSE  … Unity_lic.ulf の中身
+#     UNITY_EMAIL / UNITY_PASSWORD
+#   Professional / Plus:
+#     UNITY_SERIAL / UNITY_EMAIL / UNITY_PASSWORD
+#
+#   ライセンス取得手順: https://game.ci/docs/github/activation
+name: unity-ci
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'unity/**'
+      - '.github/workflows/unity-ci.yml'
+      - '.github/scripts/check_connection_key.py'
+      - '.gitattributes'
+  pull_request:
+    paths:
+      - 'unity/**'
+      - '.github/workflows/unity-ci.yml'
+      - '.github/scripts/check_connection_key.py'
+      - '.gitattributes'
+  workflow_dispatch:
+
+concurrency:
+  group: unity-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Secrets が無いフォークやセットアップ前のリポジトリで、赤い失敗を量産しないための前段。
+  preflight:
+    name: check license secrets
+    runs-on: ubuntu-latest
+    outputs:
+      licensed: ${{ steps.check.outputs.licensed }}
+    steps:
+      - id: check
+        run: |
+          if [ -n "${{ secrets.UNITY_LICENSE }}" ] || [ -n "${{ secrets.UNITY_SERIAL }}" ]; then
+            echo "licensed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "licensed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Unity のライセンス Secrets が未設定のため Unity CI を skip します。設定手順は .github/workflows/unity-ci.yml のコメントを参照。"
+          fi
+
+  # Unity もライセンスも要らない検査。Secrets が未設定でも必ず走る（preflight に依らない）。
+  # 追跡されているシーンとプレハブに、開発用以外の gatewayConnectionKey がないことを確かめる。
+  # 同じ規則の EditMode テスト（PublicConnectionKeyScanTests）は、ライセンスがあるときだけ走る。
+  connection-key:
+    name: connection key scan (no license)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # LFS で管理されているシーンとプレハブだけを取得する（テクスチャなどは取らない）。
+      # ポインタのまま残ったファイルは中身を調べられないので、スクリプトが失敗として扱う。
+      - run: git lfs pull --include="*.unity,*.prefab"
+      - run: python3 .github/scripts/check_connection_key.py
+
+  tests:
+    name: EditMode tests
+    needs: preflight
+    if: needs.preflight.outputs.licensed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      # Library をキャッシュしないとインポートだけで 30 分以上かかる。
+      - uses: actions/cache@v4
+        with:
+          path: unity/Library
+          key: unity-library-editmode-${{ hashFiles('unity/Packages/packages-lock.json') }}
+          restore-keys: |
+            unity-library-editmode-
+            unity-library-
+
+      # EditMode テストの実行はコンパイル検証も兼ねる（コンパイルエラーなら実行前に失敗する）。
+      - uses: game-ci/unity-test-runner@v4
+        id: tests
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          projectPath: unity
+          testMode: editmode
+          artifactsPath: unity-test-results
+          checkName: Unity EditMode results
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-editmode-results
+          path: ${{ steps.tests.outputs.artifactsPath }}
+          if-no-files-found: warn
+
+  build:
+    name: build (${{ matrix.name }})
+    needs: tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: client
+            targetPlatform: StandaloneWindows64
+            buildMethod: BuildCli.BuildClient
+          - name: linux-server
+            targetPlatform: StandaloneLinux64
+            buildMethod: BuildCli.BuildLinuxServer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/cache@v4
+        with:
+          path: unity/Library
+          key: unity-library-${{ matrix.name }}-${{ hashFiles('unity/Packages/packages-lock.json') }}
+          restore-keys: |
+            unity-library-${{ matrix.name }}-
+            unity-library-
+
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          projectPath: unity
+          targetPlatform: ${{ matrix.targetPlatform }}
+          # ビルド対象 Scene と出力先は BuildScript の設定
+          # （ProjectSettings/SeamlessBuildSettings.json）に従う。
+          buildMethod: ${{ matrix.buildMethod }}
+          allowDirtyBuild: true
+
+      - name: Upload build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-build-${{ matrix.name }}
+          path: unity/Builds
+          if-no-files-found: warn

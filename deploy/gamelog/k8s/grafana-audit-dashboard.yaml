@@ -1,0 +1,102 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: seamless-audit-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  seamless-audit.json: |
+    {
+      "annotations": { "list": [] },
+      "editable": true,
+      "graphTooltip": 1,
+      "time": { "from": "now-1h", "to": "now" },
+      "schemaVersion": 39,
+      "version": 1,
+      "title": "SeamlessMMO / Audit & Logs",
+      "templating": {
+        "list": [
+          {
+            "name": "playerId",
+            "label": "Player ID",
+            "type": "textbox",
+            "current": { "text": "", "value": "" },
+            "query": ""
+          },
+          {
+            "name": "operationId",
+            "label": "Operation ID",
+            "type": "textbox",
+            "current": { "text": "", "value": "" },
+            "query": ""
+          }
+        ]
+      },
+      "panels": [
+        {
+          "id": 1,
+          "type": "table",
+          "title": "Normal Events Timeline (PostgreSQL public.events)",
+          "datasource": { "type": "postgres", "uid": "seamless-gamelog-pg" },
+          "gridPos": { "h": 12, "w": 12, "x": 0, "y": 0 },
+          "targets": [
+            {
+              "refId": "A",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT event_time AS \"time\", source, server_id, event_type, outcome, player_id, subject_player_id, operation_id, actor, data FROM public.events WHERE $__timeFilter(event_time) AND ('${playerId:raw}' = '' OR player_id = '${playerId:raw}' OR subject_player_id = '${playerId:raw}') AND ('${operationId:raw}' = '' OR operation_id = '${operationId:raw}') ORDER BY event_time DESC LIMIT 200;"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "logs",
+          "title": "Server Logs & Full Trace (Loki)",
+          "datasource": { "type": "loki", "uid": "seamless-loki" },
+          "gridPos": { "h": 12, "w": 12, "x": 12, "y": 0 },
+          "options": {
+            "showTime": true,
+            "wrapLogMessage": true,
+            "enableLogDetails": true,
+            "dedupStrategy": "none"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "{job=~\"seamless-.*\"} |= \"${playerId:raw}\" |= \"${operationId:raw}\""
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "type": "timeseries",
+          "title": "Events / min by Type (SQL)",
+          "datasource": { "type": "postgres", "uid": "seamless-gamelog-pg" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+          "targets": [
+            {
+              "refId": "A",
+              "format": "time_series",
+              "rawQuery": true,
+              "rawSql": "SELECT $__timeGroup(event_time, '1m') AS \"time\", event_type AS metric, count(*) AS value FROM public.events WHERE $__timeFilter(event_time) GROUP BY 1, 2 ORDER BY 1;"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "type": "table",
+          "title": "Control Panel & Management Events (SQL)",
+          "datasource": { "type": "postgres", "uid": "seamless-gamelog-pg" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+          "targets": [
+            {
+              "refId": "A",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT event_time AS \"time\", actor, event_type, outcome, data->>'action' AS action, data->>'target' AS target, data->>'reason' AS reason FROM public.events WHERE $__timeFilter(event_time) AND event_type IN ('control-panel.operation', 'management.full_targets_changed') ORDER BY event_time DESC LIMIT 100;"
+            }
+          ]
+        }
+      ]
+    }

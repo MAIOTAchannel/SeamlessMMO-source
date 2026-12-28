@@ -1,0 +1,50 @@
+{
+  "trade_proof.inventory_stack": {
+    "stack_id": "stack"
+  },
+  "trade_proof.player_root": {
+    "active_trade_id": "trade"
+  },
+  "trade_proof.trade": {
+    "trade_id": "trade",
+    "expires_at": "trade-expiry-db",
+    "completed_at": "trade-completed"
+  },
+  "trade_proof.trade_offer": {
+    "trade_id": "trade",
+    "source_stack_id": "stack"
+  },
+  "trade_proof.asset_ledger": {
+    "trade_id": "trade",
+    "stack_id": "stack",
+    "source_stack_id": "stack",
+    "destination_stack_id": "stack"
+  },
+  "trade_proof.command_result": {
+    "trade_id": "trade",
+    "input_hash": "input-hash",
+    "created_at": "result-created",
+    "payload.Trade.TradeId": "trade",
+    "payload.Trade.ExpiresAtUnixMs": "expiry",
+    "payload.Trade.LinesA.*.StackId": "stack",
+    "payload.Trade.LinesB.*.StackId": "stack",
+    "payload.Player.Stacks.*.StackId": "stack"
+  },
+  "trade_proof.progress_outbox": {
+    "trade_id": "trade",
+    "event_id": "event",
+    "delivered_at": "delivered",
+    "payload.TradeId": "trade",
+    "payload.ExpiresAtUnixMs": "expiry",
+    "payload.LinesA.*.StackId": "stack",
+    "payload.LinesB.*.StackId": "stack"
+  },
+  "trade_proof.trade_result": {
+    "trade_id": "trade",
+    "completed_at": "result-completed",
+    "payload.Trade.TradeId": "trade",
+    "payload.Trade.ExpiresAtUnixMs": "expiry",
+    "payload.Trade.LinesA.*.StackId": "stack",
+    "payload.Trade.LinesB.*.StackId": "stack"
+  }
+}

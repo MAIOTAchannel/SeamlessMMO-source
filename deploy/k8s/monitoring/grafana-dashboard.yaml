@@ -1,0 +1,171 @@
+# Grafana ダッシュボード（kube-prometheus-stack の Grafana sidecar が
+# grafana_dashboard=1 ラベルの ConfigMap を自動取り込みする）。
+# アプリ独自メトリクス（auth/zonemanager/gateway）を可視化する。
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: seamless-mmo-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  seamless-mmo.json: |
+    {
+      "annotations": { "list": [] },
+      "editable": true,
+      "graphTooltip": 0,
+      "time": { "from": "now-1h", "to": "now" },
+      "timepicker": {},
+      "schemaVersion": 39,
+      "version": 1,
+      "title": "SeamlessMMO / Backend",
+      "templating": {
+        "list": [
+          {
+            "name": "datasource",
+            "type": "datasource",
+            "query": "prometheus",
+            "hide": 0,
+            "current": {},
+            "refresh": 1
+          }
+        ]
+      },
+      "panels": [
+        {
+          "id": 1, "type": "stat", "title": "Registered users",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+          "targets": [ { "refId": "A", "expr": "auth_users_total", "datasource": { "type": "prometheus", "uid": "${datasource}" } } ]
+        },
+        {
+          "id": 2, "type": "stat", "title": "Players online",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+          "targets": [ { "refId": "A", "expr": "zonemanager_players_total", "datasource": { "type": "prometheus", "uid": "${datasource}" } } ]
+        },
+        {
+          "id": 3, "type": "stat", "title": "Client sessions (gateway)",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+          "targets": [ { "refId": "A", "expr": "gateway_client_sessions", "datasource": { "type": "prometheus", "uid": "${datasource}" } } ]
+        },
+        {
+          "id": 4, "type": "stat", "title": "Online zone servers",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+          "targets": [ { "refId": "A", "expr": "zonemanager_zone_servers_total", "datasource": { "type": "prometheus", "uid": "${datasource}" } } ]
+        },
+        {
+          "id": 5, "type": "timeseries", "title": "Zones & servers",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+          "targets": [
+            { "refId": "A", "expr": "zonemanager_zones_total", "legendFormat": "zones", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "zonemanager_zone_servers_total", "legendFormat": "servers", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "C", "expr": "zonemanager_players_total", "legendFormat": "players", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 6, "type": "timeseries", "title": "Gateway connections",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+          "targets": [
+            { "refId": "A", "expr": "gateway_client_sessions", "legendFormat": "client sessions", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "gateway_zone_connections", "legendFormat": "zone connections", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "C", "expr": "gateway_connected_peers", "legendFormat": "connected peers", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 7, "type": "timeseries", "title": "Pod CPU Usage (vs Requests/Limits)",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+          "targets": [
+            { "refId": "A", "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=~\"default|monitoring\", container!=\"\", container!=\"POD\"}[2m]))", "legendFormat": "{{pod}} usage", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "sum by (pod) (kube_pod_container_resource_requests{namespace=~\"default|monitoring\", resource=\"cpu\"})", "legendFormat": "{{pod}} request", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "C", "expr": "sum by (pod) (kube_pod_container_resource_limits{namespace=~\"default|monitoring\", resource=\"cpu\"})", "legendFormat": "{{pod}} limit", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 8, "type": "timeseries", "title": "Pod CPU Throttling Ratio (%)",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+          "targets": [
+            { "refId": "A", "expr": "(sum by (pod) (rate(container_cpu_cfs_throttled_periods_total{namespace=~\"default|monitoring\", container!=\"\", container!=\"POD\"}[5m])) / sum by (pod) (rate(container_cpu_cfs_periods_total{namespace=~\"default|monitoring\", container!=\"\", container!=\"POD\"}[5m]))) * 100", "legendFormat": "{{pod}} throttled %", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 9, "type": "timeseries", "title": "Pod Memory Working Set (vs Limits)",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 20 },
+          "targets": [
+            { "refId": "A", "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=~\"default|monitoring\", container!=\"\", container!=\"POD\"})", "legendFormat": "{{pod}} working set", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "sum by (pod) (kube_pod_container_resource_limits{namespace=~\"default|monitoring\", resource=\"memory\"})", "legendFormat": "{{pod}} limit", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 10, "type": "timeseries", "title": "Pod Memory Usage % of Limit",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 20 },
+          "targets": [
+            { "refId": "A", "expr": "(sum by (pod) (container_memory_working_set_bytes{namespace=~\"default|monitoring\", container!=\"\", container!=\"POD\"}) / sum by (pod) (kube_pod_container_resource_limits{namespace=~\"default|monitoring\", resource=\"memory\"})) * 100", "legendFormat": "{{pod}} % of limit", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 11, "type": "timeseries", "title": "PVC Storage Usage (%)",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 28 },
+          "targets": [
+            { "refId": "A", "expr": "((kubelet_volume_stats_capacity_bytes - kubelet_volume_stats_available_bytes) / kubelet_volume_stats_capacity_bytes) * 100", "legendFormat": "{{persistentvolumeclaim}} used %", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 12, "type": "timeseries", "title": "Node Disk Read/Write Latency (ms)",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 28 },
+          "targets": [
+            { "refId": "A", "expr": "(rate(node_disk_read_time_seconds_total[5m]) / rate(node_disk_reads_completed_total[5m])) * 1000", "legendFormat": "{{device}} read latency (ms)", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "(rate(node_disk_write_time_seconds_total[5m]) / rate(node_disk_writes_completed_total[5m])) * 1000", "legendFormat": "{{device}} write latency (ms)", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 13, "type": "timeseries", "title": "UDP Packet Traffic & Socket Drops",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 36 },
+          "targets": [
+            { "refId": "A", "expr": "rate(node_netstat_Udp_InDatagrams[1m])", "legendFormat": "UDP in/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "rate(node_netstat_Udp_OutDatagrams[1m])", "legendFormat": "UDP out/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "C", "expr": "rate(node_netstat_Udp_RcvbufErrors[1m])", "legendFormat": "UDP rcvbuf errors/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "D", "expr": "rate(node_netstat_Udp_InErrors[1m])", "legendFormat": "UDP in errors/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 14, "type": "timeseries", "title": "Pod Network Traffic (Receive / Transmit)",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 36 },
+          "targets": [
+            { "refId": "A", "expr": "sum by (pod) (rate(container_network_receive_bytes_total{namespace=~\"default|monitoring\", pod!=\"\"}[2m]))", "legendFormat": "{{pod}} rx bytes/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "sum by (pod) (rate(container_network_transmit_bytes_total{namespace=~\"default|monitoring\", pod!=\"\"}[2m]))", "legendFormat": "{{pod}} tx bytes/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 15, "type": "timeseries", "title": "ZoneServer Frame Interval & Poll Rate",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 44 },
+          "targets": [
+            { "refId": "A", "expr": "zoneserver_frame_interval_seconds{stat=\"last\"} * 1000", "legendFormat": "{{pod}} last frame (ms)", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "zoneserver_frame_interval_seconds{stat=\"max\"} * 1000", "legendFormat": "{{pod}} max frame (ms)", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "C", "expr": "rate(zoneserver_ticks_total[1m])", "legendFormat": "{{pod}} ticks/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        },
+        {
+          "id": 16, "type": "timeseries", "title": ".NET Runtime GC & Total Memory",
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 44 },
+          "targets": [
+            { "refId": "A", "expr": "dotnet_total_memory_bytes", "legendFormat": "{{app}} heap bytes", "datasource": { "type": "prometheus", "uid": "${datasource}" } },
+            { "refId": "B", "expr": "sum by (app) (rate(dotnet_gc_collection_count_total[1m]))", "legendFormat": "{{app}} GC collections/s", "datasource": { "type": "prometheus", "uid": "${datasource}" } }
+          ]
+        }
+      ]
+    }

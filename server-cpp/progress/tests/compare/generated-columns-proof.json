@@ -1,0 +1,11 @@
+{
+  "trade_proof.inventory_stack": {
+    "stack_id": "stack"
+  },
+  "trade_proof.command_epoch": {
+    "expires_at": "command-epoch-expiry"
+  },
+  "trade_proof.session_registration": {
+    "created_at": "session-registration-time"
+  }
+}

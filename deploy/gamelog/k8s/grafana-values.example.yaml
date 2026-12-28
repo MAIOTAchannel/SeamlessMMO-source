@@ -1,0 +1,41 @@
+# kube-prometheus-stack の Grafana が gamelog / Loki データソース用環境変数を読み込むための Helm values 例。
+# monitoring ネームスペースに gamelog-grafana-secrets Secret を作成してから適用する。
+grafana:
+  sidecar:
+    datasources:
+      enabled: true
+      label: grafana_datasource
+      labelValue: "1"
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+  envValueFrom:
+    GAMELOG_PG_HOST:
+      secretKeyRef:
+        name: gamelog-grafana-secrets
+        key: GAMELOG_PG_HOST
+    GAMELOG_PG_PORT:
+      secretKeyRef:
+        name: gamelog-grafana-secrets
+        key: GAMELOG_PG_PORT
+    GAMELOG_READER_PASSWORD:
+      secretKeyRef:
+        name: gamelog-grafana-secrets
+        key: GAMELOG_READER_PASSWORD
+    LOKI_HOST:
+      secretKeyRef:
+        name: gamelog-grafana-secrets
+        key: LOKI_HOST
+    LOKI_PORT:
+      secretKeyRef:
+        name: gamelog-grafana-secrets
+        key: LOKI_PORT
+    LOKI_BASIC_USER:
+      secretKeyRef:
+        name: gamelog-grafana-secrets
+        key: LOKI_BASIC_USER
+    LOKI_BASIC_PASSWORD:
+      secretKeyRef:
+        name: gamelog-grafana-secrets
+        key: LOKI_BASIC_PASSWORD

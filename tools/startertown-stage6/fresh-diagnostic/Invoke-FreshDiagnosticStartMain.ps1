@@ -1,0 +1,107 @@
+[CmdletBinding()]
+param([switch]$Run,[switch]$LibraryOnly,[string]$ReviewedSelfSha256,[string]$ReviewedIngressMainSha256,
+ [string]$InitMainResultPath,[string]$InitMainResultSha256,[string]$PreparedEvidencePath,[string]$PreparedEvidenceSha256,
+ [string]$FirewallReadbackPath,[string]$FirewallReadbackSha256,[string]$OutputDirectory)
+Set-StrictMode -Version Latest;$ErrorActionPreference='Stop'
+function Assert-StartMain([bool]$Value){if(-not $Value){throw 'StartMainBarrier'}}
+function Read-StartMainPin([string]$Path,[string]$Hash){
+ Assert-StartMain ($Hash-cmatch'\A[A-F0-9]{64}\z'-and$Hash-cne('0'*64)-and[IO.Path]::GetFullPath($Path)-ceq$Path-and$Path-cmatch'\A[A-Z]:\\')
+ $cursor=$Path;while($cursor){if(Test-Path -LiteralPath $cursor){Assert-StartMain (((Get-Item -LiteralPath $cursor -Force).Attributes-band1024)-eq0)};$cursor=[IO.Path]::GetDirectoryName($cursor)}
+ $stream=[IO.File]::Open($Path,3,1,1);try{Assert-StartMain ($stream.Length-gt0-and$stream.Length-le1048576);$bytes=[IO.BinaryReader]::new($stream).ReadBytes([int]$stream.Length);Assert-StartMain ($bytes.Length-eq$stream.Length-and$stream.ReadByte()-eq-1)}finally{$stream.Dispose()}
+ $sha=[Security.Cryptography.SHA256]::Create();try{$actual=([BitConverter]::ToString($sha.ComputeHash($bytes))).Replace('-','')}finally{$sha.Dispose()};Assert-StartMain ($actual-ceq$Hash);,$bytes
+}
+function Import-StartMainDefinitions([string]$Name,[string]$Hash,[string[]]$Functions){
+ $bytes=Read-StartMainPin (Join-Path $PSScriptRoot $Name) $Hash;$tokens=$errors=$null;$ast=[Management.Automation.Language.Parser]::ParseInput([Text.UTF8Encoding]::new($false,$true).GetString($bytes),[ref]$tokens,[ref]$errors);Assert-StartMain ($errors.Count-eq0)
+ foreach($name in $Functions){$nodes=@($ast.EndBlock.Statements|Where-Object{$_-is[Management.Automation.Language.FunctionDefinitionAst]-and$_.Name-ceq$name});Assert-StartMain ($nodes.Count-eq1);. ([scriptblock]::Create($nodes[0].Extent.Text));Set-Item ('Function:script:'+$name) (Get-Item ('Function:'+$name)).ScriptBlock}
+}
+function Import-StartMainLibraries([string]$IngressHash){
+ Import-StartMainDefinitions 'Stage-FreshDiagnosticPublicRemoteR7.ps1' '49805F5E453BA2E744AEE27FCD30D5A6C4FFEAE25CA4C5298CC642247AE78C46' @('Get-StageHash','Assert-Stage','Assert-StagePath','Assert-StagePrivateAcl','Protect-StageNewPath','Write-StageNewFile')
+ Import-StartMainDefinitions 'Invoke-FreshDiagnosticInitializeBounded.ps1' '09880AF339363A969071F9FA46BC96436ED1BE6789363021D7A09AB1717E7C79' @('ConvertFrom-FreshInitFlatJson','Assert-FreshInit','Assert-FreshInitPath','Assert-FreshInitSpec','ConvertFrom-FreshInitPublicResult')
+ Import-StartMainDefinitions 'Invoke-FreshDiagnosticInitializeMainR3.ps1' 'D3D826549550F1EB04E30B7877E5BB58299A6F879EA00DF2867926E3913E75AD' @('Assert-InitializeMainPrepared')
+ Import-StartMainDefinitions 'Invoke-FreshDiagnosticPrivateIngressMain.ps1' $IngressHash @('Assert-Ingress','Assert-IngressObject','Open-IngressJson','Read-IngressInitRecord','Get-IngressExpectedRules','Read-IngressStringArray','Assert-IngressArray','Read-IngressReadback')
+ Import-StartMainDefinitions 'Invoke-FreshDiagnosticReplacementInputPreparationR2.ps1' 'B79FB97AD5A4AA2302702934AD88DAFFB493C188ED885DA96613B6A81335375C' @('Read-ReplacementExecutionPrepared')
+ [void](Read-StartMainPin (Join-Path $PSScriptRoot 'Set-FreshDiagnosticPrivateIngress.ps1') '4450A2D4EC895B2457C3C6FBFDCE6A1E253C12FC3CBA22F0FDC428D262496399')
+}
+function Assert-StartMainJsonElement($Element){
+ if($Element.ValueKind-eq[System.Text.Json.JsonValueKind]::Object){$names=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase);foreach($p in $Element.EnumerateObject()){Assert-StartMain ($names.Add($p.Name));Assert-StartMainJsonElement $p.Value}}
+ elseif($Element.ValueKind-eq[System.Text.Json.JsonValueKind]::Array){foreach($e in $Element.EnumerateArray()){Assert-StartMainJsonElement $e}}
+}
+function Read-StartMainJson([byte[]]$Bytes){
+ Assert-StartMain ($Bytes.Length-gt0-and$Bytes.Length-le65536);$raw=[Text.UTF8Encoding]::new($false,$true).GetString($Bytes)
+ foreach($key in [regex]::Matches($raw,'"((?:\\.|[^"\\])*)"\s*:')){Assert-StartMain (-not$key.Groups[1].Value.Contains([string][char]92))}
+ $doc=[System.Text.Json.JsonDocument]::Parse($raw);try{Assert-StartMainJsonElement $doc.RootElement;if((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')){$raw|ConvertFrom-Json -DateKind String}else{$raw|ConvertFrom-Json}}finally{$doc.Dispose()}
+}
+function Assert-StartMainFields($Value,[string[]]$Fields){$set=[Collections.Generic.HashSet[string]]::new([string[]]$Fields,[StringComparer]::Ordinal);Assert-StartMain ($set.SetEquals([string[]]@($Value.PSObject.Properties.Name)))}
+function Read-StartMainInputs {
+ $owner=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+ foreach($p in @($InitMainResultPath,$PreparedEvidencePath,$FirewallReadbackPath)){Assert-StagePrivateAcl $p $owner;Assert-StagePrivateAcl ([IO.Path]::GetDirectoryName($p)) $owner}
+ $preparedBytes=Read-StartMainPin $PreparedEvidencePath $PreparedEvidenceSha256;[void](Read-StartMainJson $preparedBytes);$prepared=Read-ReplacementExecutionPrepared $preparedBytes
+ $initBytes=Read-StartMainPin $InitMainResultPath $InitMainResultSha256;[void](Read-StartMainJson $initBytes);$initialized=Read-IngressInitRecord $initBytes $prepared $PreparedEvidenceSha256
+ $fwBytes=Read-StartMainPin $FirewallReadbackPath $FirewallReadbackSha256;[void](Read-StartMainJson $fwBytes);$fw=Read-IngressReadback $fwBytes
+ $target='C:\Users\h2005\SeamlessMMO-stage6-diagnostic-55cefaab6c3a47ee9a549102c3321e65';Assert-StartMain ($initialized.configPath-ceq($target+'\runtime.json')-and$initialized.admissionPath-ceq($target+'\public\diagnostic-admission.json'))
+ [pscustomobject]@{prepared=$prepared;initialized=$initialized;firewall=$fw}
+}
+function New-StartMainRuntimeSpec($Init){
+ $incoming='C:\Users\h2005\SeamlessMMO-stage5\incoming-freshdiagnostic-55cefaab6c3a47ee9a549102c3321e65';$ops=$incoming+'\operations'
+ [ordered]@{schemaVersion=1;kind='FreshDiagnosticRuntimeSpec';RuntimeDirectory=($incoming+'\runtime9-v2');CandidateInventoryPath=($incoming+'\runtime-candidate-inventory.json');CandidateInventorySha256='8497CDB0E3EFB81AC82E89798C58CE15909D7E61315518FF7AED54A1928E3B20';ConfigPath=$Init.configPath;ConfigSha256=$Init.targetConfigSha256;AdmissionPath=$Init.admissionPath;AdmissionSha256=$Init.admissionSha256;CollectorPath=($ops+'\Capture-FreshDiagnosticIdentity.ps1');CollectorSha256='7BC51EE75DDE4BDDBD7881BFA3F7E4464A9093F36D59469B7088BF04EFFC4FC2';FrozenCollectorPath=($ops+'\Capture-NotebookZoneIdentity-publication-94DD.ps1')}
+}
+function Get-StartMainOwnedController([int]$Budget){
+ Assert-StartMain ($Budget-in@(120,800));$bytes=Read-StartMainPin (Join-Path $PSScriptRoot 'Stage-FreshDiagnosticPublicIncomingR9.ps1') 'E0E11EB632BAF005AC6FEA32060A8AAC5F1F28D9F2423CC5BDFFD9C95D6BD2DF';$tokens=$errors=$null;$ast=[Management.Automation.Language.Parser]::ParseInput([Text.Encoding]::UTF8.GetString($bytes),[ref]$tokens,[ref]$errors);Assert-StartMain ($errors.Count-eq0);$nodes=@($ast.EndBlock.Statements|Where-Object{$_-is[Management.Automation.Language.FunctionDefinitionAst]-and$_.Name-ceq'Invoke-OwnedPublicController'});Assert-StartMain ($nodes.Count-eq1);$text=$nodes[0].Extent.Text
+ foreach($needle in @('TotalSeconds -lt 120','Assert-Stage ($done -and $exit -eq 0)','[Text.Encoding]::UTF8.GetString($output.ToArray())')){Assert-StartMain ([regex]::Matches($text,[regex]::Escape($needle)).Count-eq1)}
+ $text=$text.Replace('TotalSeconds -lt 120',('TotalSeconds -lt '+$Budget)).Replace('Assert-Stage ($done -and $exit -eq 0)','Assert-Stage ($done -and $exit -eq 0 -and $errLength -eq 0 -and $output.Length -le 65536)').Replace('[Text.Encoding]::UTF8.GetString($output.ToArray())','[Text.UTF8Encoding]::new($false,$true).GetString($output.ToArray())')
+ $t=$e=$null;$a=[Management.Automation.Language.Parser]::ParseInput($text,[ref]$t,[ref]$e);Assert-StartMain ($e.Count-eq0);. ([scriptblock]::Create($text));(Get-Item 'Function:Invoke-OwnedPublicController').ScriptBlock
+}
+function ConvertTo-StartMainCommand([string]$Body){$value=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($Body));Assert-StartMain (('powershell -NoProfile -NonInteractive -EncodedCommand '+$value).Length-le7800);$value}
+function Assert-StartMainControl($Value,[string]$SpecHash){
+ Assert-StartMainFields $Value @('schemaVersion','action','specSha256','childPid','childStartUtc','childExe','outerBudgetSeconds','forcedOwnedControlChild','gameHostForcedTermination','gameCleanupConfirmed','cleanupStatus','status','stage6Complete')
+ foreach($r in @(@('schemaVersion',1),@('outerBudgetSeconds',750))){Assert-StartMain (($Value.($r[0])-is[int]-or$Value.($r[0])-is[long])-and$Value.($r[0])-eq$r[1])}
+ foreach($r in @(@('action','Start'),@('specSha256',$SpecHash),@('cleanupStatus','not-established-by-wrapper'),@('status','provider-completed'),@('childExe','C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'))){Assert-StartMain ($Value.($r[0])-is[string]-and$Value.($r[0])-ceq$r[1])}
+ Assert-StartMain (($Value.childPid-is[int]-or$Value.childPid-is[long])-and$Value.childPid-gt0);$utc=[DateTime]::MinValue;Assert-StartMain ($Value.childStartUtc-is[string]-and[DateTime]::TryParseExact($Value.childStartUtc,'o',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind,[ref]$utc)-and$utc.Kind-eq[DateTimeKind]::Utc)
+ foreach($name in @('forcedOwnedControlChild','gameHostForcedTermination','gameCleanupConfirmed','stage6Complete')){Assert-StartMain ($Value.$name-is[bool]-and-not$Value.$name)}
+}
+$script:StartMainSpecTemplate=@'
+$ErrorActionPreference='Stop';[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);try{
+$hb='C:\Users\h2005\';$id='55cefaab6c3a47ee9a549102c3321e65';$i=$hb+'SeamlessMMO-stage5\incoming-freshdiagnostic-'+$id;$j=$i+'\operations';$w=$j+'\Invoke-FreshDiagnosticInitializeBounded.ps1';$t=$hb+'SeamlessMMO-stage6-diagnostic-'+$id;$cf=$t+'\runtime.json';$ad=$t+'\public\diagnostic-admission.json';$ex=$hb+'SeamlessMMO-stage6-operations-'+$id;$u=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value;$st=[Security.Principal.SecurityIdentifier]
+foreach($p in @($w,$j)){$c=$p;while($c){if(Test-Path -Lit $c){if((Get-Item -Lit $c -Force).Attributes-band1024){throw 1}};$c=[IO.Path]::GetDirectoryName($c)};$a=Get-Acl -Lit $p;$o=$a.GetOwner($st).Value;if($o-cne$u-or-not$a.AreAccessRulesProtected-or@($a.Access).Count-ne2){throw 1};$d=@{};foreach($r in $a.Access){$v=$r.IdentityReference.Translate($st).Value;if($r.AccessControlType-ne'Allow'-or$r.IsInherited-or$r.FileSystemRights-ne2032127-or($v-cne$u-and$v-cne'S-1-5-18')){throw 1};$d[$v]=1};if($d.Count-ne2){throw 1}}
+$f=[IO.File]::Open($w,3,1,1);try{if($f.Length-lt1-or$f.Length-gt65536){throw 1};$b=([IO.BinaryReader]::new($f)).ReadBytes([int]$f.Length)}finally{$f.Dispose()};$h=[Security.Cryptography.SHA256]::Create();try{if([Convert]::ToBase64String($h.ComputeHash($b))-cne'CYgK8zk2OpaQcfn6RryWQ27RvmeJNjAh16CasXF+fHk='){throw 1}}finally{$h.Dispose()};. ([scriptblock]::Create([Text.UTF8Encoding]::new($false,$true).GetString($b))) -LibraryOnly
+if($env:COMPUTERNAME-cne'NOTE-SERVER'){throw 1};$cl=$j+'\Capture-FreshDiagnosticIdentity.ps1';$fr=$j+'\Capture-NotebookZoneIdentity-publication-94DD.ps1';$n=$i+'\runtime-candidate-inventory.json';$ip='8497CDB0E3EFB81AC82E89798C58CE15909D7E61315518FF7AED54A1928E3B20';$cp='7BC51EE75DDE4BDDBD7881BFA3F7E4464A9093F36D59469B7088BF04EFFC4FC2';$cs='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';$as='BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+foreach($p in @(@($n,$ip),@($cf,$cs),@($ad,$as))){Assert-FreshInitPrivateFile $p[0] $u;if((Get-FreshInitHash (Get-FreshInitBytes $p[0]))-cne$p[1]){throw 1}}
+Assert-FreshInitInventory ($i+'\runtime9-v2') $n $ip;
+$sp=$ex+'\runtime-spec-cccccccccccccccccccccccccccccccc.json';Assert-FreshInitNoReparse $ex;Assert-FreshInitPrivateDescriptor (Get-Acl -Lit $ex) $u;if((Test-Path -Lit $sp)){throw 1}
+$s=[ordered]@{schemaVersion=1;kind='FreshDiagnosticRuntimeSpec';RuntimeDirectory=($i+'\runtime9-v2');CandidateInventoryPath=$n;CandidateInventorySha256=$ip;ConfigPath=$cf;ConfigSha256=$cs;AdmissionPath=$ad;AdmissionSha256=$as;CollectorPath=$cl;CollectorSha256=$cp;FrozenCollectorPath=$fr};$b=[Text.Encoding]::UTF8.GetBytes(($s|ConvertTo-Json -Compress));$f=[IO.File]::Open($sp,1,2,0);try{$f.Write($b,0,$b.Length)}finally{$f.Dispose()};Protect-FreshInitNewEvidence $sp $u;[Console]::Write((Get-FreshInitHash $b))
+}catch{exit 1}
+'@
+$script:StartMainStartTemplate=@'
+$ErrorActionPreference='Stop';[Console]::OutputEncoding=New-Object Text.UTF8Encoding($false);try{
+$hb='C:\Users\h2005\';$id='55cefaab6c3a47ee9a549102c3321e65';$i=$hb+'SeamlessMMO-stage5\incoming-freshdiagnostic-'+$id;$op=$i+'\operations';$w=$op+'\Invoke-FreshDiagnosticInitializeBounded.ps1';$t=$hb+'SeamlessMMO-stage6-diagnostic-'+$id;$cfg=$t+'\runtime.json';$ad=$t+'\public\diagnostic-admission.json';$ex=$hb+'SeamlessMMO-stage6-operations-'+$id;$u=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value;$st=[Security.Principal.SecurityIdentifier]
+foreach($p in @($w,$op)){$c=$p;while($c){if(Test-Path -Lit $c){if((Get-Item -Lit $c -Force).Attributes-band1024){throw 1}};$c=[IO.Path]::GetDirectoryName($c)};$a=Get-Acl -Lit $p;$o=$a.GetOwner($st).Value;if($o-cne$u-or-not$a.AreAccessRulesProtected-or@($a.Access).Count-ne2){throw 1};$d=@{};foreach($r in $a.Access){$v=$r.IdentityReference.Translate($st).Value;if($r.AccessControlType-ne'Allow'-or$r.IsInherited-or$r.FileSystemRights-ne2032127-or($v-cne$u-and$v-cne'S-1-5-18')){throw 1};$d[$v]=1};if($d.Count-ne2){throw 1}}
+$f=[IO.File]::Open($w,3,1,1);try{if($f.Length-lt1-or$f.Length-gt65536){throw 1};$b=([IO.BinaryReader]::new($f)).ReadBytes([int]$f.Length)}finally{$f.Dispose()};$h=[Security.Cryptography.SHA256]::Create();try{if([Convert]::ToBase64String($h.ComputeHash($b))-cne'CYgK8zk2OpaQcfn6RryWQ27RvmeJNjAh16CasXF+fHk='){throw 1}}finally{$h.Dispose()};. ([scriptblock]::Create([Text.UTF8Encoding]::new($false,$true).GetString($b))) -LibraryOnly
+if($env:COMPUTERNAME-cne'NOTE-SERVER'){throw 1};$cs='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';$as='BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB';$sp=$ex+'\runtime-spec-cccccccccccccccccccccccccccccccc.json';$ep=$ex+'\start-cccccccccccccccccccccccccccccccc.json';$sh='DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD';$ctl=$op+'\Invoke-FreshDiagnosticControlBounded.ps1'
+foreach($p in @(@($ctl,'CA6297F5F3CD443971248840E23DAD1E1F939809B00F258B546E4702F8332D51'),@($op+'\Capture-FreshDiagnosticIdentity.ps1','7BC51EE75DDE4BDDBD7881BFA3F7E4464A9093F36D59469B7088BF04EFFC4FC2'),@($op+'\Capture-NotebookZoneIdentity-publication-94DD.ps1','94DD6AC83DF5E36E523AFB851B06BC893A0BFB7AF27D205EE444F403FA2EB222'),@($cfg,$cs),@($ad,$as),@($sp,$sh))){Assert-FreshInitPrivateFile $p[0] $u;if((Get-FreshInitHash (Get-FreshInitBytes $p[0]))-cne$p[1]){throw 1}}
+if(Test-Path -Lit $ep){throw 1};$r=@(& $ctl -Action Start -ReviewedRuntimeSpecPath $sp -ReviewedRuntimeSpecSha256 $sh -PrivateNetworkReady -EvidencePath $ep);if($r.Count-ne1){throw 1};Protect-FreshInitNewEvidence $ep $u;[Console]::Write((@{controlRecord=($r[0]|ConvertFrom-Json);controlEvidenceSha256=(Get-FreshInitHash (Get-FreshInitBytes $ep))}|ConvertTo-Json -Depth 6 -Compress))
+}catch{exit 1}
+'@
+function New-StartMainBody($Init,[string]$OperationId,[string]$SpecHash,[ValidateSet('SpecCreate','Start')][string]$Phase){
+ Assert-StartMain ($OperationId-cmatch'\A[a-f0-9]{32}\z'-and$Init.targetConfigSha256-is[string]-and$Init.targetConfigSha256-cmatch'\A[A-F0-9]{64}\z'-and$Init.admissionSha256-is[string]-and$Init.admissionSha256-cmatch'\A[A-F0-9]{64}\z');if($Phase-ceq'Start'){Assert-StartMain ($SpecHash-cmatch'\A[A-F0-9]{64}\z')}
+ $body=if($Phase-ceq'SpecCreate'){$script:StartMainSpecTemplate}else{$script:StartMainStartTemplate};$body.Replace(('A'*64),$Init.targetConfigSha256).Replace(('B'*64),$Init.admissionSha256).Replace(('c'*32),$OperationId).Replace(('D'*64),$SpecHash)
+}
+if($LibraryOnly){return};if(-not$Run){return};Assert-StartMain ($PSVersionTable.PSVersion.Major-ge7-and$env:COMPUTERNAME-ine'NOTE-SERVER');[void](Read-StartMainPin $PSCommandPath $ReviewedSelfSha256)
+Import-StartMainLibraries $ReviewedIngressMainSha256;$inputBinding=Read-StartMainInputs;$owner=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$base='P:\UnityProjects\SeamlessMMO\outputs\startertown-zone-stage6-20261001\public-control-main-candidate\run-';Assert-StartMain ($OutputDirectory-cmatch('\A'+[regex]::Escape($base)+'[a-f0-9]{32}\z')-and-not(Test-Path -LiteralPath $OutputDirectory));[void](Assert-StagePath $OutputDirectory)
+$operationId=[Guid]::NewGuid().ToString('N');$external='C:\Users\h2005\SeamlessMMO-stage6-operations-55cefaab6c3a47ee9a549102c3321e65';$noteSpecPath=$external+'\runtime-spec-'+$operationId+'.json';$noteControlPath=$external+'\start-'+$operationId+'.json'
+$spec=New-StartMainRuntimeSpec $inputBinding.initialized;$specBytes=[Text.Encoding]::UTF8.GetBytes(($spec|ConvertTo-Json -Compress));$specHash=Get-StageHash $specBytes
+$createBody=New-StartMainBody $inputBinding.initialized $operationId $specHash 'SpecCreate';$startBody=New-StartMainBody $inputBinding.initialized $operationId $specHash 'Start';$createEncoded=ConvertTo-StartMainCommand $createBody;$startEncoded=ConvertTo-StartMainCommand $startBody
+[void][IO.Directory]::CreateDirectory($OutputDirectory);Protect-StageNewPath $OutputDirectory $owner;Write-StageNewFile (Join-Path $OutputDirectory 'run-once.json') ([Text.Encoding]::UTF8.GetBytes('{"startAttempted":true,"automaticRetry":false,"maximumControllers":2}')) $owner
+$script:controllerResults=New-Object Collections.Generic.List[object];$watch=[Diagnostics.Stopwatch]::StartNew();$status='spec-create-partial-unknown';$specSucceeded=$false;$controlHash=$null;$record=$null;$mainSpecPath=$null
+try{
+ $networkBase=@('-i',(Join-Path $env:USERPROFILE '.ssh/id_ed25519_startertown_note'),'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=10','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=2','h2005@192.168.0.12','powershell','-NoProfile','-NonInteractive','-EncodedCommand')
+ $createController=Get-StartMainOwnedController 120;$raw=& $createController 'RuntimeSpecCreate' (Join-Path $env:WINDIR 'System32/OpenSSH/ssh.exe') ([string[]]($networkBase+@($createEncoded)));Assert-StartMain ($raw-is[string]-and$raw-ceq$specHash);$raw=$null;$specSucceeded=$true
+ $mainSpecPath=Join-Path $OutputDirectory 'runtime-spec.json';Write-StageNewFile $mainSpecPath $specBytes $owner;$status='start-partial-unknown'
+ $again=Read-StartMainInputs;Assert-StartMain (($again.initialized|ConvertTo-Json -Compress)-ceq($inputBinding.initialized|ConvertTo-Json -Compress)-and$watch.Elapsed.TotalSeconds-le130)
+ $startController=Get-StartMainOwnedController 800;Assert-StartMain ((940-$watch.Elapsed.TotalSeconds)-ge810);$raw=& $startController 'FreshDiagnosticStart' (Join-Path $env:WINDIR 'System32/OpenSSH/ssh.exe') ([string[]]($networkBase+@($startEncoded)));$reply=Read-StartMainJson ([Text.Encoding]::UTF8.GetBytes($raw));$raw=$null;Assert-StartMainFields $reply @('controlRecord','controlEvidenceSha256');Assert-StartMain ($reply.controlEvidenceSha256-is[string]-and$reply.controlEvidenceSha256-cmatch'\A[A-F0-9]{64}\z');Assert-StartMainControl $reply.controlRecord $specHash;$record=$reply.controlRecord;$controlHash=$reply.controlEvidenceSha256
+ Write-StageNewFile (Join-Path $OutputDirectory 'control-record.json') ([Text.Encoding]::UTF8.GetBytes(($record|ConvertTo-Json -Compress))) $owner;$status='start-provider-completed-identity-required'
+}catch{$raw=$null;$record=$null}finally{
+ $result=[ordered]@{status=$status;initMainResultSha256=$InitMainResultSha256;preparedEvidenceSha256=$PreparedEvidenceSha256;firewallReadbackSha256=$FirewallReadbackSha256;requestId=$inputBinding.prepared.spec.RequestId;bootId=$inputBinding.initialized.bootId;runId=$inputBinding.initialized.runId;operationId=$operationId;MainRuntimeSpecPath=$mainSpecPath;MainRuntimeSpecSha256=$(if($specSucceeded){$specHash}else{$null});NoteRuntimeSpecPath=$noteSpecPath;NoteRuntimeSpecSha256=$(if($specSucceeded){$specHash}else{$null});controlEvidencePath=$noteControlPath;controlEvidenceSha256=$controlHash;specCreateCommandChars=('powershell -NoProfile -NonInteractive -EncodedCommand '+$createEncoded).Length;startCommandChars=('powershell -NoProfile -NonInteractive -EncodedCommand '+$startEncoded).Length;specCreateSshBudgetSeconds=120;outerSshBudgetSeconds=800;ownedCleanupSeconds=10;seriesBudgetSeconds=940;controllerCalls=$controllerResults.Count;elapsedSeconds=$watch.Elapsed.TotalSeconds;localPreflightWholeDeadlineGuaranteed=$false;sourcePreservationSameCut=$false;remoteResidualState='Unknown';automaticRetry=$false;stage6Accepted=$false;stage7Accepted=$false}
+ Write-StageNewFile (Join-Path $OutputDirectory 'result.json') ([Text.Encoding]::UTF8.GetBytes(($result|ConvertTo-Json -Depth 6))) $owner;Write-StageNewFile (Join-Path $OutputDirectory 'controllers.json') ([Text.Encoding]::UTF8.GetBytes(($controllerResults.ToArray()|ConvertTo-Json -Depth 6))) $owner;$raw=$null;$networkBase=$null
+}
+if($status-cne'start-provider-completed-identity-required'){throw 'StartMainUnknownRetainPartialNoRetry'};'Start provider completed; identity capture remains required.'

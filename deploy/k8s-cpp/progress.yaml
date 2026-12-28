@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: progress
+spec:
+  strategy:
+    $patch: replace
+    type: Recreate
+  template:
+    spec:
+      # Includes 10s preStop, the observed 30.45s SIGTERM shutdown and margin.
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: progress
+          image: example.invalid/seamless-progress:replace-before-use
+          securityContext:
+            readOnlyRootFilesystem: true
+          readinessProbe:
+            $patch: replace
+            exec:
+              command: ["/app/progress-ready"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 4
+            failureThreshold: 1
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sleep", "10"]
+          volumeMounts:
+            - name: progress-ca
+              mountPath: /run/seamless-progress-ca
+              readOnly: true
+      volumes:
+        - name: progress-ca
+          configMap:
+            name: progress-ca
+            items:
+              - key: ca.crt
+                path: ca.crt

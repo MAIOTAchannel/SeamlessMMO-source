@@ -1,0 +1,96 @@
+# 第7段階 一般公開 — Pi 上で cert-manager の公開 Ingress を適用する手動ワークフロー。
+#
+# これは **workflow_dispatch 専用**（自動実行しない）。トリガーしない限り何も起きない。
+# Pi の self-hosted runner（ラベル: pi）上で kubectl を使い、MAIN からは届かない Pi クラスタへ
+# 公開用 Ingress / ClusterIssuer を適用する。公開（インターネット到達）そのものは、DNS・ルーター転送が
+# 揃って初めて成立する。これらはこのワークフローの対象外（ユーザー作業）。
+#
+# 事前にユーザーが行うこと:
+#   1. Cloudflare API トークン（権限: Zone.DNS=Edit, zone=maiotanet.work）を作成し、リポジトリ Secret
+#      CLOUDFLARE_API_TOKEN に登録する。
+#   2. 公開クライアントと一致させる接続キーを Secret GATEWAY_CONNECTION_KEY に登録する（キー更新する場合のみ）。
+#   3. cert-manager を Pi の k3s に導入しておく（バージョンは任意。例: 公式静的マニフェストを apply）。
+#      本ワークフローは未導入なら明示的に失敗する（勝手に特定版を入れない）。
+#   4. Cloudflare DNS に auth.maiotanet.work / gw.maiotanet.work の A レコード（DNS only / 動的IPは DDNS）を
+#      自宅グローバルIPへ。ルーターで TCP 443（Traefik）/ UDP 9050（Gateway）を Pi(192.168.0.71) へ転送。
+#
+# 実行後、auth.maiotanet.work の証明書が発行され Traefik が TLS 終端する。まず issuer=letsencrypt-staging で
+# 発行を確認し、問題なければ letsencrypt-prod で再実行する（レート制限回避）。
+name: stage7-public-expose
+
+on:
+  workflow_dispatch:
+    inputs:
+      issuer:
+        description: "cert-manager の ClusterIssuer（まず staging、OK なら prod）"
+        type: choice
+        options:
+          - letsencrypt-staging
+          - letsencrypt-prod
+        default: letsencrypt-staging
+      rotate_connection_key:
+        description: "Gateway の GATEWAY_CONNECTION_KEY を Secret の値へ更新（Gateway を再起動。公開ビルドのキーに合わせる）"
+        type: boolean
+        default: false
+
+concurrency:
+  group: stage7-public-expose
+  cancel-in-progress: false
+
+jobs:
+  expose:
+    name: apply public auth ingress on Pi k3s
+    runs-on: [self-hosted, pi]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            deploy/
+          sparse-checkout-cone-mode: false
+
+      - name: apply cert-manager issuers and public ingress
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GW_KEY: ${{ secrets.GATEWAY_CONNECTION_KEY }}
+          ISSUER: ${{ inputs.issuer }}
+          ROTATE: ${{ inputs.rotate_connection_key }}
+        run: |
+          set -euo pipefail
+          export KUBECONFIG=$HOME/.kube/config
+
+          if [ -z "${CF_TOKEN:-}" ]; then
+            echo "::error::リポジトリ Secret CLOUDFLARE_API_TOKEN が未設定です。"; exit 1
+          fi
+
+          # cert-manager は事前導入が前提（特定版を勝手に入れない）。
+          if ! kubectl get crd clusterissuers.cert-manager.io >/dev/null 2>&1; then
+            echo "::error::cert-manager が未導入です（CRD clusterissuers.cert-manager.io が無い）。先に導入してください。"; exit 1
+          fi
+
+          # Cloudflare API トークンの Secret（cert-manager namespace）。既存なら更新。
+          kubectl -n cert-manager create secret generic cloudflare-api-token \
+            --from-literal=api-token="$CF_TOKEN" \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+          # ClusterIssuer（staging/prod 両方）と公開 Ingress を適用。
+          kubectl apply -f deploy/k8s/auth-ingress-public.example.yaml
+
+          # 選択した issuer を Ingress に反映（既定ファイルは prod 指定なので上書きする）。
+          kubectl annotate ingress auth-ingress-public \
+            cert-manager.io/cluster-issuer="$ISSUER" --overwrite
+
+          # 任意: Gateway の接続キーを公開ビルドのキーへ更新して再起動。
+          if [ "$ROTATE" = "true" ]; then
+            if [ -z "${GW_KEY:-}" ]; then
+              echo "::error::rotate_connection_key=true には Secret GATEWAY_CONNECTION_KEY が必要です。"; exit 1
+            fi
+            kubectl -n default patch secret gateway-secret --type merge \
+              -p "{\"stringData\":{\"GATEWAY_CONNECTION_KEY\":\"$GW_KEY\"}}"
+            kubectl -n default rollout restart deployment/gateway
+            kubectl -n default rollout status deployment/gateway --timeout=180s
+          fi
+
+          echo "==> 証明書の状態（発行は DNS-01 伝播に数十秒〜数分かかる）"
+          kubectl get clusterissuer || true
+          kubectl -n default get ingress auth-ingress-public -o wide || true
+          kubectl -n default describe certificate auth-public-tls || true

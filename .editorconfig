@@ -1,0 +1,26 @@
+# 既存コードの実態に合わせた最小限の共通設定（2026-11-10）。既存ファイルを再整形しない。
+# 改行: リポジトリ内容（index）は LF。Windows の autocrlf による作業ツリーの CRLF は対象外。
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+# C#: 実態はスペース 4（backend 639 件中 621 件が 4 の単位）。
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# JS: 実態はスペース 2（tools/control-panel は大半が 2）。
+[*.js]
+indent_style = space
+indent_size = 2
+
+# Unity の YAML 資産は対象外（Unity が書き出す形式を崩さない）。
+[*.{unity,prefab,asset,meta,mat,anim,controller,physicMaterial}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+indent_style = unset
+indent_size = unset

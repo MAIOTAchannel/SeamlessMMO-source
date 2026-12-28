@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: seamless-full-targets
+  namespace: default
+data:
+  full-targets.json: |
+    {
+      "version": 1,
+      "targets": []
+    }

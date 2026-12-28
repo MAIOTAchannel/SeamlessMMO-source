@@ -1,0 +1,45 @@
+{
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../..",
+          "files": [
+            "backend/**/*.csproj",
+            "unity/*.csproj"
+          ]
+        }
+      ],
+      "dest": "api",
+      "disableGitFeatures": true,
+      "disableDefaultFilter": true,
+      "includePrivateMembers": true,
+      "includeExplicitInterfaceImplementations": true,
+      "globalNamespaceId": "Global",
+      "properties": {
+        "GenerateDocumentationFile": "true"
+      }
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "index.md",
+          "toc.yml",
+          "api/**.yml"
+        ]
+      }
+    ],
+    "output": "site",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appName": "SeamlessMMO API",
+      "_appTitle": "SeamlessMMO API Documentation",
+      "_enableSearch": true
+    }
+  }
+}

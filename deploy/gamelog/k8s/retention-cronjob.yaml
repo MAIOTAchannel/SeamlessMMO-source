@@ -1,0 +1,84 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gamelog-retention
+  namespace: default
+  labels:
+    app: seamless-gamelog-maintenance
+spec:
+  schedule: "15 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # サイズ超過で失敗した場合に何度もやり直さない（GamelogRetentionNotSucceeding が拾う）。
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: seamless-gamelog-maintenance
+        spec:
+          restartPolicy: OnFailure
+          # gamelog の PostgreSQL は i3 にある（POSTGRES_HOST:POSTGRES_PORT）。一時的につながらないだけで
+          # 本体の psql が失敗すると backoffLimit を使い切って Job が失敗扱いになるので、先に待つ。
+          initContainers:
+            - name: wait-for-postgres
+              image: postgres:16-alpine
+              command: ["sh", "-c", "for i in $(seq 1 60); do pg_isready -h \"$POSTGRES_HOST\" -p \"$POSTGRES_PORT\" -t 2 && exit 0; sleep 2; done; exit 1"]
+              env:
+                - name: POSTGRES_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: gamelog-secrets
+                      key: POSTGRES_HOST
+                - name: POSTGRES_PORT
+                  valueFrom:
+                    secretKeyRef:
+                      name: gamelog-secrets
+                      key: POSTGRES_PORT
+          containers:
+            - name: retention-delete
+              image: postgres:16-alpine
+              command:
+                - psql
+                - -h
+                - $(POSTGRES_HOST)
+                - -p
+                - $(POSTGRES_PORT)
+                - -U
+                - gamelog_cleaner
+                - -d
+                - gamelog
+                - -v
+                - ON_ERROR_STOP=1
+                - -v
+                - retention_days=14
+                - -v
+                - max_database_bytes=6442450944
+                - -f
+                - /sql/retention-delete.sql
+              env:
+                - name: POSTGRES_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: gamelog-secrets
+                      key: POSTGRES_HOST
+                - name: POSTGRES_PORT
+                  valueFrom:
+                    secretKeyRef:
+                      name: gamelog-secrets
+                      key: POSTGRES_PORT
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: gamelog-secrets
+                      key: GAMELOG_CLEANER_PASSWORD
+              volumeMounts:
+                - name: sql
+                  mountPath: /sql
+                  readOnly: true
+          volumes:
+            - name: sql
+              configMap:
+                name: gamelog-sql

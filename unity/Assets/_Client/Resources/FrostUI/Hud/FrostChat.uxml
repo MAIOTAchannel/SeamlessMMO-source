@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="chat" class="frost-chat" picking-mode="Ignore">
+        <ui:VisualElement name="header" class="frost-chat__header frost-hud-text">
+            <ui:VisualElement name="tabs" class="frost-chat__tabs">
+                <ui:Label name="tab-say" class="frost-chat__tab" />
+                <ui:Label name="tab-party" class="frost-chat__tab" />
+                <ui:Label name="tab-global" class="frost-chat__tab" />
+            </ui:VisualElement>
+            <ui:VisualElement class="frost-chat__meta">
+                <ui:Label name="zone-name" class="frost-chat__zone" />
+                <ui:Label name="filter" class="frost-chat__filter" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="lines" class="frost-chat__lines frost-hud-text" picking-mode="Ignore" />
+        <ui:VisualElement name="compose" class="frost-chat__compose frost-glass frost-hidden">
+            <ui:VisualElement class="frost-chat__compose-row">
+                <ui:Label name="compose-channel" class="frost-chat__compose-channel" />
+                <ui:Label name="compose-text" class="frost-chat__compose-text" />
+            </ui:VisualElement>
+            <ui:Label name="compose-hint" class="frost-chat__compose-hint frost-hint" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

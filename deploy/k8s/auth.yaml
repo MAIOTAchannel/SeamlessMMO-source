@@ -1,0 +1,159 @@
+# AuthServer の Deployment / Service / PVC。
+# クライアントはこの Service（gRPC-Web / TCP 7070）でログインし、受け取ったトークンを
+# Gateway に提示する。Gateway は同じ AUTH_TOKEN_SECRET（Secret: auth-secret）でトークンを
+# ステートレス検証するため、auth と gateway は必ず同じ Secret を参照すること。
+#
+# SQLite(auth.db) を永続化するため PVC を使う（k3s 既定の local-path プロビジョナ）。
+# 単一ライターのため replicas=1 / strategy=Recreate 固定。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: auth-data
+  labels:
+    app: seamless-auth
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+  labels:
+    app: seamless-auth
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate      # RWO PVC + SQLite 単一ライターのため新旧 Pod を同時に動かさない
+  selector:
+    matchLabels:
+      app: seamless-auth
+  template:
+    metadata:
+      labels:
+        app: seamless-auth
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull               # GHCR(private) 読取用。CI/CD 前提。
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: auth
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          image: ghcr.io/maiotachannel/seamless-auth:latest   # CD が SHA タグへ set image する
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: AUTH_DB_PATH
+              value: /data/auth.db
+            # Development 以外では、開発用の署名秘密と平文 HTTP 公開を起動時に拒否する
+            # （docs/system-gap-analysis.md 3.2）。
+            - name: AUTH_ENVIRONMENT
+              value: Production
+            # 外部からの TLS は Ingress(auth-ingress) が終端し、クラスタ内は平文で届く。
+            - name: AUTH_TLS_TERMINATED_BY_PROXY
+              value: "true"
+            - name: AUTH_TOKEN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secret
+                  key: AUTH_TOKEN_SECRET
+          ports:
+            - containerPort: 7070
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 7070
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          # readiness は SQLite へ実際に問い合わせる。DB を開けない Pod は Service から外す。
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 7070
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: auth-data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: auth-data
+          persistentVolumeClaim:
+            claimName: auth-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth
+  labels:
+    app: seamless-auth
+spec:
+  # 平文 7070 をそのまま外へ出さない（docs/system-gap-analysis.md 3.2）。
+  # 外部公開は下の Ingress が TLS 終端したうえで行い、Service はクラスタ内限定にする。
+  type: ClusterIP
+  selector:
+    app: seamless-auth
+  ports:
+    - name: grpc-web
+      port: 7070
+      targetPort: 7070
+      protocol: TCP
+---
+# クライアントの唯一の入口。TLS を終端し、平文 HTTP は HTTPS へ寄せる。
+#
+# 前提（一度だけ手動セットアップ）:
+#   1. Ingress コントローラ（k3s 同梱の Traefik、または ingress-nginx）が動いていること
+#   2. auth.mmo.lan を 192.168.0.71 へ名前解決できること（LAN DNS またはクライアントの hosts）
+#   3. LAN 用証明書から Secret を作る（証明書と秘密鍵はリポジトリへ追加しない）:
+#        kubectl create secret tls auth-tls --cert=fullchain.pem --key=privkey.pem -n default
+#   4. 証明書の期限監視は deploy/k8s/monitoring/uptime-kuma-monitors.json の
+#      HTTPS モニタ（証明書有効期限アラート）で行う
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: auth-ingress
+  labels:
+    app: seamless-auth
+  annotations:
+    # cert-manager を使う場合に有効化する。手動証明書なら削除してよい。
+    # 平文 HTTP を HTTPS へ寄せる（使っている Ingress コントローラ側の注釈だけが効く）。
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  tls:
+    - hosts:
+        - auth.mmo.lan
+      secretName: auth-tls
+  rules:
+    - host: auth.mmo.lan             # LAN 用 FQDN（PC の hosts で 192.168.0.71 へ解決）
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: auth
+                port:
+                  number: 7070

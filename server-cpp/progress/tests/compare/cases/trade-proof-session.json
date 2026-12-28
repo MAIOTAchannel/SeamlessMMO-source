@@ -1,0 +1,77 @@
+[
+  {
+    "name": "register session-A",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-proof",
+      "SessionId": "session-A"
+    },
+    "generated": {
+      "Response.Player.Stacks.0.StackId": "stack"
+    }
+  },
+  {
+    "name": "register session-A",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-proof",
+      "SessionId": "session-A"
+    },
+    "generated": {
+      "Response.Player.Stacks.0.StackId": "stack"
+    }
+  },
+  {
+    "name": "register session-B",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-proof",
+      "SessionId": "session-B"
+    },
+    "generated": {
+      "Response.Player.Stacks.0.StackId": "stack"
+    }
+  },
+  {
+    "name": "register session-A",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "trade-proof",
+      "SessionId": "session-A"
+    }
+  },
+  {
+    "name": "validate generated epoch lifetime",
+    "sql": "DO $$ BEGIN IF NOT EXISTS (SELECT FROM trade_proof.command_epoch WHERE expires_at BETWEEN clock_timestamp()+interval '23 hours 55 minutes' AND clock_timestamp()+interval '24 hours') THEN RAISE EXCEPTION 'wrong epoch lifetime'; END IF; END $$"
+  },
+  {
+    "name": "bind epoch expiry",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,epoch),'expires',expires_at)::text FROM trade_proof.command_epoch ORDER BY user_id,epoch",
+    "generated": {
+      "expires": "command-epoch-expiry"
+    }
+  },
+  {
+    "name": "bind session registration time",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,session_id),'created',created_at)::text FROM trade_proof.session_registration ORDER BY user_id,session_id",
+    "generated": {
+      "created": "session-registration-time"
+    }
+  }
+]

@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="shop-overlay" class="frost-overlay">
+        <ui:VisualElement name="overlay-panel" class="frost-overlay__panel frost-glass">
+            <ui:VisualElement class="frost-overlay__head">
+                <ui:Label name="overlay-title" class="frost-page__title" />
+                <ui:Label name="overlay-gold" class="frost-menu__gold" />
+            </ui:VisualElement>
+            <ui:Label name="overlay-sub" class="frost-page__sub" />
+            <ui:ScrollView name="overlay-scroll" class="frost-overlay__scroll">
+                <ui:VisualElement name="overlay-list" class="frost-overlay__list" />
+            </ui:ScrollView>
+            <ui:VisualElement class="frost-overlay__footer">
+                <ui:VisualElement name="close-action" class="frost-page__action">
+                    <ui:Label class="frost-key frost-key--small" text="Esc" picking-mode="Ignore" />
+                    <ui:Label class="frost-page__action-label" text="閉じる" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

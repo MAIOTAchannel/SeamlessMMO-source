@@ -1,0 +1,879 @@
+[
+  {
+    "name": "registration and placement",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('user',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('user','auth-v3:11111111-2222-3333-4444-555555555555',1,'2026-01-01Z','11111111-2222-3333-4444-555555555555');\nINSERT INTO trade_proof.player_zone_placement(user_id,placement_id,session_epoch,zone_id,zone_name,state) VALUES ('user','11111111-2222-3333-4444-555555555555',1,'11111111-2222-3333-4444-555555555555','zone-name','Active');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('user',1,'11111111-2222-3333-4444-555555555555',2,'11111111-2222-3333-4444-555555555555','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_progress_consumer_epoch VALUES ('user',2,'2026-01-01Z');"
+  },
+  {
+    "name": "player fixture",
+    "sql": "INSERT INTO trade_proof.wallet VALUES('user',100); INSERT INTO trade_proof.player_status(user_id) VALUES('user'); INSERT INTO trade_proof.player_quest_summary(user_id) VALUES('user'); INSERT INTO trade_proof.player_skill_loadout(user_id,slot_no) SELECT 'user',n FROM generate_series(0,5) n; INSERT INTO trade_proof.player_learned_skill(user_id,skill_id) SELECT 'user',s FROM unnest(ARRAY['skill_power_strike','skill_guard','skill_heal']) s;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "name": "create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "user",
+      "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+      "AuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentOrdinaryConsumerExpected": {
+        "SessionEpoch": 1,
+        "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+        "ConsumerEpoch": 2,
+        "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+        "GatewayInstanceId": "gateway",
+        "RoutingOwnerFencingToken": 3
+      },
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      }
+    },
+    "capture": {
+      "initial": "Claim"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/lease",
+    "name": "events lease",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "SavedEventBytes": "WlBFVgEAAAACAQAAACRhYmNkZWYwMS0wMTAyLTAzMDQtMDUwNi0xMjM0NTY3ODkwYWIAAAAEdXNlcgAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAANdW5rbm93bi1lbmVteQ=="
+    },
+    "capture": {
+      "eventsLease": "Lease",
+      "verifiedOutcome": "Outcome"
+    },
+    "generated": {
+      "Lease.Authority": "events-auth"
+    }
+  },
+  {
+    "name": "require events lease result",
+    "sql": "SELECT 1/(${verifiedOutcome}='LeaseIssued')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/submit",
+    "name": "changed transport",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 2,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "SavedEventBytes": "WlBFVgEAAAACAQAAACRhYmNkZWYwMS0wMTAyLTAzMDQtMDUwNi0xMjM0NTY3ODkwYWIAAAAEdXNlcgAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAANdW5rbm93bi1lbmVteQ==",
+      "Lease": "${eventsLease}"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/submit",
+    "name": "events consume",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "SavedEventBytes": "WlBFVgEAAAACAQAAACRhYmNkZWYwMS0wMTAyLTAzMDQtMDUwNi0xMjM0NTY3ODkwYWIAAAAEdXNlcgAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAANdW5rbm93bi1lbmVteQ==",
+      "Lease": "${eventsLease}"
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require events consume result",
+    "sql": "SELECT 1/(${verifiedOutcome}='UnknownEnemy')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/submit",
+    "name": "repeat submit",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "SavedEventBytes": "WlBFVgEAAAACAQAAACRhYmNkZWYwMS0wMTAyLTAzMDQtMDUwNi0xMjM0NTY3ODkwYWIAAAAEdXNlcgAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAANdW5rbm93bi1lbmVteQ==",
+      "Lease": "${eventsLease}"
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require repeat submit result",
+    "sql": "SELECT 1/(${verifiedOutcome}='UnknownEnemy')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/lease",
+    "name": "gather lease",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      }
+    },
+    "capture": {
+      "gatherLease": "Lease",
+      "verifiedOutcome": "Outcome",
+      "issuedUserId": "Lease.UserId",
+      "issuedRecoveryId": "Lease.RecoveryId",
+      "issuedOriginalAuthoritySha256": "Lease.OriginalAuthoritySha256",
+      "issuedClaimVersion": "Lease.ClaimVersion",
+      "issuedSidecarGeneration": "Lease.SidecarGeneration",
+      "issuedSidecarSha256": "Lease.SidecarSha256",
+      "issuedPermitId": "Lease.PermitId",
+      "issuedCommandEpoch": "Lease.CommandEpoch",
+      "issuedSequence": "Lease.Sequence",
+      "issuedCommandInputHash": "Lease.CommandInputHash",
+      "issuedFrozenRequestByteCount": "Lease.FrozenRequestByteCount",
+      "issuedCurrentTransport": "Lease.CurrentTransport",
+      "issuedAuthority": "Lease.Authority"
+    },
+    "generated": {
+      "Lease.Authority": "gather-auth"
+    }
+  },
+  {
+    "name": "require gather lease result",
+    "sql": "SELECT 1/(${verifiedOutcome}='LeaseIssued')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "name": "substituted hash on signed gather permit",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "Lease": {
+        "UserId": "${issuedUserId}",
+        "RecoveryId": "${issuedRecoveryId}",
+        "OriginalAuthoritySha256": "${issuedOriginalAuthoritySha256}",
+        "ClaimVersion": "${issuedClaimVersion}",
+        "SidecarGeneration": "${issuedSidecarGeneration}",
+        "SidecarSha256": "${issuedSidecarSha256}",
+        "PermitId": "${issuedPermitId}",
+        "CommandEpoch": "${issuedCommandEpoch}",
+        "Sequence": "${issuedSequence}",
+        "CommandInputHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "FrozenRequestByteCount": "${issuedFrozenRequestByteCount}",
+        "CurrentTransport": "${issuedCurrentTransport}",
+        "Authority": "${issuedAuthority}"
+      }
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "reject signed permit with changed hash",
+    "sql": "SELECT 1/(${verifiedOutcome}='InvalidLease')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "name": "changed transport",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 2,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "Lease": "${gatherLease}"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "name": "gather consume",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "Lease": "${gatherLease}"
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require gather consume result",
+    "sql": "SELECT 1/(${verifiedOutcome}='NotRecorded')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "name": "repeat query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "Lease": "${gatherLease}"
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require repeat query result",
+    "sql": "SELECT 1/(${verifiedOutcome}='NotRecorded')::int;"
+  },
+  {
+    "name": "seed retained gather disposition",
+    "sql": "INSERT INTO trade_proof.command_epoch(user_id,epoch,expires_at) VALUES('user',3,'2099-01-01Z'); INSERT INTO trade_proof.normal_command_result VALUES('user',3,1,repeat('A',64),'Gather','StaleRevision','{\"Outcome\": \"StaleRevision\", \"Recorded\": true, \"ProgressRevision\": 0, \"CommandEpoch\": 3, \"NextSequence\": 2, \"ChangedDomains\": [], \"Player\": null, \"Message\": \"\"}'::jsonb,'2026-01-01Z');"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "name": "recorded gather disposition",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "Lease": "${gatherLease}"
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require recorded gather disposition result",
+    "sql": "SELECT 1/(${verifiedOutcome}='Recorded')::int;"
+  },
+  {
+    "name": "conflicting saved hash",
+    "sql": "UPDATE trade_proof.normal_command_result SET input_hash=repeat('B',64) WHERE user_id='user' AND epoch=3 AND sequence=1;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "name": "gather idempotency conflict",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "Lease": "${gatherLease}"
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require gather idempotency conflict result",
+    "sql": "SELECT 1/(${verifiedOutcome}='IdempotencyConflict')::int;"
+  },
+  {
+    "name": "gather queries have no side effects",
+    "sql": "SELECT 1/(count(*)=1 AND min(input_hash)=repeat('B',64) AND min(outcome)='StaleRevision')::int FROM trade_proof.normal_command_result;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/lease",
+    "name": "sequence outside window",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      },
+      "SavedEventBytes": "WlBFVgEAAAACAQAAACRhYmNkZWYwMS0wMTAyLTAzMDQtMDUwNi0xMjM0NTY3ODkwYWIAAAAEdXNlcgAAAAAAAAABAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAACAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAANdW5rbm93bi1lbmVteQ=="
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/checkpoint",
+    "name": "checkpoint",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "OldAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      }
+    },
+    "capture": {
+      "next": "Claim",
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require checkpoint result",
+    "sql": "SELECT 1/(${verifiedOutcome}='Ok')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/checkpoint",
+    "name": "checkpoint replay",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "OldAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      }
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require checkpoint replay result",
+    "sql": "SELECT 1/(${verifiedOutcome}='Ok')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/lease",
+    "name": "stale claim",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAACAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAEAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "CurrentTransport": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationReference": "11111111-2222-3333-4444-555555555555",
+        "ZoneConnectionAttempt": 1,
+        "ZoneId": "11111111-2222-3333-4444-555555555555",
+        "ZoneName": "zone-name",
+        "ZoneGeneration": 2,
+        "GatewayHostGeneration": 1,
+        "RecoveryLeaseHolderId": "11111111222233334444555555555555",
+        "RecoveryLeaseRequestId": "abcdef010102030405061234567890ab",
+        "RecoveryLeaseZoneId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseRuntimeGeneration": 1,
+        "RecoveryLeaseUserId": "user",
+        "RecoveryLeaseSessionEpoch": 1,
+        "RecoveryLeasePlacementId": "11111111-2222-3333-4444-555555555555",
+        "RecoveryLeaseMode": "Recovery",
+        "RecoveryLeaseFencingToken": 7,
+        "RecoveryLeaseExpiresUnixMilliseconds": 4102444800000,
+        "CurrentPeerValidated": true,
+        "CurrentZoneRegistrationValidated": true,
+        "CurrentRecoveryLeaseValidated": true
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/takeover",
+    "name": "newer owner",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "user",
+      "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+      "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+      "OldAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 5,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      }
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require newer owner result",
+    "sql": "SELECT 1/(${verifiedOutcome}='Ok')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/takeover",
+    "name": "repeat owner",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "user",
+      "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+      "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+      "OldAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 5,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      }
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require repeat owner result",
+    "sql": "SELECT 1/(${verifiedOutcome}='Ok')::int;"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/takeover",
+    "name": "older owner",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "user",
+      "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+      "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+      "OldAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewAuthorityRecord": "AAAAAQAAAAAAAAADAQUDAwQAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAgAAAAAAAAAJAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUCAAAAAAAAAAIAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsBERERESIiMzNERFVVVVVVVQAAAAABAAAAAgAAAAdzZXNzaW9uAAAABHVzZXIRERERIiIzM0REVVVVVVVVAAAAAAAAAAEAAAAAAAAAAhEREREiIjMzRERVVVVVVVUAAAAHZ2F0ZXdheQAAAAAAAAADERERESIiMzNERFVVVVVVVQAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAJem9uZS1uYW1lAAAAAAAAAAERERERIiIzM0REVVVVVVVVAQARERERIiIzM0REVVVVVVVVAAAAAAAAAAMAAAAAAAAAAQGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAAAgAA",
+      "NewRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      }
+    },
+    "capture": {
+      "verifiedOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "require older owner result",
+    "sql": "SELECT 1/(${verifiedOutcome}='OwnerNotNewer')::int;"
+  },
+  {
+    "name": "map claim clocks",
+    "sql": "SELECT json_build_object('key',user_id,'created',created_at,'updated',updated_at,'within',created_at BETWEEN now()-interval '10 minutes' AND updated_at AND updated_at<=now()) FROM trade_proof.player_lifecycle_recovery_claim ORDER BY user_id",
+    "generated": {
+      "created": "claim-created",
+      "updated": "claim-updated"
+    }
+  },
+  {
+    "name": "single retained event",
+    "sql": "SELECT 1/(count(*)=1)::int FROM trade_proof.reward_event_result WHERE outcome='UnknownEnemy';"
+  },
+  {
+    "name": "map retained event time",
+    "sql": "SELECT json_build_object('key',event_id,'created',created_at,'within',created_at BETWEEN now()-interval '10 minutes' AND now()) FROM trade_proof.reward_event_result ORDER BY event_id",
+    "generated": {
+      "created": "event-created"
+    }
+  },
+  {
+    "name": "retain original gather result creation time",
+    "sql": "SELECT json_build_object('key',user_id,'created',created_at,'same',created_at='2026-01-01Z'::timestamptz) FROM trade_proof.normal_command_result ORDER BY user_id;",
+    "generated": {
+      "created": "normal-created"
+    }
+  }
+]

@@ -1,0 +1,106 @@
+# ProgressServer の canonical store。ProgressSchemaMigration / ProgressServer は PostgreSQL 16 を要求する
+# （major が違うと PostgreSqlVersionMismatch で停止する）ので image の major を上げない。
+# パスワードは operator が作る progress-postgres-secret（POSTGRES_PASSWORD）から受け、
+# progress-secret の PROGRESS_POSTGRES_CONNECTION_STRING には同じ値を埋めて渡す（secrets.example.yaml 7 節）。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: progress-postgres-data
+  labels:
+    app: seamless-progress-postgres
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 4Gi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: progress-postgres
+  labels:
+    app: seamless-progress-postgres
+spec:
+  serviceName: progress-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: seamless-progress-postgres
+  template:
+    metadata:
+      labels:
+        app: seamless-progress-postgres
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
+          image: postgres:16-alpine
+          # 150 leaves room above the Progress pool of 64 for reserved slots, probes and backups.
+          args: ["-c", "max_connections=150"]
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: POSTGRES_DB
+              value: progress
+            - name: POSTGRES_USER
+              value: progress
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: progress-postgres-secret
+                  key: POSTGRES_PASSWORD
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports:
+            - name: postgres
+              containerPort: 5432
+              protocol: TCP
+          # SD カードの I/O が詰まると exec プローブは既定の 1 秒で返らない（2026-10-21）。
+          # 再起動はデータ消失や再同期を招くので、liveness は 5 秒 × 6 回（約1分）まで待つ。
+          livenessProbe:
+            exec:
+              command: ["pg_isready", "-U", "progress", "-d", "progress"]
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "progress", "-d", "progress"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: progress-postgres-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: progress-postgres
+  labels:
+    app: seamless-progress-postgres
+spec:
+  type: ClusterIP
+  selector:
+    app: seamless-progress-postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+      protocol: TCP

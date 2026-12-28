@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# remote Gateway / Progress の本番構成を Kustomize base としても読めるようにする。
+resources:
+  - event-network-capacity.yaml
+  - redis.yaml
+  - postgres.yaml
+  - gateway.yaml
+  - progress.yaml
+  - auth.yaml
+  - zonemanager.yaml
+  - networkpolicies.yaml
+  - postgres-backup-cronjob.yaml
+configMapGenerator:
+  # This is the canonical Gateway catalog artifact. Render this base with
+  # `kubectl kustomize deploy/k8s --load-restrictor LoadRestrictionsNone`.
+  - name: skill-catalog
+    files:
+      - skills.json=../../backend/gateway/GatewayServer/skills.json
+generatorOptions:
+  disableNameSuffixHash: true

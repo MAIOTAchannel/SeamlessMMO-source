@@ -1,0 +1,123 @@
+{
+  "recorded_at": "2026-11-03T11:16:51.612039+00:00",
+  "scope": "Selected planning sources; hashes identify files, not live runtime, readiness, or historical approval. Some sources were inspected only in relevant sections.",
+  "files": [
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\AGENTS_20260909-1633.md",
+      "sha256": "844f3630e95b4ba87994ae15734a58e8831b76311813bc995e67f152669fce40"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\README.md",
+      "sha256": "45bab10bb556767a21d0d73dbeb62d28bfbb4b076da2f55205091fc9dfc620d8"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\backend\\AuditLog.Server\\AuditQueryApi.cs",
+      "sha256": "852ef4e36997b7ccefbbaaae7d6050a8f3f21ee9570a6c0e2739c3842579eec1"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\backend\\AuditLog.Server\\PostgresAuditReader.cs",
+      "sha256": "aefd97934874bdb2b51702e1fe42f4bfedf745841510627684380a1f1a5c6f9a"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\backend\\AuditLog.Server\\Program.cs",
+      "sha256": "688c79664a17dd89af17447e192eb2a7a0d5416de5c8678ea12e215e5e3ddc1f"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\backend\\GatewayServer\\QuestCatalog.cs",
+      "sha256": "ef8e5231db945983801f0f5f17244336e8c2d6e1641f8cf3669c0452a5093cd4"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\backend\\ProgressServer\\Program.cs",
+      "sha256": "1314815c287f6e0c00ca51f60e11e71deaaaa866356641251ff5676159844521"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\tools\\control-panel\\README.md",
+      "sha256": "b58613b66a8c43d0d63bedf17ea847ae17ff82d5075f8514a0619ae291d823d2"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\docs\\player-audit\\implementation-status.md",
+      "sha256": "df2999e2dd37077a3365c58dd36c60f74790faef62d94673826af3a41a722299"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\docs\\service-separation-plans_20261011\\01-admin-execution.md",
+      "sha256": "af565992dcb88b1acf7a94a29270e383753aca50417d556b954e585873c0ad3b"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\docs\\service-separation-plans_20261011\\19-analytics-audit-sanctions.md",
+      "sha256": "ac7864f8afcc52ce447ea6c4c37dc798360a960efc7c2ed6d435da60568ce08d"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\docs\\service-separation-plans_20261011\\21-catalog-activation.md",
+      "sha256": "fc58be9e6219ffc8782886a849df0467e836d87a1a998a1a372d84a2cc297fe7"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\docs\\service-separation-plans_20261011\\23-content-delivery.md",
+      "sha256": "a801344a2be43508c20446eee6adf3ed495756d18b97cf0182e4aa3de701a1d9"
+    },
+    {
+      "path": "P:\\Languages\\Python\\muse-factory\\AGENTS.md",
+      "sha256": "43a5f7dafe0aeb28e316fd28640f3c8615a19ca82a9409af599b8670c6eee61d"
+    },
+    {
+      "path": "P:\\Languages\\Python\\muse-factory\\docs\\WORK-CONTEXT.md",
+      "sha256": "2bb65856424bac96938bb577eb23d82bdbdd3acfdf5d1ee521b440da0a0c6da5"
+    },
+    {
+      "path": "P:\\Languages\\Python\\muse-factory\\outputs\\ai-factory\\factory\\capability_catalog.py",
+      "sha256": "b80f71c3465ad5a1a7d2c8a80665bc3cf0fdcc71b9e912fb2e800bb1d22f3229"
+    },
+    {
+      "path": "P:\\Languages\\Python\\muse-factory\\outputs\\ai-factory\\factory\\assessment_queue.py",
+      "sha256": "a911eeb16169f3655f1f6d0d69d8a430e48e778dba6ed5fa7b136eec476d5b65"
+    },
+    {
+      "path": "P:\\Languages\\Python\\muse-factory\\outputs\\ai-factory\\factory\\assessment_readiness.py",
+      "sha256": "a2090e670de8f28cac32d1ac79d9d2c4965ae53f06d8461307bb3ef0695a0190"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\docs\\cardinal-plan_20261103\\goal-objective.md",
+      "sha256": "c010ddd531e80ec1f7778a0e22913af000dde50f1b078e2ccd35cd72b4fe3ed8"
+    },
+    {
+      "path": "P:\\UnityProjects\\SeamlessMMO\\docs\\service-separation-plans_20261011\\11-account-deletion-revocation.md",
+      "sha256": "997fc1e99d59398f3c5c94fdf7966efd1d9f8b84bc509580ab4ca46d9358b826"
+    }
+  ],
+  "api_records": [
+    {
+      "alias": "routing-v2-core",
+      "record_id": "a7b2dd70-6fa1-4145-8edd-498920e2370b",
+      "revision": 1
+    },
+    {
+      "alias": "routing-v2-design",
+      "record_id": "b497c632-4fe5-4884-b407-dede045faaaa",
+      "revision": 1
+    },
+    {
+      "alias": "routing-v2-documents",
+      "record_id": "9336bece-cdb0-4f9e-85e0-30cfb0eea57f",
+      "revision": 1
+    },
+    {
+      "alias": "routing-v2-document-contract",
+      "record_id": "177419e4-e28a-4b7e-9c34-c7c306570112",
+      "revision": 1
+    },
+    {
+      "alias": "routing-v2-verification",
+      "record_id": "e0ced2d1-d356-41ba-b32e-e6f8f6dfee2a",
+      "revision": 1
+    },
+    {
+      "alias": "routing-v2-execution",
+      "record_id": "7ccbd3e3-7b46-454f-90bb-e8b331d4e1da",
+      "revision": 1
+    },
+    {
+      "alias": "routing-v2-review",
+      "record_id": "f1f07dac-e81e-455a-83a1-a9711bdc5780",
+      "revision": 1
+    }
+  ]
+}

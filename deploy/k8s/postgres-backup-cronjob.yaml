@@ -1,0 +1,113 @@
+# PostgreSQL（進行データの正本、progress-postgres）の定期バックアップ。
+#
+# backup-cronjob.yaml（Auth の SQLite）と同じ作り。違いは次のとおり。
+#   - pg_dump --format=custom で取り、pg_restore --list で中身を読めることを確かめてから世代を回す。
+#   - 接続パスワードは既存の Secret（progress-postgres-secret）を secretKeyRef で参照する。値は書かない。
+#   - バックアップ Pod から progress-postgres へは、networkpolicies.yaml の
+#     progress-postgres-progress-only に、このラベルの Pod だけを許可して届く。
+#   - 実行は 05:30（クラスタのタイムゾーン）。Auth のバックアップ（04:00）と重ねない。
+#     Pi の SD カードは I/O が細いため、重い処理を同じ時間に寄せない。
+#
+# 容量と世代: 保存先 PVC は 5Gi。1 世代は progress の現在のデータ量（数 MB 程度と見込む）。14 世代を保持し、
+# それより古いものは削除する。容量が 5Gi の 70% を超えたら世代数を減らすか PVC を広げること（運用側の確認項目）。
+#
+# 未確認: 実クラスタでの動作、復元の試験。手動起動（kubectl create job --from=cronjob/...）で確かめる。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: seamless-postgres-backups
+  labels:
+    app: seamless-postgres-backup
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: seamless-postgres-backup
+  labels:
+    app: seamless-postgres-backup
+spec:
+  schedule: "30 5 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: seamless-postgres-backup
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 70          # postgres:16-alpine の postgres ユーザー
+            runAsGroup: 70
+            fsGroup: 70            # 新規の PVC（既存データの所有権は変えない）
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: pg-backup
+              # サーバーと同じメジャー版の pg_dump / pg_restore を含む、固定タグのイメージ。
+              image: postgres:16-alpine
+              imagePullPolicy: IfNotPresent
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -eu
+                  stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+                  mkdir -p /backup/progress
+                  # 前回の失敗で残った一時ファイルを消す（保存先の容量を圧迫しないため）。
+                  rm -f /backup/progress/*.dump.tmp
+                  out="/backup/progress/progress-${stamp}.dump"
+
+                  # 途中で切れた書き出しを正式な名前にしないため、一時名で書いてから改名する。
+                  pg_dump --format=custom --no-owner \
+                    --host=progress-postgres --port=5432 --username=progress --dbname=progress \
+                    --file="${out}.tmp"
+
+                  # 中身を読めることを確かめる。読めなければ Job を失敗させる。
+                  pg_restore --list "${out}.tmp" >/dev/null
+                  mv "${out}.tmp" "${out}"
+
+                  # 14 世代より古いものを削除する。
+                  ls -1t /backup/progress/progress-*.dump | tail -n +15 | xargs -r rm -f
+
+                  echo "backup completed: ${stamp}"
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: progress-postgres-secret
+                      key: POSTGRES_PASSWORD
+              volumeMounts:
+                - name: backups
+                  mountPath: /backup
+                - name: tmp
+                  mountPath: /tmp
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 500m
+                  memory: 256Mi
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: seamless-postgres-backups
+            - name: tmp
+              emptyDir:
+                sizeLimit: 64Mi

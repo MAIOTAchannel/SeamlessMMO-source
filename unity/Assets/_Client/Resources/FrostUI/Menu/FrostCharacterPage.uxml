@@ -1,0 +1,41 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="character-page" class="frost-char">
+        <ui:VisualElement class="frost-char__head">
+            <ui:Label name="class-title" class="frost-char__class-title" />
+            <ui:Label name="level" class="frost-char__level" />
+        </ui:VisualElement>
+        <ui:VisualElement class="frost-char__exp-row">
+            <ui:Label name="exp-label" class="frost-note" text="EXP" />
+            <ui:Label name="exp-value" class="frost-note" />
+        </ui:VisualElement>
+        <ui:VisualElement name="exp-bar-host" />
+        <ui:VisualElement class="frost-char__stats">
+            <ui:VisualElement class="frost-char__stat">
+                <ui:Label class="frost-char__stat-label" text="最大HP" />
+                <ui:Label name="stat-hp" class="frost-char__stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="frost-char__stat">
+                <ui:Label class="frost-char__stat-label" text="最大MP" />
+                <ui:Label name="stat-mp" class="frost-char__stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="frost-char__stat">
+                <ui:Label class="frost-char__stat-label" text="攻撃力" />
+                <ui:Label name="stat-atk" class="frost-char__stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="frost-char__stat">
+                <ui:Label class="frost-char__stat-label" text="防御" />
+                <ui:Label name="stat-def" class="frost-char__stat-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label class="frost-char__section-title" text="職の切替" />
+        <ui:VisualElement name="class-selector" class="frost-char__class-row" />
+        <ui:Label class="frost-char__section-title" text="スキル枠（クリックで枠を選び、下のスキルで割当）" />
+        <ui:VisualElement name="loadout-row" class="frost-char__loadout" />
+        <ui:ScrollView name="detail-scroll" class="frost-char__scroll">
+            <ui:Label name="equip-heading" class="frost-char__section-title" text="装備候補" />
+            <ui:VisualElement name="equip-candidates" class="frost-char__candidate-list" />
+            <ui:Label class="frost-char__section-title" text="スキル一覧" />
+            <ui:VisualElement name="skill-list" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

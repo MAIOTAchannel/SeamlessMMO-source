@@ -1,0 +1,14 @@
+StarterTown enemy creature sound cues
+
+Slime cues: WaterImpact, from the Sonniss GDC 2026 bundle.
+Rabbit and boar attack cues: BodyPunchSequence, 344 Audio Cinematic Fight Vol. 1, Sonniss GDC 2026 bundle.
+Boar vocal cues: Large Herbivore Roar 01, 344 Audio Dinosaurs Vol. 2, Sonniss GDC 2026 bundle.
+Sonniss GDC Bundle License 2.0. See Assets/_Client/Audio/FreeSfx20260928/catalog.json and Documentation for the original recording provenance and license. These excerpts are for use within the game; do not redistribute the recordings as a sound library.
+
+Horn rabbit vocal cues: ZH2 - Guinea Pigs, by Luftrum.
+https://soundcloud.com/luftrum-1/sets/field-recordings-1
+https://www.luftrum.com/free-field-recordings/
+Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+Source license record: Assets/_Client/Audio/FreeSfx20260928/Luftrum/Remaining/CREDITS.txt and catalog.json.
+
+Changes: short excerpts, mono conversion, 24 kHz PCM16 conversion, DC removal, gain balancing, 10 ms fade-in and 50 ms fade-out. Playback pitch varies by creature. Exact source offsets, durations and output hashes are recorded in Assets/_Client/Art/EnemyCreatures/Audio/derivation.json.

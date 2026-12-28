@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+spec:
+  template:
+    spec:
+      # common HTTP drain budget is 30s, followed by SQLite handler cleanup.
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        # Keep the .NET image's numeric UID on the existing SQLite PVC.
+        runAsUser: 1654
+        runAsGroup: 1654
+        fsGroup: 1654
+      containers:
+        - name: auth
+          image: example.invalid/seamless-auth:replace-before-use

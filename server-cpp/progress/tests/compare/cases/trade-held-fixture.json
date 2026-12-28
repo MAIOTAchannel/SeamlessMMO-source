@@ -1,0 +1,36 @@
+[
+  {
+    "name": "commit lock holder after independent fixture",
+    "withLock": {
+      "sql": "UPDATE trade_proof.wallet SET balance=balance+1 WHERE user_id='trade-a'; SELECT 1 FROM trade_proof.player_root WHERE user_id='trade-a' FOR UPDATE",
+      "finish": "COMMIT",
+      "whileHeld": [
+        {
+          "blocked": {
+            "name": "trade-a GetPlayer 0",
+            "method": "POST",
+            "path": "/api/progress/command",
+            "headers": {
+              "X-Progress-Secret": "compare"
+            },
+            "body": {
+              "UserId": "trade-a",
+              "SessionEpoch": 1,
+              "Command": {
+                "Operation": "GetPlayer"
+              }
+            }
+          }
+        },
+        {
+          "name": "update peer while actor waits",
+          "sql": "UPDATE trade_proof.wallet SET balance=balance+1 WHERE user_id='trade-b'; SELECT 1/((balance=100)::int) FROM trade_proof.wallet WHERE user_id='trade-a'"
+        }
+      ]
+    }
+  },
+  {
+    "name": "verify both transactions committed and restore balances",
+    "sql": "SELECT 1/((count(*)=2 AND min(balance)=101 AND max(balance)=101)::int) FROM trade_proof.wallet WHERE user_id IN ('trade-a','trade-b'); UPDATE trade_proof.wallet SET balance=100 WHERE user_id IN ('trade-a','trade-b')"
+  }
+]

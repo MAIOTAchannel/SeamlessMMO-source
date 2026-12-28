@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreSources>$(NuGetPackageRoot)</RestoreSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Seamless.LiteNetLib.Bounded" Version="2.1.4-bounded-event-network.3" />
+    <PackageReference Include="Google.Protobuf" Version="3.31.0" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.70.0" />
+    <PackageReference Include="Grpc.Net.Client.Web" Version="2.70.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.70.0" PrivateAssets="all" />
+    <PackageReference Include="xunit.assert" Version="2.9.3" />
+    <Using Include="Xunit" />
+    <Protobuf Include="../../../backend/Protos/Auth/auth.proto" GrpcServices="Client" />
+    <Compile Include="../../../backend/gateway/E2ETests/TestGameClient.cs" Link="TestGameClient.cs" />
+    <Compile Include="../../../backend/gateway/E2ETests/TestTimeouts.cs" Link="TestTimeouts.cs" />
+    <Compile Include="../../../backend/gateway/GatewayServer/GatewayControlPackets.cs" Link="GatewayControlPackets.cs" />
+    <Compile Include="../../../backend/gateway/GatewayServer/NetChannels.cs" Link="NetChannels.cs" />
+    <Compile Include="../../../backend/gateway/GatewayServer/TradeProofPackets.cs" Link="TradeProofPackets.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Admin/AdminContracts.cs" Link="AdminContracts.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Admin/AdminPackets.cs" Link="AdminPackets.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Packets/EntityPackets.cs" Link="EntityPackets.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/LifecycleRecoveryWireProtocol.cs" Link="LifecycleRecoveryWireProtocol.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/ZoneCoordinateFrame.cs" Link="ZoneCoordinateFrame.cs" />
+  </ItemGroup>
+</Project>

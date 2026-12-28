@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: event-network-capacity
+data:
+  # Deployment declarations, not application defaults. Re-size A with the Zone placement capacity
+  # and Z whenever the maximum concurrently registered Fleet instances changes.
+  ZONE_OUTBOX_MAX_ACTIVE_PLACEMENTS: "512"
+  # Zone-only current authenticated Gateway transports; include reconnect overlap.
+  # 8 covers 2-4 Gateway replicas while each old transport overlaps its replacement (2 x replicas).
+  ZONE_OUTBOX_MAX_CURRENT_GATEWAY_PEERS: "8"
+  # Pi runs up to four ZoneServers against one Gateway (matches the value tuned on the live cluster).
+  GATEWAY_MAX_REGISTERED_ZONES: "4"

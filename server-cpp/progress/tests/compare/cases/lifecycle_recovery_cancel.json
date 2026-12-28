@@ -1,0 +1,155 @@
+[
+  {
+    "name": "registration and placement",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('user',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('user','auth-v3:11111111-2222-3333-4444-555555555555',1,'2026-01-01Z','11111111-2222-3333-4444-555555555555');\nINSERT INTO trade_proof.player_zone_placement(user_id,placement_id,session_epoch,zone_id,zone_name,state) VALUES ('user','11111111-2222-3333-4444-555555555555',1,'11111111-2222-3333-4444-555555555555','zone-name','Prepared');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('user',1,'11111111-2222-3333-4444-555555555555',2,'11111111-2222-3333-4444-555555555555','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_progress_consumer_epoch VALUES ('user',2,'2026-01-01Z');"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "name": "create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "user",
+      "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+      "AuthorityRecord": "AAAAAQAAAAAAAAABAQcBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAAAA",
+      "CurrentOrdinaryConsumerExpected": {
+        "SessionEpoch": 1,
+        "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+        "ConsumerEpoch": 2,
+        "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+        "GatewayInstanceId": "gateway",
+        "RoutingOwnerFencingToken": 3
+      },
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      }
+    },
+    "capture": {
+      "initial": "Claim"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/inspect",
+    "name": "inspect before",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAABAQcBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAAAA"
+    }
+  },
+  {
+    "name": "inject write failure",
+    "sql": "CREATE FUNCTION public.lifecycle_fail() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN UPDATE trade_proof.progress_cutover_operation SET phase='Frozen' WHERE id=1; RETURN NEW; END $$; CREATE TRIGGER lifecycle_fail BEFORE UPDATE ON trade_proof.player_zone_placement FOR EACH ROW EXECUTE FUNCTION public.lifecycle_fail();"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/prepared-cancel",
+    "name": "failed cancel",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAABAQcBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAAAA"
+    }
+  },
+  {
+    "name": "assert rollback and release injection",
+    "sql": "SELECT 1/(count(*)=1 AND min(state)='Prepared' AND max(final_event_sequence) IS NULL)::int FROM trade_proof.player_zone_placement; DROP TRIGGER lifecycle_fail ON trade_proof.player_zone_placement; DROP FUNCTION public.lifecycle_fail(); SELECT 1/(phase='Completed')::int FROM trade_proof.progress_cutover_operation WHERE id=1;"
+  },
+  {
+    "switch": "cpp"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/prepared-cancel",
+    "name": "cancel",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAABAQcBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAAAA"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/prepared-cancel",
+    "name": "recorded replay",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAABAQcBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAAAA"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/inspect",
+    "name": "inspect after",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ExpectedClaim": "${initial}",
+      "CurrentRecoveryAuthority": {
+        "GatewayInstanceId": "gateway-new",
+        "RoutingOwnerFencingToken": 4,
+        "ZoneRegistrationValidated": true,
+        "RecoveryLeaseValidated": true,
+        "RedisOwnershipValidated": true
+      },
+      "CurrentAuthorityRecord": "AAAAAQAAAAAAAAABAQcBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAAAA"
+    }
+  },
+  {
+    "name": "validate persisted result",
+    "sql": "SELECT 1/(count(*)=1)::int FROM trade_proof.player_zone_placement WHERE user_id='user' AND placement_id='11111111-2222-3333-4444-555555555555' AND state='Closed' AND close_reason='PreparedCanceled'"
+  },
+  {
+    "name": "map claim clocks",
+    "sql": "SELECT json_build_object('key',user_id,'created',created_at,'updated',updated_at,'within',created_at BETWEEN now()-interval '10 minutes' AND updated_at AND updated_at<=now()) FROM trade_proof.player_lifecycle_recovery_claim ORDER BY user_id",
+    "generated": {
+      "created": "claim-created",
+      "updated": "claim-updated"
+    }
+  }
+]

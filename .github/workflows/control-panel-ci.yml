@@ -1,0 +1,121 @@
+name: control-panel-ci
+
+on:
+  pull_request:
+    paths:
+      - 'tools/control-panel/**'
+      - 'deploy/k8s-panel/Dockerfile'
+      - 'deploy/k8s-panel/Dockerfile.dockerignore'
+      - '.github/workflows/control-panel-ci.yml'
+  push:
+    branches: [develop]
+    paths:
+      - 'tools/control-panel/**'
+      - 'deploy/k8s-panel/Dockerfile'
+      - 'deploy/k8s-panel/Dockerfile.dockerignore'
+      - '.github/workflows/control-panel-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check syntax
+        run: node --check tools/control-panel/server.js
+      # 単体テストはすべて実行する。統合（*.integration.test.js / *.postgres.test.js）は外部サービスを使うため除外する。
+      # 新しい単体テストは規則で自動的に対象になる。
+      - name: Unit tests (all, excluding integration)
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path tools/control-panel -Recurse -File -Filter '*.test.js' |
+            Where-Object { $_.Name -notmatch '\.(integration|postgres)\.test\.js$' } |
+            ForEach-Object { $_.FullName } | Sort-Object
+          Write-Host "Unit test files: $($files.Count)"
+          node --test @files
+
+  build:
+    name: build & push (linux/arm64)
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/develop' && vars.AUTO_DEPLOY == 'true')
+    runs-on: [self-hosted, windows-ci]
+    defaults:
+      run:
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put Docker CLI on PATH
+        run: |
+          $candidates = @(Join-Path $env:ProgramFiles 'Docker\Docker\resources\bin') +
+            @(Get-ChildItem -Path "$env:SystemDrive\Users\*\AppData\Local\Programs\DockerDesktop\resources\bin" -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          $bin = $candidates | Where-Object { Test-Path (Join-Path $_ 'docker.exe') } | Select-Object -First 1
+          if (-not $bin) { Write-Error 'docker.exe was not found in any Docker Desktop install location.'; exit 1 }
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+          Write-Host "Docker CLI: $bin"
+
+      - name: Use a runner-owned Docker CLI config
+        run: |
+          $bin = Split-Path (Get-Command docker -ErrorAction Stop).Source
+          $plugins = @((Join-Path (Split-Path $bin) 'cli-plugins'), (Join-Path (Split-Path (Split-Path (Split-Path $bin))) 'cli-plugins')) |
+            Where-Object { Test-Path (Join-Path $_ 'docker-buildx.exe') } | Select-Object -First 1
+          if (-not $plugins) { Write-Error "docker-buildx.exe was not found next to $bin."; exit 1 }
+          $config = Join-Path $env:RUNNER_TOOL_CACHE 'docker-config'
+          New-Item -ItemType Directory -Force -Path $config | Out-Null
+          $json = ConvertTo-Json -InputObject @{ cliPluginsExtraDirs = @($plugins) }
+          [IO.File]::WriteAllText((Join-Path $config 'config.json'), $json, (New-Object Text.UTF8Encoding $false))
+          Add-Content -Path $env:GITHUB_ENV -Value "DOCKER_CONFIG=$config"
+          Write-Host "Docker CLI plugins: $plugins"
+
+      - uses: docker/setup-qemu-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Ensure persistent buildx builder
+        run: |
+          $names = @(docker buildx ls --format '{{.Name}}')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($names -contains 'seamless-ci') {
+            $driver = @(docker buildx inspect seamless-ci | Select-String '^Driver:\s+(\S+)' | ForEach-Object { $_.Matches[0].Groups[1].Value })
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($driver -notcontains 'docker-container') {
+              docker buildx rm seamless-ci
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              $names = @()
+            }
+          }
+          if ($names -notcontains 'seamless-ci') {
+            docker buildx create --name seamless-ci --driver docker-container
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          docker buildx inspect seamless-ci --bootstrap
+          exit $LASTEXITCODE
+
+      - name: Build & push (linux/arm64)
+        run: |
+          docker buildx build `
+            --builder seamless-ci `
+            --platform linux/arm64 `
+            --file deploy/k8s-panel/Dockerfile `
+            --tag "ghcr.io/maiotachannel/seamless-control-panel:${{ github.sha }}" `
+            --tag "ghcr.io/maiotachannel/seamless-control-panel:latest" `
+            --push .
+          exit $LASTEXITCODE

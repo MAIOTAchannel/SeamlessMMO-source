@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: control-panel
+  namespace: seamless-panel
+---
+# 設計書 §4.2 の表に一致させた最小権限 Role（default ネームスペース限定）。
+# Secret 読取、ConfigMap 書込、apply / delete 相当の権限は含めない。
+# 注: rollout restart のための deployments patch 権限は RBAC 上はイメージ変更も可能なため、
+#     イメージを変更しないことはパネルのコード側で守る。
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: control-panel-default-role
+  namespace: default
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    verbs: ["get", "patch"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: control-panel-default-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: control-panel
+    namespace: seamless-panel
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: control-panel-default-role

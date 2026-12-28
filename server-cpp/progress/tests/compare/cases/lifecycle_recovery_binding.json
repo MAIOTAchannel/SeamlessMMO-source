@@ -1,0 +1,143 @@
+[
+  {
+    "name": "quoted signed protocol",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": 2,
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "quoted zero padded generation",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "lc-completion",
+      "RecoveryId": "00000000-0000-4000-8000-000000000001",
+      "OriginalAuthorityKey": "original",
+      "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ConfirmedGeneration": "0002",
+      "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "valid duplicate, final value wins",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"ProtocolVersion\":1,\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "malformed earlier duplicate integer",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"ProtocolVersion\":true,\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "malformed earlier duplicate nested property",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":{},\"UserId\":\"\"}"
+  },
+  {
+    "name": "case insensitive repeated known key",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"ProtocolVersion\":null,\"protocolversion\":2}"
+  },
+  {
+    "name": "invalid base64 followed by valid base64",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"AuthorityRecord\":\"!\",\"AuthorityRecord\":\"\"}"
+  },
+  {
+    "name": "valid then null bytes",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"AuthorityRecord\":\"AA==\",\"AuthorityRecord\":null}"
+  },
+  {
+    "name": "invalid first owner boolean",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"CurrentRecoveryAuthority\":{\"RedisOwnershipValidated\":0},\"CurrentRecoveryAuthority\":{}}"
+  },
+  {
+    "name": "owner null then object",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"CurrentRecoveryAuthority\":null,\"CurrentRecoveryAuthority\":{\"GatewayInstanceId\":\"a\"}}"
+  },
+  {
+    "name": "quoted int overflow before legal duplicate",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"ProtocolVersion\":\"2147483648\",\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "int32 byte count overflow followed by legal value",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"Lease\":{\"FrozenRequestByteCount\":2147483648,\"FrozenRequestByteCount\":512}}"
+  },
+  {
+    "name": "reject unknown root property",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"unknown\":null}"
+  },
+  {
+    "name": "skip unknown nested property",
+    "method": "POST",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"Lease\":{\"unknown\":null}}"
+  }
+]

@@ -1,0 +1,88 @@
+# Prometheus Operator(kube-prometheus-stack) 用の ServiceMonitor 3種 + PodMonitor 1種。
+# 各アプリの /metrics を Prometheus に取り込む。
+#   - release: kube-prom ラベルが無いと stack の monitorSelector に拾われない。
+#   - CRD(servicemonitors / podmonitors.monitoring.coreos.com) は kube-prometheus-stack が導入済み。
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: seamless-auth
+  namespace: default
+  labels:
+    release: kube-prom
+spec:
+  selector:
+    matchLabels:
+      app: seamless-auth
+  endpoints:
+    - port: grpc-web        # Service auth の 7070。/metrics を HTTP/1.1 で公開。
+      path: /metrics
+      interval: 30s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: seamless-zonemanager
+  namespace: default
+  labels:
+    release: kube-prom
+spec:
+  selector:
+    matchLabels:
+      app: seamless-zonemanager
+  endpoints:
+    - port: grpc-web        # Service zonemanager の 7060。
+      path: /metrics
+      interval: 30s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: seamless-gateway
+  namespace: default
+  labels:
+    release: kube-prom
+spec:
+  selector:
+    matchLabels:
+      app: seamless-gateway
+  endpoints:
+    - port: metrics         # Service gateway-metrics の 9184。
+      path: /metrics
+      interval: 30s
+---
+# ZoneServer (Agones Fleet 管理下の GameServer Pod) の /metrics を取り込む PodMonitor。
+# GameServer は通常の k8s Service を持たないため、PodMonitor で直接 Pod IP:11000 をスクレイピングする。
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: seamless-zoneserver
+  namespace: default
+  labels:
+    release: kube-prom
+spec:
+  selector:
+    matchLabels:
+      app: seamless-zoneserver
+  podMetricsEndpoints:
+    - port: metrics         # containerPort 11000 (listenPort 10000 + 1000)
+      path: /metrics
+      interval: 15s         # ゾーンのシミュレーション tick は変動が速いため 15s で収集
+
+---
+# ProgressServer の /metrics(9185)。進行保存の失敗 progress_save_failures_total を取り込む。
+# Progress の Service は 7080(HTTPS) だけを公開するため、Pod のメトリクスポートを直接スクレイプする。
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: seamless-progress
+  namespace: default
+  labels:
+    release: kube-prom
+spec:
+  selector:
+    matchLabels:
+      app: seamless-progress
+  podMetricsEndpoints:
+    - port: metrics         # containerPort 9185。
+      path: /metrics
+      interval: 30s

@@ -1,0 +1,17 @@
+﻿<Solution>
+  <Project Path="Seamless.Client.csproj" />
+  <Project Path="SteamAudioUnity.csproj" />
+  <Project Path="Seamless.Editor.csproj" />
+  <Project Path="Seamless.Tests.EditMode.csproj" />
+  <Project Path="Seamless.Server.csproj" />
+  <Project Path="Seamless.OfflineDebug.Tests.EditMode.csproj" />
+  <Project Path="Seamless.Shared.csproj" />
+  <Project Path="com.unity.animations.springbone.csproj" />
+  <Project Path="Seamless.Tests.ZoneAudit.PlayMode.csproj" />
+  <Project Path="Seamless.Editor.Tests.csproj" />
+  <Project Path="Seamless.DebugClient.Tests.csproj" />
+  <Project Path="SteamAudioUnityEditor.csproj" />
+  <Project Path="Seamless.Tests.Visibility.PlayMode.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Seamless.Tests.EnemyRecording.PlayMode.csproj" />
+</Solution>

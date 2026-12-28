@@ -1,0 +1,54 @@
+[Unit]
+Description=SeamlessMMO gamelog PostgreSQL (dedicated instance, fixed-size volume)
+After=docker.service local-fs.target network-online.target
+Wants=network-online.target
+Requires=docker.service
+RequiresMountsFor=/var/lib/seamless-gamelog-pg
+
+# gamelog 専用の PostgreSQL 16（業務 DB の progress とは別のインスタンス）。
+# - データは固定サイズ 8G のループバックボリューム /var/lib/seamless-gamelog-pg に置き、ZoneServer と同じ HDD を
+#   食い尽くさない。未マウントなら起動しない（RequiresMountsFor）。
+# - 待ち受けは LAN（Pi の Fluent Bit・保持削除 CronJob・Grafana 用）と 127.0.0.1（i3 の Fluent Bit 用）の 15433。
+#   i3 の 5432 は別のサービスが使っている。
+# - synchronous_commit=off: HDD の fsync を ZoneServer の outbox と競わせない。ログなので、PostgreSQL が落ちた時に
+#   直近 1 秒弱（wal_writer_delay の 3 倍まで）のコミットを失うことは許容する（計画書 §6）。
+# - 接続の許可は pg_hba（/etc/seamless/gamelog-pg-hba.conf）。docker ネットワーク seamless-gamelog-pg の
+#   ゲートウェイ 10.203.54.1 は、ホストの 127.0.0.1:15433 経由の接続の送信元（docker-proxy）。
+# - スーパーユーザーのパスワードは /etc/seamless/gamelog-postgres.env（600、POSTGRES_PASSWORD）。初回の initdb だけで使う。
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+EnvironmentFile=/etc/seamless/gamelog-postgres.env
+ExecStartPre=-/usr/bin/docker rm -f seamless-gamelog-postgres
+ExecStart=/usr/bin/docker run --rm --name seamless-gamelog-postgres \
+  --network seamless-gamelog-pg \
+  --memory=512m --memory-swap=512m --shm-size=128m \
+  --log-opt max-size=10m --log-opt max-file=3 \
+  -p 192.168.0.50:15433:5432 \
+  -p 127.0.0.1:15433:5432 \
+  -e POSTGRES_PASSWORD \
+  -e PGDATA=/var/lib/postgresql/data/pgdata \
+  -v /var/lib/seamless-gamelog-pg:/var/lib/postgresql/data \
+  -v /etc/seamless/gamelog-pg-hba.conf:/etc/postgresql/pg_hba.conf:ro \
+  postgres:16-alpine \
+  -c hba_file=/etc/postgresql/pg_hba.conf \
+  -c listen_addresses=* \
+  -c password_encryption=scram-sha-256 \
+  -c synchronous_commit=off \
+  -c max_connections=30 \
+  -c shared_buffers=128MB \
+  -c effective_cache_size=256MB \
+  -c work_mem=4MB \
+  -c maintenance_work_mem=64MB \
+  -c max_wal_size=1GB \
+  -c checkpoint_timeout=15min \
+  -c log_connections=on
+# i3 の Fluent Bit の pgsql 出力は起動時に接続するだけなので、PostgreSQL を起動し直したら Fluent Bit も起動し直す
+# （Fluent Bit 側の ExecStartPre が PostgreSQL の受付開始を待つ）。動いていなければ何もしない。
+ExecStartPost=-/bin/systemctl --no-block try-restart seamless-fluent-bit.service
+ExecStop=/usr/bin/docker stop seamless-gamelog-postgres
+
+[Install]
+WantedBy=multi-user.target

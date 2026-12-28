@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../k8s-cpp
+images:
+  - name: example.invalid/seamless-auth
+    newName: ghcr.io/maiotachannel/seamless-cpp-auth
+    digest: sha256:7c3f8ecbb7c50bacd68e31e182732f7e25df14316abbc38513442d4836b2c0c8
+  - name: example.invalid/seamless-zonemanager
+    newName: ghcr.io/maiotachannel/seamless-cpp-zonemanager
+    digest: sha256:6522f97667c62aec116be9551ed79ceeb2346389a3d290b5599c5ca56e2345b4
+  - name: example.invalid/seamless-progress
+    newName: ghcr.io/maiotachannel/seamless-cpp-progress
+    digest: sha256:919040f252185728f96711ad036ca3b5d3621c1c3a06ee4a1bf12489fe3642a0
+  - name: example.invalid/seamless-gateway
+    newName: ghcr.io/maiotachannel/seamless-cpp-gateway
+    digest: sha256:d8398f3062aac1438f40cb6b3264d9b2e7645a5d3e9fdadb99eecf6faa6ea622
+patches:
+  - path: gateway.yaml
+  - path: zonemanager.yaml
+  - path: progress-rewards.yaml
+configMapGenerator:
+  - name: progress-reward-catalog
+    files:
+      - ../../backend/gateway/ProgressServer/reward-catalog.json
+    options:
+      immutable: true

@@ -1,0 +1,7 @@
+# 補助：プロセス初期起動出力をファイルへ残したい場合のみ /etc/systemd/system/seamless-zone@.service.d/log-target.conf に配置する。
+# 注意: ZoneServer 本体の Console.WriteLine / Debug.Log は -logFile <file> 指定時（ZONECTL_LOG_MODE=file）には
+# プロセス標準出力ではなく -logFile 先（~/seamless/logs/ZoneServer-<ゾーン名>.log）へ書き出される。
+# 監査ログ収集（Fluent Bit）は journald（ZONECTL_LOG_MODE=journal、既定）を前提とするため通常は本ファイル不要。
+[Service]
+StandardOutput=append:/home/maiota/seamless/logs/ZoneServer-%i.stdout
+StandardError=append:/home/maiota/seamless/logs/ZoneServer-%i.stdout

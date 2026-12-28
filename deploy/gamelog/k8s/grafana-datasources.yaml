@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: seamless-gamelog-datasources
+  namespace: monitoring
+  labels:
+    grafana_datasource: "1"
+data:
+  seamless-gamelog-datasources.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Seamless Gamelog (PostgreSQL)
+        uid: seamless-gamelog-pg
+        type: postgres
+        access: proxy
+        url: ${GAMELOG_PG_HOST}:${GAMELOG_PG_PORT}
+        user: gamelog_reader
+        secureJsonData:
+          password: ${GAMELOG_READER_PASSWORD}
+        jsonData:
+          database: gamelog
+          sslmode: disable
+          postgresVersion: 1600
+          maxOpenConns: 4
+          maxIdleConns: 2
+          connMaxLifetime: 300
+      - name: Seamless Loki
+        uid: seamless-loki
+        type: loki
+        access: proxy
+        url: http://${LOKI_HOST}:${LOKI_PORT}
+        basicAuth: true
+        basicAuthUser: ${LOKI_BASIC_USER}
+        secureJsonData:
+          basicAuthPassword: ${LOKI_BASIC_PASSWORD}
+        jsonData:
+          maxLines: 1000

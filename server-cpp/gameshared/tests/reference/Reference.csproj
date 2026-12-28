@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>annotations</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../../backend/Shared/ProgressionContracts.cs" Link="Canonical/ProgressionContracts.cs" />
+    <Compile Include="../../../../backend/Shared/LifecycleRecoveryContracts.cs" Link="Canonical/LifecycleRecoveryContracts.cs" />
+    <Compile Include="../../../../backend/Shared/NormalProgressCommandHash.cs" Link="Canonical/NormalProgressCommandHash.cs" />
+    <Compile Include="../../../../backend/Shared/ZonePlacementSwitchCanonical.cs" Link="Canonical/ZonePlacementSwitchCanonical.cs" />
+    <Compile Include="../../../../backend/Shared/ZoneProgressEventSavedBytesCodec.cs" Link="Canonical/ZoneProgressEventSavedBytesCodec.cs" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/Networking/ZoneCoordinateFrame.cs" Link="Canonical/ZoneCoordinateFrame.cs" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/Networking/LifecycleRecoveryWireProtocol.cs" Link="Canonical/LifecycleRecoveryWireProtocol.cs" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/Networking/ZoneTransferSkillHandoffProtocol.cs" Link="Canonical/ZoneTransferSkillHandoffProtocol.cs" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/Networking/ZoneTransferOrchestrationProtocol.cs" Link="Canonical/ZoneTransferOrchestrationProtocol.cs" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/StarterTownGameplayCatalog.cs" Link="Canonical/StarterTownGameplayCatalog.cs" />
+    <Compile Include="../../../../backend/gateway/GatewayServer/ItemCatalog.cs" Link="Canonical/ItemCatalog.cs" />
+    <Compile Include="../../../../backend/gateway/GatewayServer/SkillCatalog.cs" Link="Canonical/SkillCatalog.cs" />
+    <Compile Include="../../../../backend/gateway/GatewayServer/QuestCatalog.cs" Link="Canonical/QuestCatalog.cs" />
+    <Compile Include="../../../../backend/gateway/ProgressDomain/ProgressCatalogBundleFingerprint.cs" Link="Canonical/ProgressCatalogBundleFingerprint.cs" />
+    <Compile Include="../../../../third_party/Seamless.LiteNetLib.Bounded/LiteNetLib/**/*.cs" Exclude="../../../../third_party/Seamless.LiteNetLib.Bounded/LiteNetLib/obj/**/*.cs" Link="LiteNetLib/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/Networking/BoundedEventChannelPolicy.cs" Link="Canonical/BoundedEventChannelPolicy.cs" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/Admin/AdminContracts.cs" Link="Canonical/AdminContracts.cs" />
+    <Compile Include="../../../../unity/Assets/_Server/Scripts/Progress/ZoneProgressEvent.cs" Link="Canonical/ZoneProgressEvent.cs" />
+    <Compile Include="../../../../unity/Assets/_Server/Scripts/Progress/ZoneLifecycleAuthorityRecord.cs" Link="Canonical/ZoneLifecycleAuthorityRecord.cs" />
+    <Compile Include="../../../../unity/Assets/_Server/Scripts/Progress/ZoneLifecycleAuthoritySidecar.cs" Link="Canonical/ZoneLifecycleAuthoritySidecar.cs" />
+    <Compile Include="../../../../backend/gateway/ProgressServer/ProgressItemCatalog.cs" Link="Canonical/ProgressItemCatalog.cs" />
+    <Compile Include="../../../../backend/gateway/ProgressServer/RewardCatalog.cs" Link="Canonical/RewardCatalog.cs" />
+    <Compile Include="../../../../backend/gateway/ProgressServer/ProgressOptions.cs" Link="Canonical/ProgressOptions.cs" />
+    <Compile Include="../../../../backend/Shared/LifecycleRecoveryRequestLimits.cs" Link="Canonical/LifecycleRecoveryRequestLimits.cs" />
+    <Compile Include="../../../../backend/Shared/FriendContracts.cs" Link="Canonical/FriendContracts.cs" />
+    <Compile Include="../../../../backend/Shared/TradeContracts.cs" Link="Canonical/TradeContracts.cs" />
+    <Compile Include="../../../../unity/Assets/_Shared/Scripts/Combat/CombatFaction.cs" Link="Canonical/CombatFaction.cs" />
+    <Compile Include="../../../../unity/Assets/_Server/Scripts/Packets/GatewayControlPackets.cs" Link="Canonical/GatewayControlPackets.cs" Condition="'$(GatewayControlCopy)' != 'Backend'" />
+    <Compile Include="../../../../backend/gateway/GatewayServer/GatewayControlPackets.cs" Link="Canonical/GatewayControlPackets.cs" Condition="'$(GatewayControlCopy)' == 'Backend'" />
+  </ItemGroup>
+</Project>

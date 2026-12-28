@@ -1,0 +1,191 @@
+[
+  {
+    "name": "invalid first UserId",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":false,\"UserId\":\"me\",\"SessionId\":\"s\"}"
+  },
+  {
+    "name": "invalid last UserId",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"UserId\":false,\"SessionId\":\"s\"}"
+  },
+  {
+    "name": "escaped duplicate session",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Session\\u0049d\":{},\"SessionId\":\"s\"}"
+  },
+  {
+    "name": "case duplicate user last empty",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"userid\":\"\",\"SessionId\":\"s\"}"
+  },
+  {
+    "name": "unknown duplicate values",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"SessionId\":\"s\",\"Unknown\":{},\"Unknown\":3}"
+  },
+  {
+    "name": "invalid first epoch",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"SessionEpoch\":1,\"UserId\":\"me\",\"Command\":{\"Operation\":\"GetPlayer\"}}"
+  },
+  {
+    "name": "invalid first command",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":{\"Gold\":false},\"Command\":{\"Operation\":\"GetPlayer\"}}"
+  },
+  {
+    "name": "invalid earlier operation",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":{\"Operation\":5,\"Operation\":\"GetPlayer\"}}"
+  },
+  {
+    "name": "mixed case valid operation twice",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":{\"operation\":\"Unknown\",\"Operation\":\"GetPlayer\"}}"
+  },
+  {
+    "name": "duplicate invalid line array",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":{\"Lines\":[{\"Quantity\":false,\"Quantity\":1}],\"Lines\":[],\"Operation\":\"GetPlayer\"}}"
+  },
+  {
+    "name": "duplicate version outside int32",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":{\"ProtocolVersion\":2147483648,\"ProtocolVersion\":1,\"Operation\":\"GetPlayer\"}}"
+  },
+  {
+    "name": "duplicate command null then object",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":null,\"Command\":{\"Operation\":\"GetPlayer\"}}"
+  },
+  {
+    "name": "epoch string '+2'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\": \"me\", \"Command\": {\"Operation\": \"GetPlayer\"}, \"SessionEpoch\": \"+2\"}"
+  },
+  {
+    "name": "epoch string '+02'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\": \"me\", \"Command\": {\"Operation\": \"GetPlayer\"}, \"SessionEpoch\": \"+02\"}"
+  },
+  {
+    "name": "epoch string '-01'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\": \"me\", \"Command\": {\"Operation\": \"GetPlayer\"}, \"SessionEpoch\": \"-01\"}"
+  },
+  {
+    "name": "epoch string ' 2'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\": \"me\", \"Command\": {\"Operation\": \"GetPlayer\"}, \"SessionEpoch\": \" 2\"}"
+  },
+  {
+    "name": "epoch string '2.0'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\": \"me\", \"Command\": {\"Operation\": \"GetPlayer\"}, \"SessionEpoch\": \"2.0\"}"
+  },
+  {
+    "name": "epoch string '2e0'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\": \"me\", \"Command\": {\"Operation\": \"GetPlayer\"}, \"SessionEpoch\": \"2e0\"}"
+  },
+  {
+    "name": "epoch string '9223372036854775808'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\": \"me\", \"Command\": {\"Operation\": \"GetPlayer\"}, \"SessionEpoch\": \"9223372036854775808\"}"
+  },
+  {
+    "name": "repeated command starts with DTO defaults",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":{\"PeerUserId\":\"other\"},\"Command\":{\"Operation\":\"CreateTrade\",\"CommandEpoch\":1,\"Sequence\":1}}"
+  },
+  {
+    "name": "later valid lines replace earlier null element",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"UserId\":\"me\",\"Command\":{\"Operation\":\"UpdateOffer\",\"TradeId\":\"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\",\"CommandEpoch\":\"+02\",\"Sequence\":1,\"Lines\":[null],\"Lines\":[]}}"
+  }
+]

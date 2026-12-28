@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zonemanager
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    spec:
+      containers:
+        - name: zonemanager
+          env:
+            - name: ZONE_REGISTRY_STORE
+              value: redis
+            - name: ZONE_REGISTRY_REDIS_CONNECTION
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-realtime-secret
+                  key: REDIS_CONNECTION_STRING
+            # Gateway と同じ prefix を全 ZoneManager で共有する。
+            - name: ZONE_REGISTRY_PREFIX
+              value: seamless-multi-gateway

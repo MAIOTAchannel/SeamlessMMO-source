@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="confirm-overlay" class="frost-overlay">
+        <ui:VisualElement name="confirm-panel" class="frost-overlay__panel frost-overlay__panel--confirm frost-glass">
+            <ui:Label name="confirm-title" class="frost-page__title" />
+            <ui:Label name="confirm-body" class="frost-confirm__body" />
+            <ui:VisualElement name="confirm-actions" class="frost-confirm__actions" />
+            <ui:VisualElement name="confirm-footer" class="frost-overlay__footer">
+                <ui:Label name="confirm-hint" class="frost-note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

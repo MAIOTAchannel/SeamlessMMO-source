@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: control-panel
+  namespace: seamless-panel
+  labels:
+    app: seamless-control-panel
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: seamless-control-panel
+  template:
+    metadata:
+      labels:
+        app: seamless-control-panel
+    spec:
+      serviceAccountName: control-panel
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: control-panel
+          image: ghcr.io/maiotachannel/seamless-control-panel:latest
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: panel-config
+          env:
+            - name: HOME
+              value: "/tmp"
+            - name: CP_PORT
+              value: "8081"
+            - name: CP_HEALTH_PATH
+              value: "/healthz"
+            - name: CP_ZONEMANAGER_URL
+              value: "http://zonemanager.default.svc.cluster.local:7060"
+            - name: CP_I3_SSH_HOST
+              value: "192.168.0.50"
+            - name: CP_I3_SSH_PORT
+              value: "10000"
+            - name: CP_I3_SSH_USER
+              value: "maiota"
+            - name: CP_I3_SSH_KEY_PATH
+              value: "/etc/panel-ssh/id_ed25519"
+            - name: CP_I3_SSH_KNOWN_HOSTS_PATH
+              value: "/etc/panel-ssh/known_hosts"
+          volumeMounts:
+            - name: i3-ssh
+              mountPath: /etc/panel-ssh
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+      volumes:
+        - name: i3-ssh
+          secret:
+            secretName: panel-i3-ssh
+            defaultMode: 0440
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: control-panel
+  namespace: seamless-panel
+  labels:
+    app: seamless-control-panel
+spec:
+  type: ClusterIP
+  selector:
+    app: seamless-control-panel
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081

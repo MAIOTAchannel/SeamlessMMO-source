@@ -1,0 +1,108 @@
+# 前段リレー（Azure VM）経路の A3 適用 — traefik PROXY protocol と Auth 信頼プロキシ設定。
+#
+# workflow_dispatch 専用（自動実行しない）。Pi の self-hosted runner（ラベル: pi）上で kubectl を使い:
+#   1. k3s 同梱 traefik の websecure エントリポイントで PROXY protocol v2 を受け付ける
+#      （trustedIPs = VM の wg0 アドレス 10.99.0.1/32。それ以外の送信元は拒否される）
+#   2. Auth に AUTH_TRUSTED_PROXY_CIDRS を設定して再起動（D7。traefik 経由の X-Forwarded-For を採用）
+#
+# 注意: proxyProtocol を有効にすると、PROXY ヘッダーを付けない直接 443 接続（LAN 直・stage7 の
+# ルーター転送）は traefik に届かなくなる。リレー方式へ完全移行した後は問題ないが、
+# 切り戻すときは traefik_trusted_ips を空にして再実行しないか、手動で valuesContent から行を除く。
+#
+# 前提: Azure VM 側の install-edge-relay.sh 適用済み、Pi 側 wg-quick@wg0 で handshake 成立済み。
+# 実装方針: heredoc を使わない（YAML ブロックスカラーと干渉するため）。既存 traefik の
+# valuesContent は上書きせず、該当行が無いときだけ追記する。既に additionalArguments を
+# 持つ環境では自動追記せず明示的に失敗させる（重複キーでの設定喪失を防ぐ）。
+name: edge-relay-a3-apply
+
+on:
+  workflow_dispatch:
+    inputs:
+      trusted_proxy_cidrs:
+        description: "Auth が信頼するプロキシ CIDR（traefik Pod の属するクラスタ CIDR）"
+        default: "10.42.0.0/16"
+      traefik_trusted_ips:
+        description: "traefik が PROXY protocol を受け入れる送信元（VM の wg0 アドレス）。空なら traefik 変更をしない"
+        default: "10.99.0.1/32"
+
+concurrency:
+  group: edge-relay-a3-apply
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    name: apply proxyProtocol and auth trusted cidrs on Pi k3s
+    runs-on: [self-hosted, pi]
+    steps:
+      - name: patch traefik and auth
+        env:
+          TRUSTED_CIDRS: ${{ inputs.trusted_proxy_cidrs }}
+          TRAEFIK_TRUSTED: ${{ inputs.traefik_trusted_ips }}
+        run: |
+          set -euo pipefail
+          export KUBECONFIG=$HOME/.kube/config
+
+          if [ -n "${TRAEFIK_TRUSTED}" ]; then
+            WANTED="--entryPoints.websecure.proxyProtocol.trustedIPs=${TRAEFIK_TRUSTED}"
+            TMP=$(mktemp)
+            if kubectl -n kube-system get helmchartconfig traefik -o yaml > "$TMP" 2>/dev/null; then
+              if grep -qF "proxyProtocol.trustedIPs=${TRAEFIK_TRUSTED}" "$TMP"; then
+                echo "指定の trustedIPs は既に設定済みのためスキップする"
+              else
+                LINE=$(grep -n "^ *valuesContent:" "$TMP" | cut -d: -f1 | head -1)
+                if [ -n "$LINE" ]; then
+                  EXISTING=$(grep -n "proxyProtocol.trustedIPs=" "$TMP" | cut -d: -f1 | head -1)
+                  if [ -n "$EXISTING" ]; then
+                    # 既存の trustedIPs 行にカンマで連結する（同一フラグの重複は上書きになるため）
+                    sed -i "${EXISTING}s|\(proxyProtocol.trustedIPs=[^\"']*\)|\\1,${TRAEFIK_TRUSTED}|" "$TMP"
+                  elif grep -q "additionalArguments:" "$TMP"; then
+                    # additionalArguments の先頭項目の直後に1行追記する
+                    ARGSLINE=$(grep -n "additionalArguments:" "$TMP" | cut -d: -f1 | head -1)
+                    NEXT=$(sed -n "$((ARGSLINE+1))p" "$TMP")
+                    ITEM_INDENT=${NEXT%%[! ]*}
+                    sed -i "$((ARGSLINE+1))a\\${ITEM_INDENT}- ${WANTED}" "$TMP"
+                  else
+                    # valuesContent ブロックスカラー本文のインデントに合わせて2行追記する
+                    NEXTLINE=$(sed -n "$((LINE+1))p" "$TMP")
+                    INDENT=${NEXTLINE%%[! ]*}
+                    sed -i "${LINE}a\\${INDENT}additionalArguments:" "$TMP"
+                    COUNT=$(grep -c "^${INDENT}additionalArguments:" "$TMP" || true)
+                    sed -i "$((LINE+COUNT))a\\${INDENT}  - ${WANTED}" "$TMP"
+                  fi
+                else
+                  # valuesContent 未設定なら spec 配下に追加する（spec インデント2前提）
+                  SPECLINE=$(grep -n "^spec:" "$TMP" | cut -d: -f1 | head -1)
+                  sed -i "${SPECLINE}a\\    valuesContent: |" "$TMP"
+                  ADDLINE=$(grep -n "^ *valuesContent: |" "$TMP" | cut -d: -f1 | head -1)
+                  sed -i "${ADDLINE}a\\      additionalArguments:" "$TMP"
+                  sed -i "$((ADDLINE+1))a\\        - ${WANTED}" "$TMP"
+                fi
+                kubectl apply -f "$TMP"
+              fi
+            else
+              printf '%s\n' \
+                'apiVersion: helm.cattle.io/v1' \
+                'kind: HelmChartConfig' \
+                'metadata:' \
+                '  name: traefik' \
+                '  namespace: kube-system' \
+                'spec:' \
+                '  valuesContent: |' \
+                '    additionalArguments:' \
+                "      - ${WANTED}" > "$TMP"
+              kubectl apply -f "$TMP"
+            fi
+            rm -f "$TMP"
+            kubectl -n kube-system rollout restart deployment/traefik
+            kubectl -n kube-system rollout status deployment/traefik --timeout=180s
+          fi
+
+          # Auth に信頼プロキシ CIDR を設定して再起動（D7）。
+          # コンテナ名の違いに依存しない set env を使う（strategic merge patch は
+          # 名前不一致で新コンテナを作ろうとして invalid になるため）。
+          kubectl -n default set env deployment/auth "AUTH_TRUSTED_PROXY_CIDRS=${TRUSTED_CIDRS}"
+          kubectl -n default rollout status deployment/auth --timeout=180s
+
+          echo "== 設定確認 =="
+          kubectl -n default get deploy auth -o json | grep -c AUTH_TRUSTED_PROXY_CIDRS
+          kubectl -n kube-system get helmchartconfig traefik -o jsonpath='{.spec.valuesContent}' || true

@@ -1,0 +1,283 @@
+[
+  {
+    "name": "Place Cara in Dan's guild",
+    "sql": "INSERT INTO trade_proof.guild_member(user_id,guild_id,join_order) VALUES ('cara','fixture-guild',2);\nUPDATE trade_proof.guild_state SET next_join_order=3 WHERE guild_id='fixture-guild';"
+  },
+  {
+    "withLock": {
+      "sql": "SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('trade-user:cara',0));",
+      "blocked": [
+        {
+          "name": "Kick acquires the shared user lock first",
+          "method": "POST",
+          "path": "/api/guild/kick",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "dan",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000700",
+            "TargetUserId": "cara"
+          }
+        },
+        {
+          "name": "Leave waits for the same user lock",
+          "method": "POST",
+          "path": "/api/guild/leave",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "cara",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000701"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Kick and Leave retain one member and both results",
+    "sql": "DO $check$ BEGIN IF (\n(SELECT array_agg(user_id ORDER BY join_order) FROM trade_proof.guild_member WHERE guild_id='fixture-guild') = ARRAY['dan']::text[]\nAND (SELECT outcome FROM trade_proof.guild_command_result WHERE operation_id='00000000-0000-0000-0000-000000000700')='Changed'\nAND (SELECT outcome FROM trade_proof.guild_command_result WHERE operation_id='00000000-0000-0000-0000-000000000701')='InvalidState') IS NOT TRUE THEN RAISE EXCEPTION 'Social invariant failed'; END IF; END $check$;"
+  },
+  {
+    "name": "Same operation replays successful Kick",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000700",
+      "TargetUserId": "cara"
+    }
+  },
+  {
+    "name": "Last member disbands the guild",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000702"
+    }
+  },
+  {
+    "name": "Same operation replays disbanding Leave",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000702"
+    }
+  },
+  {
+    "name": "No membership after disband",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3
+    }
+  },
+  {
+    "name": "Seed two ready guilds and their masters",
+    "sql": "BEGIN;\nINSERT INTO trade_proof.guild_state(guild_id,state,name,master_user_id,revision,next_join_order)\nVALUES ('two-guild-a','Active','A','master-a',1,2),('two-guild-b','Active','B','master-b',1,2);\nINSERT INTO trade_proof.guild_member(user_id,guild_id,join_order)\nVALUES ('master-a','two-guild-a',1),('master-b','two-guild-b',1);\nCOMMIT;"
+  },
+  {
+    "name": "Accept one of two invitations",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000703",
+      "GuildId": "two-guild-a",
+      "FromUserId": "master-a",
+      "InviteRevision": 99
+    }
+  },
+  {
+    "name": "Second guild cannot replace an existing membership",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000704",
+      "GuildId": "two-guild-b",
+      "FromUserId": "master-b",
+      "InviteRevision": 99
+    }
+  },
+  {
+    "name": "Requester's guild snapshot contains ordered members",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3
+    }
+  },
+  {
+    "name": "Two invitations leave a single membership and one result for each input",
+    "sql": "DO $check$ BEGIN IF (\n(SELECT guild_id FROM trade_proof.guild_member WHERE user_id='bob')='two-guild-a'\nAND (SELECT outcome FROM trade_proof.guild_command_result WHERE operation_id='00000000-0000-0000-0000-000000000703')='Changed'\nAND (SELECT outcome FROM trade_proof.guild_command_result WHERE operation_id='00000000-0000-0000-0000-000000000704')='InvalidState') IS NOT TRUE THEN RAISE EXCEPTION 'Social invariant failed'; END IF; END $check$;"
+  },
+  {
+    "name": "Set incoming friend requests at the limit",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch)\nSELECT 'incoming-'||n,1 FROM generate_series(1,100) n;\nINSERT INTO trade_proof.friend_pair(user_low,user_high,state,requester_user_id,revision)\nSELECT 'dan','incoming-'||n,'Pending','incoming-'||n,1 FROM generate_series(1,100) n;"
+  },
+  {
+    "name": "Another sender cannot exceed recipient incoming capacity",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000705",
+      "Operation": "Request",
+      "TargetUserId": "dan",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "Incoming capacity refusal is recorded without adding a pair",
+    "sql": "DO $check$ BEGIN IF (\nNOT EXISTS (SELECT 1 FROM trade_proof.friend_pair WHERE user_low='cara' AND user_high='dan')\nAND (SELECT outcome FROM trade_proof.friend_command_result WHERE operation_id='00000000-0000-0000-0000-000000000705')='LimitExceeded') IS NOT TRUE THEN RAISE EXCEPTION 'Social invariant failed'; END IF; END $check$;"
+  },
+  {
+    "name": "Leave one friendship slot, with Alice's requests pending to Bob and Cara",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) SELECT 'capacity-'||n,1 FROM generate_series(1,99) n;\nINSERT INTO trade_proof.friend_pair(user_low,user_high,state,requester_user_id,revision)\nSELECT 'alice','capacity-'||n,'Friends','alice',1 FROM generate_series(1,99) n;\nINSERT INTO trade_proof.friend_pair(user_low,user_high,state,requester_user_id,revision)\nVALUES ('alice','bob','Pending','alice',1), ('alice','cara','Pending','alice',1);"
+  },
+  {
+    "withLock": {
+      "sql": "SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('trade-user:alice',0));",
+      "blocked": [
+        {
+          "name": "Bob gets the final slot",
+          "method": "POST",
+          "path": "/api/friends/command",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "bob",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000706",
+            "Operation": "Accept",
+            "TargetUserId": "alice",
+            "ExpectedPairRevision": 1
+          }
+        },
+        {
+          "name": "Cara cannot exceed the friendship limit",
+          "method": "POST",
+          "path": "/api/friends/command",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "cara",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000707",
+            "Operation": "Accept",
+            "TargetUserId": "alice",
+            "ExpectedPairRevision": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Concurrent accepts leave exactly 100 friends and two durable outcomes",
+    "sql": "DO $check$ BEGIN IF (\n(SELECT count(*) FROM trade_proof.friend_pair WHERE user_low='alice' AND state='Friends')=100\nAND (SELECT outcome FROM trade_proof.friend_command_result WHERE operation_id='00000000-0000-0000-0000-000000000706')='Changed'\nAND (SELECT outcome FROM trade_proof.friend_command_result WHERE operation_id='00000000-0000-0000-0000-000000000707')='LimitExceeded') IS NOT TRUE THEN RAISE EXCEPTION 'Social invariant failed'; END IF; END $check$;"
+  },
+  {
+    "name": "Use one timestamp per test database for nondeterministic social write times",
+    "sql": "DO $fixture$ DECLARE col record; BEGIN FOR col IN SELECT table_name,column_name FROM information_schema.columns WHERE table_schema='trade_proof' AND data_type='timestamp with time zone' AND table_name IN ('player_root','guild_state','guild_member','guild_command_result','friend_user_state','friend_pair','friend_command_result') LOOP EXECUTE format('UPDATE trade_proof.%I SET %I=%L WHERE %I IS NOT NULL',col.table_name,col.column_name,'2026-01-01Z',col.column_name); END LOOP; END $fixture$;"
+  }
+]

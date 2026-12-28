@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+spec:
+  template:
+    spec:
+      # The surveyed cluster has no Gateway store PVC. Retain the existing
+      # writable-container model. The image owns its store as UID/GID 1000.
+      securityContext:
+        runAsUser: null
+        runAsGroup: null
+        fsGroup: null
+      containers:
+        - name: gateway
+          securityContext:
+            readOnlyRootFilesystem: null
+          env:
+            - name: SEAMLESS_ADMIN_WORLD_STORE
+              $patch: delete
+          volumeMounts:
+            - mountPath: /var/lib/seamless/admin-worlds
+              $patch: delete
+      volumes:
+        - name: admin-worlds
+          $patch: delete

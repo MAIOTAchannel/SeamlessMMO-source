@@ -1,0 +1,56 @@
+//AuthServer And Clients (Unity / tools)
+syntax = "proto3";
+
+option csharp_namespace = "Auth.V1";
+
+package auth.v1;
+
+service AuthService {
+  // アカウントを新規作成する（開発用にクライアントから直接呼べる）
+  rpc Register(RegisterRequest) returns (RegisterReply);
+  // ユーザー名とパスワードを検証し、署名付き authToken を発行する
+  rpc Login(LoginRequest) returns (LoginReply);
+  // トークンの署名と有効期限を検証する（監視・デバッグツール用。Gateway は共有秘密でローカル検証する）
+  rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenReply);
+}
+
+message RegisterRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message RegisterReply {
+  bool   success = 1;
+  string user_id = 2;
+  // 失敗理由（success=false のときのみ設定）
+  string error = 3;
+  // 登録成功時に発行する HMAC 署名付きトークン。
+  string auth_token = 4;
+  // auth_token の失効時刻（Unix 秒, UTC）。
+  int64  expires_at_unix = 5;
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginReply {
+  bool   success = 1;
+  string user_id = 2;
+  // HMAC 署名付きトークン。SessionHelloPacket.AuthToken にそのまま渡す
+  string auth_token = 3;
+  // トークン失効時刻（Unix 秒, UTC）
+  int64  expires_at_unix = 4;
+  string error = 5;
+}
+
+message ValidateTokenRequest {
+  string auth_token = 1;
+}
+
+message ValidateTokenReply {
+  bool   valid = 1;
+  string user_id = 2;
+  int64  expires_at_unix = 3;
+}

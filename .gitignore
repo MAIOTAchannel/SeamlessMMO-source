@@ -1,0 +1,46 @@
+# Monorepo root — subfolder-specific ignores live in unity/.gitignore and backend/.gitignore
+.vs/
+.nuget/
+*.user
+*.suo
+unity_clone_*/
+tools/xml-docs/generated/
+tools/xml-docs/api/
+tools/xml-docs/site/
+
+# Microsoft Office lock files
+~$*.xlsx
+
+# Test artifacts and logs
+*.log
+results.xml
+
+# Per-run Unity/VS-00 build artifacts and JSON evidence.
+/outputs/
+
+# Local Unity runtime and test artifacts.
+/Temp/
+/unity/TestResults/
+
+# Build outputs, OS caches and scratch files that must never be committed.
+**/obj/
+**/bin/
+%SystemDrive%/
+/tmp/
+/scratch/
+/output/
+/work/
+/unity/Assets/_Recovery/
+/unity/Assets/_Recovery.meta
+
+# Local git worktrees.
+/.worktrees/
+
+# Local test result captures.
+/artifacts/friends/
+/artifacts/debug-*
+
+# Remediation 2026-11-10: worktrees, local temp files, Unity CLI temp metas.
+/.worktrees/
+**/.trusted-player-*.tmp
+unity/Assets/Editor/UnityCliTemp-*.meta

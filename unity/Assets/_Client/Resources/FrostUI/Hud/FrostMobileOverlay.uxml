@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="mobile-overlay" class="frost-mobile" picking-mode="Ignore">
+        <ui:VisualElement name="left-stick" class="frost-mobile__stick frost-mobile__stick--left">
+            <ui:VisualElement name="left-stick-knob" class="frost-mobile__knob" picking-mode="Ignore" />
+            <ui:Label name="left-stick-label" text="移動" class="frost-mobile__label frost-hud-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="right-stick" class="frost-mobile__stick frost-mobile__stick--right">
+            <ui:VisualElement name="right-stick-knob" class="frost-mobile__knob" picking-mode="Ignore" />
+            <ui:Label name="right-stick-label" text="視点" class="frost-mobile__label frost-hud-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="btn-sprint" class="frost-mobile__btn frost-mobile__btn--sprint">
+            <ui:Label text="走る" class="frost-mobile__btn-label frost-hud-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="btn-jump" class="frost-mobile__btn frost-mobile__btn--jump">
+            <ui:Label text="ジャンプ" class="frost-mobile__btn-label frost-hud-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="btn-attack" class="frost-mobile__btn frost-mobile__btn--attack">
+            <ui:Label text="攻撃" class="frost-mobile__btn-label frost-hud-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="btn-dodge" class="frost-mobile__btn frost-mobile__btn--dodge">
+            <ui:Label text="回避" class="frost-mobile__btn-label frost-hud-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:Label name="mobile-hint" text="左下スティック=移動／右下スティック=視点" class="frost-mobile__hint frost-hud-text" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

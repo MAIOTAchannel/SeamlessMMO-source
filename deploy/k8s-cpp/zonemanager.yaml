@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zonemanager
+spec:
+  template:
+    spec:
+      # common HTTP drain budget plus in-flight Redis handler completion.
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: zonemanager
+          image: example.invalid/seamless-zonemanager:replace-before-use
+          env:
+            - name: DOTNET_ThreadPool_ForceMinWorkerThreads
+              $patch: delete

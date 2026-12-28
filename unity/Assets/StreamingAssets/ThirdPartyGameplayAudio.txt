@@ -1,0 +1,13 @@
+Attack and Hurt: Sonniss GDC 2026, source provenance/license in ../FreeSfx20260928/Documentation and catalog.json. No attribution required, raw redistribution forbidden.
+Footsteps: Sound effects obtained from Free To Use Sounds https://www.freetousesounds.com/
+Free Textures And Footsteps Sound Effects https://freetousesounds.bandcamp.com/album/free-textures-and-footsteps-sound-effects
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: attack/hurt excerpts, 3ms fade-in and 25ms fade-out, mono 48kHz PCM16, per-clip gain balancing.
+
+BladeSwing: David Dumais Audio - Melee Weapons Sound Effects Pack 2, Sonniss GDC 2026 free bundle. Impacts: 344 Audio - Historical Weapons Vol. 2 / Cinematic Fight Vol. 1, same bundle license. Excerpts, mono conversion, fades, and gain changes; see combat-derivation.json and blade-swing-source.json.
+Grass, hard paving, wood footsteps: Kenney Impact Sounds (CC0), https://kenney.nl/assets/impact-sounds . Mono 48kHz conversion and gain balancing; original concrete recordings used for hard stone paving.
+MeadowBed: DPA - Forest Before the Rain by Luftrum, https://www.luftrum.com/free-field-recordings/ , CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ (official library page verified 2026-09-28). Excerpt, loop crossfade, gain and PCM conversion. BirdAccent/FireBed: Sonniss GDC 2026, 344 Audio. See ambience-derivation.json.
+
+Additional Combat, Movement, UI, and Ambience Excerpts (Dodge, Guard, Heal, PlayerDeath, GuardianTelegraph, Gather, Equip, UiMenuOpen, UiMenuClose, UiTabSwitch, NightBed, NightAccent01, HauntedBed): derived from Sonniss GDC 2026 free bundle (344 Audio / David Dumais Audio / EnergyFlow / AstralTravel / LargeCreatureRoar / BookPages / AntiqueLock) combined with original procedural DSP synthesis via tools/audio/build_audio_assets.py. Original synthesized SFX (Jump, Land, Loot, QuestAccept, QuestComplete, LevelUp, UiHover, UiClick, UiConfirm, UiCancel, UiError, ChatNotify) and original seamlessly-looping BGM (Assets/_Client/Audio/Bgm/*.ogg): original project compositions generated via tools/audio/build_audio_assets.py.
+
+Spatial Audio (HRTF Binaural): Steam Audio v4.8.1 by Valve Corporation (https://github.com/ValveSoftware/steam-audio), licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Includes bundled Steam Audio Unity plugin scripts and native binaries under Assets/Plugins/SteamAudio/.

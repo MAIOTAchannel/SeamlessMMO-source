@@ -1,0 +1,33 @@
+{
+  "catalogVersion": 1,
+  "startingGold": 100,
+  "startingItems": [{ "itemId": "potion_small", "count": 3 }],
+  "items": [
+    { "id": "potion_small", "name": "小さな薬草", "category": "consumable", "definitionVersion": 1, "tradable": true, "maxStack": 10, "buyPrice": 10, "sellPrice": 3, "canPurchase": true },
+    { "id": "potion_large", "name": "大きな薬草", "category": "consumable", "definitionVersion": 1, "tradable": false, "maxStack": 10, "buyPrice": 30, "sellPrice": 10, "canPurchase": true },
+    { "id": "ether_small", "name": "小さなエーテル", "category": "consumable", "definitionVersion": 1, "tradable": false, "maxStack": 10, "buyPrice": 20, "sellPrice": 6, "canPurchase": true },
+    { "id": "sword_basic", "name": "訓練用の剣", "category": "equipment", "equipSlot": "weapon", "definitionVersion": 1, "tradable": false, "maxStack": 1, "buyPrice": 50, "sellPrice": 15, "canPurchase": true },
+    { "id": "bow_basic", "name": "短弓", "category": "equipment", "equipSlot": "weapon", "definitionVersion": 1, "tradable": false, "maxStack": 1, "buyPrice": 55, "sellPrice": 16, "canPurchase": true },
+    { "id": "helmet_basic", "name": "革の帽子", "category": "equipment", "equipSlot": "head", "definitionVersion": 1, "tradable": false, "maxStack": 1, "buyPrice": 30, "sellPrice": 8, "canPurchase": true },
+    { "id": "helm_iron", "name": "鉄の兜", "category": "equipment", "equipSlot": "head", "definitionVersion": 1, "tradable": false, "maxStack": 1, "buyPrice": 80, "sellPrice": 25, "canPurchase": true },
+    { "id": "armor_basic", "name": "革の胴当て", "category": "equipment", "equipSlot": "body", "definitionVersion": 1, "tradable": false, "maxStack": 1, "buyPrice": 40, "sellPrice": 12, "canPurchase": true },
+    { "id": "armor_iron", "name": "鉄の胴鎧", "category": "equipment", "equipSlot": "body", "definitionVersion": 1, "tradable": false, "maxStack": 1, "buyPrice": 120, "sellPrice": 36, "canPurchase": true },
+    { "id": "armor_trail", "name": "旅人の胴当て", "category": "equipment", "equipSlot": "body", "definitionVersion": 1, "tradable": false, "maxStack": 1, "flatDefense": 3, "canPurchase": false, "buyPrice": 0, "sellPrice": 0 },
+    { "id": "slime_jelly", "name": "スライムのゼリー", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 20, "buyPrice": 0, "sellPrice": 2, "canPurchase": false },
+    { "id": "archer_feather", "name": "射手の羽根", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 20, "buyPrice": 0, "sellPrice": 3, "canPurchase": false },
+    { "id": "guardian_core", "name": "守護者の核", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 10, "buyPrice": 0, "sellPrice": 8, "canPurchase": false },
+    { "id": "material_wood", "name": "木材", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 99, "buyPrice": 0, "sellPrice": 1, "canPurchase": false },
+    { "id": "material_iron_ore", "name": "鉄鉱石", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 99, "buyPrice": 0, "sellPrice": 2, "canPurchase": false },
+    { "id": "material_herb", "name": "薬草", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 99, "buyPrice": 0, "sellPrice": 1, "canPurchase": false },
+    { "id": "material_fiber", "name": "繊維", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 99, "buyPrice": 0, "sellPrice": 1, "canPurchase": false },
+    { "id": "material_crystal", "name": "結晶", "category": "material", "definitionVersion": 1, "tradable": false, "maxStack": 50, "buyPrice": 0, "sellPrice": 4, "canPurchase": false }
+  ],
+  "recipes": [
+    { "id": "recipe_large_potion", "name": "濃縮薬草", "ingredients": [{ "itemId": "slime_jelly", "count": 2 }, { "itemId": "potion_small", "count": 1 }], "resultItemId": "potion_large", "resultCount": 1 },
+    { "id": "recipe_iron_helm", "name": "鉄の兜の鍛造", "ingredients": [{ "itemId": "guardian_core", "count": 1 }, { "itemId": "archer_feather", "count": 2 }], "resultItemId": "helm_iron", "resultCount": 1 },
+    { "id": "recipe_field_potion", "name": "野外調合薬", "ingredients": [{ "itemId": "material_herb", "count": 2 }, { "itemId": "material_fiber", "count": 1 }], "resultItemId": "potion_small", "resultCount": 1 },
+    { "id": "recipe_crystal_ether", "name": "結晶エーテル", "ingredients": [{ "itemId": "material_crystal", "count": 1 }, { "itemId": "material_herb", "count": 1 }], "resultItemId": "ether_small", "resultCount": 1 },
+    { "id": "recipe_forged_sword", "name": "採取素材の剣", "ingredients": [{ "itemId": "material_iron_ore", "count": 3 }, { "itemId": "material_wood", "count": 1 }], "resultItemId": "sword_basic", "resultCount": 1 },
+    { "id": "recipe_trail_armor", "name": "旅人の胴当ての仕立て", "ingredients": [{ "itemId": "material_iron_ore", "count": 3 }, { "itemId": "material_fiber", "count": 2 }], "resultItemId": "armor_trail", "resultCount": 1 }
+  ]
+}

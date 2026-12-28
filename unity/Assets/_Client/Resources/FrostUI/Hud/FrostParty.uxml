@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="party" class="frost-party frost-hidden">
+        <ui:VisualElement name="members" class="frost-party__members frost-hud-text" />
+        <ui:VisualElement name="invite" class="frost-party__invite frost-glass frost-hidden">
+            <ui:Label name="invite-text" class="frost-party__invite-text" />
+            <ui:VisualElement class="frost-party__invite-actions">
+                <ui:VisualElement class="frost-party__invite-action">
+                    <ui:Label name="accept-key" class="frost-key" />
+                    <ui:Label name="accept-label" class="frost-party__invite-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="frost-party__invite-action">
+                    <ui:Label name="decline-key" class="frost-key" />
+                    <ui:Label name="decline-label" class="frost-party__invite-label" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

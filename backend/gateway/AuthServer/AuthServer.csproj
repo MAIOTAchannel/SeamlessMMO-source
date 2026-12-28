@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Shared\PrivateRuntimeControl.cs" Link="Shared\PrivateRuntimeControl.cs" />
+    <Compile Include="..\..\Shared\StructuredEventLog.cs" Link="Shared\StructuredEventLog.cs" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.80.0" />
+    <PackageReference Include="Grpc.AspNetCore.Web" Version="2.80.0" />
+    <PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <!-- Microsoft.Data.Sqlite 10.0.10 が参照する 2.1.11 に既知の脆弱性（GHSA-2m69-gcr7-jv3q）があるため上書き -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\..\Protos\Auth\auth.proto" GrpcServices="Server" />
+    <Compile Include="..\..\Shared\AuthTokenCodec.cs" Link="Shared\AuthTokenCodec.cs" />
+  </ItemGroup>
+</Project>

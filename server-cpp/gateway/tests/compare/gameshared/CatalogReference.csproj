@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GatewayDir>../../../../../backend/gateway</GatewayDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(GatewayDir)/GatewayServer/ItemCatalog.cs" />
+    <Compile Include="$(GatewayDir)/GatewayServer/QuestCatalog.cs" />
+    <Compile Include="$(GatewayDir)/GatewayServer/SkillCatalog.cs" />
+    <Compile Include="$(GatewayDir)/ProgressDomain/ProgressCatalogBundleFingerprint.cs" />
+  </ItemGroup>
+</Project>

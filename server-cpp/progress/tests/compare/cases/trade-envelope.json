@@ -1,0 +1,204 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "command unauthorized",
+    "body": {},
+    "headers": {}
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "command malformed",
+    "body": "{",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "command missing user",
+    "body": {},
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "command wrong user type",
+    "body": {
+      "UserId": false
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "command overlong user",
+    "body": {
+      "UserId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "unknown operation",
+    "body": {
+      "UserId": "trade-test",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "unknown"
+      }
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "absent player",
+    "body": {
+      "UserId": "trade-test",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "unknown command property",
+    "body": {
+      "UserId": "trade-test",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "GetPlayer",
+        "Extra": 1
+      }
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "invalid gold",
+    "body": {
+      "UserId": "trade-test",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "UpdateOffer",
+        "CommandEpoch": 1,
+        "Sequence": 1,
+        "TradeId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "Gold": 1000000001
+      }
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/command",
+    "name": "wrong session type",
+    "body": {
+      "UserId": "trade-test",
+      "SessionEpoch": false,
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "name": "quoted epoch '+1'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "absent",
+      "SessionEpoch": "+1",
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    }
+  },
+  {
+    "name": "quoted epoch '+01'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "absent",
+      "SessionEpoch": "+01",
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    }
+  },
+  {
+    "name": "quoted epoch '-01'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "absent",
+      "SessionEpoch": "-01",
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    }
+  },
+  {
+    "name": "quoted epoch ' 1'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "absent",
+      "SessionEpoch": " 1",
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    }
+  },
+  {
+    "name": "quoted epoch '1e0'",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "absent",
+      "SessionEpoch": "1e0",
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    }
+  }
+]

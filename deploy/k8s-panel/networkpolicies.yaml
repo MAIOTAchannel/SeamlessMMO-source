@@ -1,0 +1,44 @@
+# パネルの Pod は同じネームスペース内の cloudflared からのみ 8081/TCP を受け付ける。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: panel-allow-cloudflared-only
+  namespace: seamless-panel
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-control-panel
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: cloudflared
+      ports:
+        - protocol: TCP
+          port: 8081
+---
+# default ネームスペースの ZoneManager に対し、seamless-panel のパネル Pod からの 7060/TCP を許可する。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zonemanager-allow-panel
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-zonemanager
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: seamless-panel
+          podSelector:
+            matchLabels:
+              app: seamless-control-panel
+      ports:
+        - protocol: TCP
+          port: 7060

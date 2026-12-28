@@ -1,0 +1,119 @@
+# ProgressServer は Kestrel で直接 TLS を終端する。Ingress / proxy は追加しない。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: progress
+  labels:
+    app: seamless-progress
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: seamless-progress
+  template:
+    metadata:
+      labels:
+        app: seamless-progress
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: progress
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          image: ghcr.io/maiotachannel/seamless-progress:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            # Align with PostgreSQL max_connections=150 and protect SD card write concurrency.
+            # A Maximum Pool Size in the connection string overrides this default.
+            - name: PROGRESS_DB_MAX_POOL_SIZE
+              value: "64"
+            - name: PROGRESS_MAX_CONCURRENT_REQUESTS
+              value: "64"
+            - name: PROGRESS_METRICS_HOST
+              value: 0.0.0.0
+            # ProgressRuntimeMode.TryParse は大文字小文字を区別する（"Canonical" / "IsolatedProof"）。
+            - name: PROGRESS_RUNTIME_MODE
+              value: Canonical
+            # Pi の SD カード等の低速ストレージ配備では、正規コマンドが同時実行時に数百 ms〜数秒
+            # かかることがある（A4 2026-11-09 実測）。キュー待ち打ち切りを 3 秒から引き上げる。
+            - name: PROGRESS_QUEUE_TIMEOUT_SECONDS
+              value: "15"
+            - name: PROGRESS_POSTGRES_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: progress-secret
+                  key: PROGRESS_POSTGRES_CONNECTION_STRING
+            - name: PROGRESS_SERVICE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: progress-secret
+                  key: PROGRESS_SERVICE_SECRET
+            - name: ASPNETCORE_Kestrel__Endpoints__Https__Url
+              value: https://+:7080
+            - name: ASPNETCORE_Kestrel__Endpoints__Https__Certificate__Path
+              value: /run/seamless-progress-tls/tls.crt
+            - name: ASPNETCORE_Kestrel__Endpoints__Https__Certificate__KeyPath
+              value: /run/seamless-progress-tls/tls.key
+          ports:
+            - name: metrics
+              containerPort: 9185
+              protocol: TCP
+            - name: https
+              containerPort: 7080
+              protocol: TCP
+          # /health は service secret を要求する。ここは DB readiness を主張しない TCP 到達性だけの probe。
+          livenessProbe:
+            tcpSocket:
+              port: 7080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 7080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: progress-tls
+              mountPath: /run/seamless-progress-tls
+              readOnly: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        # Operator が外部で作る TLS Secret。証明書・秘密鍵の file access は Progress だけに限定する。
+        - name: progress-tls
+          secret:
+            secretName: progress-tls
+            items:
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: progress
+  labels:
+    app: seamless-progress
+spec:
+  type: ClusterIP
+  selector:
+    app: seamless-progress
+  ports:
+    - name: https
+      port: 7080
+      targetPort: 7080
+      protocol: TCP

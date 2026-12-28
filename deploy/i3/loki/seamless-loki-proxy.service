@@ -1,0 +1,23 @@
+[Unit]
+Description=SeamlessMMO Loki Authenticating Reverse Proxy
+After=docker.service seamless-loki.service
+Requires=docker.service seamless-loki.service
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+EnvironmentFile=/etc/seamless/loki-proxy.env
+ExecStartPre=-/usr/bin/docker rm -f seamless-loki-proxy
+ExecStart=/usr/bin/docker run --rm --name seamless-loki-proxy \
+  --network host \
+  --memory=64m --memory-swap=64m \
+  -e LOKI_PROXY_BIND_IP \
+  -v /etc/seamless/nginx-loki-auth.conf:/etc/nginx/nginx-loki-auth.conf.tmpl:ro \
+  -v /etc/seamless/loki.htpasswd:/etc/nginx/loki.htpasswd:ro \
+  nginx:1.27-alpine \
+  sh -eu -c '[ -n "${LOKI_PROXY_BIND_IP:-}" ] || exit 78; sed "s/listen 3101;/listen ${LOKI_PROXY_BIND_IP}:3101;/" /etc/nginx/nginx-loki-auth.conf.tmpl > /etc/nginx/conf.d/default.conf && exec nginx -g "daemon off;"'
+ExecStop=/usr/bin/docker stop seamless-loki-proxy
+
+[Install]
+WantedBy=multi-user.target

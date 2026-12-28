@@ -1,0 +1,28 @@
+{
+    "schemaVersion": 1,
+    "stage": "startertown-zone-stage3",
+    "launchEnabled": true,
+    "runtimeEnabled": true,
+    "zones": [
+        {
+            "logicalName": "StarterTown",
+            "scenePath": "Assets/_Server/Scenes/StarterTownZones/StarterTownCore.unity",
+            "runtimeZoneIntId": 21
+        },
+        {
+            "logicalName": "StarterTownWest",
+            "scenePath": "Assets/_Server/Scenes/StarterTownZones/StarterTownWest.unity",
+            "runtimeZoneIntId": 22
+        },
+        {
+            "logicalName": "StarterTownEast",
+            "scenePath": "Assets/_Server/Scenes/StarterTownZones/StarterTownEast.unity",
+            "runtimeZoneIntId": 23
+        },
+        {
+            "logicalName": "StarterTownSouth",
+            "scenePath": "Assets/_Server/Scenes/StarterTownZones/StarterTownSouth.unity",
+            "runtimeZoneIntId": 24
+        }
+    ]
+}

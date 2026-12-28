@@ -1,0 +1,207 @@
+# クラスタ内部の通信境界（docs/system-gap-analysis.md 5.3）。
+#
+# ZoneManager の管理 API は「クラスタ内は完全に信頼できる」前提に寄っているため、
+# 到達できる相手を Gateway とゾーンサーバーだけに絞る。
+#
+# 前提: NetworkPolicy を強制する CNI が必要。k3s の既定は Flannel で NetworkPolicy を
+#       強制しないため、次のいずれかを行うこと。
+#         - k3s を --flannel-backend=none で入れ直し Calico を導入する
+#         - k3s v1.26+ の同梱 kube-router を有効にする（--disable-network-policy を外す）
+#       強制されない環境ではこのファイルは「意図の記録」にとどまる。適用しても害はない。
+#
+# ゾーンサーバー側の Pod には app: seamless-zoneserver ラベルを付けること
+# （deploy/agones/fleet-zoneserver.yaml の template.metadata.labels）。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zonemanager-internal-only
+  labels:
+    app: seamless-zonemanager
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-zonemanager
+  policyTypes:
+    - Ingress
+  ingress:
+    # 管理 API（gRPC-Web 7060）は Gateway とゾーンサーバーからのみ。
+    - from:
+        - podSelector:
+            matchLabels:
+              app: seamless-gateway
+        - podSelector:
+            matchLabels:
+              app: seamless-zoneserver
+      ports:
+        - protocol: TCP
+          port: 7060
+    # Prometheus のスクレイプ（監視 namespace から）。
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 7060
+---
+# Gateway のゾーン用ポート(UDP 9051)は Gateway 自身が発信するだけで、着信は使わない。
+# アプリ側でも着信を拒否しているが、そもそも届かないように二重で塞ぐ。
+# クライアント用ポート(UDP 9050)は外部公開なので、送信元を絞らない。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gateway-client-port-only
+  labels:
+    app: seamless-gateway
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-gateway
+  policyTypes:
+    - Ingress
+  ingress:
+    # クライアント用ポートは誰からでも受ける（外部公開のため）。
+    - ports:
+        - protocol: UDP
+          port: 9050
+    # Prometheus のスクレイプ。
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 9184
+---
+# Progress は Gateway だけから HTTPS を受ける。外部 ingress / Auth ingress に route は追加しない。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: progress-gateway-only
+  labels:
+    app: seamless-progress
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-progress
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: seamless-gateway
+      ports:
+        - protocol: TCP
+          port: 7080
+---
+# Progress のメトリクス(9185)は monitoring namespace の Prometheus だけが読める。
+# 進行保存の失敗アラート(ProgressSaveFailures)の入力。7080 の許可は progress-gateway-only と加算される。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: progress-metrics-scrape
+  labels:
+    app: seamless-progress
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-progress
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 9185
+---
+# Auth はクライアントから直接は触らせず、Ingress コントローラ経由だけにする。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: auth-ingress-only
+  labels:
+    app: seamless-auth
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-auth
+  policyTypes:
+    - Ingress
+  ingress:
+    # TLS を終端する Ingress コントローラ（k3s 同梱 Traefik は kube-system）。
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 7070
+    # Prometheus のスクレイプ。
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 7070
+---
+# 共有 Redis は Gateway と ZoneManager だけが使う。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis-internal-only
+  labels:
+    app: seamless-redis
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-redis
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: seamless-gateway
+        - podSelector:
+            matchLabels:
+              app: seamless-zonemanager
+      ports:
+        - protocol: TCP
+          port: 6379
+---
+# canonical store には Progress だけが到達する。Gateway は DB 接続文字列を持たない。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: progress-postgres-progress-only
+  labels:
+    app: seamless-progress-postgres
+spec:
+  podSelector:
+    matchLabels:
+      app: seamless-progress-postgres
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: seamless-progress
+      ports:
+        - protocol: TCP
+          port: 5432
+    - from:
+        - podSelector:
+            matchLabels:
+              app: seamless-postgres-backup
+      ports:
+        - protocol: TCP
+          port: 5432

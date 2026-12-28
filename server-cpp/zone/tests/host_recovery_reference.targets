@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'E2ETests'">
+    <Compile Include="$(MSBuildThisFileDirectory)host_recovery_reference.cs" />
+  </ItemGroup>
+</Project>
+

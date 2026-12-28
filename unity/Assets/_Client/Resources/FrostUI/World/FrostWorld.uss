@@ -1,0 +1,62 @@
+/* ワールド空間に紐づく表示（名札・ダメージ数字・依頼人の看板）。FrostUiRoot.Layer.World に載る */
+.frost-world-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.frost-nameplate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 180px;
+    margin-left: -90px;
+    margin-top: -42px;
+    align-items: center;
+}
+
+.frost-nameplate__title {
+    font-size: 14px;
+    color: #FFFFFF;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+    margin-bottom: 3px;
+}
+
+.frost-nameplate__bar {
+    width: 140px;
+    height: 6px;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.frost-damage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 120px;
+    margin-left: -60px;
+    margin-top: -20px;
+    font-size: 28px;
+    color: var(--frost-exp-hud);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.frost-quest-sign {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: 260px;
+    margin-left: -130px;
+    margin-top: -64px;
+    font-size: 15px;
+    color: var(--frost-exp-hud);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+    white-space: normal;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}

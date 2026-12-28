@@ -1,0 +1,117 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>Seamless.E2ETests</AssemblyName>
+    <RootNamespace>Seamless.E2ETests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Admin/AdminContracts.cs" Link="Shared/AdminContracts.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Admin/AdminPackets.cs" Link="Shared/AdminPackets.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Packets/EntityPackets.cs" Link="Shared/EntityPackets.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Seamless.LiteNetLib.Bounded" Version="2.1.4-bounded-event-network.3" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.70.0" />
+    <PackageReference Include="Grpc.Net.Client.Web" Version="2.70.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.31.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.70.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- multi-Gateway E2E はプロセス外の Redis / PostgreSQL を実際に使う。
+         固定ポートの開発用サービスへ接続すると並列実行時に別テストを壊すため、
+         Testcontainers が所有する一時コンテナだけを起動する。 -->
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.15.0" />
+    <PackageReference Include="Testcontainers.Redis" Version="4.15.0" />
+  </ItemGroup>
+
+  <!-- 実プロセスを起動して通しで検証するため、Auth、ZoneManager、Progress と
+       remote Gateway をビルド依存にする。アセンブリは参照しない
+       （テストは exe を起動するだけで、型は共有しない）。 -->
+  <ItemGroup>
+    <ProjectReference Include="../AuthServer/AuthServer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../ZoneManagerServer/ZoneManagerServer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../GatewayServer/GatewayServer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../ProgressServer/ProgressServer.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(UseArtifactsOutput)' == 'true'">
+    <E2EServerBin>$(ArtifactsPath)/bin</E2EServerBin>
+    <E2EServerBinSuffix>$(Configuration.ToLowerInvariant())</E2EServerBinSuffix>
+    <E2EGatewayPublishDir>$(ArtifactsPath)/publish/GatewayServer/$(E2EServerBinSuffix)</E2EGatewayPublishDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UseArtifactsOutput)' != 'true'">
+    <E2EServerBin>$(MSBuildThisFileDirectory)..</E2EServerBin>
+    <E2EServerBinSuffix>bin/$(Configuration)/net10.0</E2EServerBinSuffix>
+    <E2EGatewayPublishDir>$(E2EServerBin)/GatewayServer/$(E2EServerBinSuffix)/publish</E2EGatewayPublishDir>
+  </PropertyGroup>
+
+  <!-- 起動する dll の場所をテスト側から知るための埋め込み。相対パスの当て推量を避ける。 -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ProgressServerDll</_Parameter1>
+      <_Parameter2>$(E2EServerBin)/ProgressServer/$(E2EServerBinSuffix)/ProgressServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>AuthServerDll</_Parameter1>
+      <_Parameter2>$(E2EServerBin)/AuthServer/$(E2EServerBinSuffix)/AuthServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ZoneManagerServerDll</_Parameter1>
+      <_Parameter2>$(E2EServerBin)/ZoneManagerServer/$(E2EServerBinSuffix)/ZoneManagerServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GatewayRemoteServerDll</_Parameter1>
+      <_Parameter2>$(E2EServerBin)/GatewayServer/$(E2EServerBinSuffix)/GatewayServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GatewayRemoteServerPublishDll</_Parameter1>
+      <_Parameter2>$(E2EGatewayPublishDir)/GatewayServer.dll</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- クライアント側の口だけを生成する（Auth へのログイン、ZoneManager へのゾーン登録）。 -->
+  <ItemGroup>
+    <Protobuf Include="../../Protos/Auth/auth.proto" GrpcServices="Client" />
+    <Protobuf Include="../../Protos/ZoneManager/zone.proto" GrpcServices="Client" />
+    <Protobuf Include="../../Protos/ZoneManager/gateway.proto" GrpcServices="Client" />
+  </ItemGroup>
+
+  <!-- E2E は実プロセスを OS の空きポートで起動する。collection を並列にすると FreeTcpPort の
+       選択が衝突して metrics/UDP の bind に失敗することがある（CI で再現）ため直列で走らせる。 -->
+  <ItemGroup>
+    <None Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- 制御パケットの定義は Gateway と 1 バイトもずれてはいけないので、実ソースをリンクする。 -->
+  <ItemGroup>
+    <Compile Include="../GatewayServer/GatewayControlPackets.cs" Link="GatewayServer\GatewayControlPackets.cs" />
+    <!-- remote のゾーン転送（技能の引き継ぎ、drain、commit、退役）を偽ゾーンが実 Zone と同じ規則で話すため。 -->
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/ZoneTransferSkillHandoffProtocol.cs" Link="Shared\ZoneTransferSkillHandoffProtocol.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/ZoneTransferOrchestrationProtocol.cs" Link="Shared\ZoneTransferOrchestrationProtocol.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/BoundedEventChannelPolicy.cs" Link="Shared\BoundedEventChannelPolicy.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/LifecycleRecoveryWireProtocol.cs" Link="Shared\LifecycleRecoveryWireProtocol.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/ZoneCoordinateFrame.cs" Link="Shared\ZoneCoordinateFrame.cs" />
+    <Compile Include="../../Shared/AuthTokenCodec.cs" Link="Shared\AuthTokenCodec.cs" />
+    <Compile Include="../GatewayServer/TradeProofPackets.cs" Link="GatewayServer\TradeProofPackets.cs" />
+    <Compile Include="../../Shared/TradeContracts.cs" Link="Shared\TradeContracts.cs" />
+    <Compile Include="../../Shared/ProgressCanonicalSchema.cs" Link="Shared\ProgressCanonicalSchema.cs" />
+    <Compile Include="../../Shared/ProgressCutoverSchema.cs" Link="Shared\ProgressCutoverSchema.cs" />
+    <Compile Include="../../../unity/Assets/_Client/Scripts/Auth/AuthClient.cs" Link="Client\AuthClient.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

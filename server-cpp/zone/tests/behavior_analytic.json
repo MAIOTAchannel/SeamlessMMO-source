@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "definition": "Enemy01_Slime",
+  "controller": "melee",
+  "configured": 0,
+  "move": 2,
+  "chase": 1.5,
+  "arrival": 0.5,
+  "detect": 12,
+  "deaggro": 18,
+  "leash": 25,
+  "range": 2,
+  "cooldown": 1.5,
+  "recovery": 0,
+  "windup": 0.4,
+  "angle": 60,
+  "frames": [
+    {
+      "frame": 1,
+      "time": 0,
+      "unscaled": 0,
+      "delta": 0.05,
+      "player": [
+        0,
+        0,
+        1
+      ],
+      "state": 1,
+      "active": -1,
+      "target": 810001,
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "wander": [
+        0,
+        0,
+        0
+      ],
+      "search": 0.25,
+      "retarget": 3,
+      "ready": 0,
+      "release": 0,
+      "speed": 2,
+      "windup": false,
+      "notifications": [],
+      "nodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "frame": 2,
+      "time": 0.05,
+      "unscaled": 0.05,
+      "delta": 0.05,
+      "player": [
+        0,
+        0,
+        1
+      ],
+      "state": 2,
+      "active": -1,
+      "target": 810001,
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "wander": [
+        0,
+        0,
+        0
+      ],
+      "search": 0.25,
+      "retarget": 3,
+      "ready": 0,
+      "release": 0,
+      "speed": 2,
+      "windup": false,
+      "notifications": [],
+      "nodes": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "frame": 3,
+      "time": 0.1,
+      "unscaled": 0.1,
+      "delta": 0.05,
+      "player": [
+        0,
+        0,
+        1
+      ],
+      "state": 2,
+      "active": 3,
+      "target": 810001,
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "wander": [
+        0,
+        0,
+        0
+      ],
+      "search": 0.25,
+      "retarget": 3,
+      "ready": 0,
+      "release": 0.5,
+      "speed": 2,
+      "windup": true,
+      "notifications": [
+        "attack"
+      ],
+      "nodes": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "frame": 4,
+      "time": 0.5,
+      "unscaled": 0.5,
+      "delta": 0.05,
+      "player": [
+        0,
+        0,
+        1
+      ],
+      "state": 2,
+      "active": 3,
+      "target": 810001,
+      "anchor": [
+        0,
+        0,
+        0
+      ],
+      "wander": [
+        0,
+        0,
+        0
+      ],
+      "search": 0.25,
+      "retarget": 3,
+      "ready": 2,
+      "release": 0.5,
+      "speed": 2,
+      "windup": false,
+      "notifications": [],
+      "nodes": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0
+      ]
+    }
+  ]
+}

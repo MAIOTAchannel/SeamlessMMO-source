@@ -1,0 +1,501 @@
+/* HUD 共通。枠は描かず、白い文字と影でワールドへ置く */
+.frost-hud-bar {
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* ---- ステータス（下中央：HP/MP と Lv/EXP を独立した HUD ブロックとして配置） ---- */
+.frost-status {
+    position: absolute;
+    left: 50%;
+    margin-left: -280px;
+    width: 560px;
+    bottom: 162px;
+}
+
+.frost-status-progress {
+    position: absolute;
+    left: 50%;
+    margin-left: -280px;
+    width: 560px;
+    bottom: 12px;
+}
+
+.frost-status__row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 4px;
+}
+
+.frost-status__label {
+    font-size: 18px;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-status__note {
+    font-size: var(--frost-size-note);
+    color: #FFFFFF;
+}
+
+.frost-status__value {
+    font-size: 18px;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-status__exp {
+    height: 4px;
+}
+
+/* ---- スキルバー（HP/MP の下、Lv/EXP の上） ---- */
+.frost-skillbar {
+    position: absolute;
+    left: 50%;
+    margin-left: -282px;
+    width: 564px;
+    bottom: 36px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* ---- パーティ（右上） ---- */
+.frost-party {
+    position: absolute;
+    right: 56px;
+    top: 150px;
+    width: 300px;
+}
+
+.frost-party__member {
+    margin-bottom: 14px;
+}
+
+.frost-party__member-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.frost-party__name {
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-party__detail {
+    font-size: 13px;
+}
+
+.frost-party__nums {
+    flex-direction: row;
+    margin-top: 3px;
+    font-size: 12px;
+}
+
+.frost-party__num {
+    margin-right: 14px;
+    font-size: 12px;
+}
+
+.frost-party__member--offline {
+    opacity: 0.55;
+}
+
+.frost-party__invite {
+    padding: 12px 16px;
+    margin-top: 8px;
+}
+
+.frost-party__invite-text {
+    font-size: 15px;
+}
+
+.frost-party__invite-actions {
+    flex-direction: row;
+    margin-top: 8px;
+}
+
+.frost-party__invite-action {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 16px;
+}
+
+.frost-party__invite-label {
+    margin-left: 6px;
+    font-size: 15px;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+/* ---- チャット（左下） ---- */
+.frost-chat {
+    position: absolute;
+    left: 48px;
+    bottom: 36px;
+    width: 560px;
+    padding: 10px 14px;
+    background-color: rgba(11, 21, 34, 0.28);
+}
+
+.frost-chat__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.frost-chat__tabs {
+    flex-direction: row;
+    align-items: center;
+}
+
+.frost-chat__tab {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.82);
+    margin-right: 16px;
+    padding-bottom: 3px;
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+}
+
+.frost-chat__tab--active {
+    color: #FFFFFF;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    border-bottom-color: #FFFFFF;
+}
+
+.frost-chat__meta {
+    flex-direction: row;
+    align-items: center;
+}
+
+.frost-chat__zone {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-right: 12px;
+}
+
+.frost-chat__filter {
+    font-size: 15px;
+    color: #FFFFFF;
+    padding: 1px 6px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+
+.frost-chat__filter--filtered {
+    border-bottom-color: var(--frost-accent);
+}
+
+.frost-chat__lines {
+    max-height: 240px;
+    overflow: hidden;
+    justify-content: flex-end;
+}
+
+.frost-chat__line {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    font-size: var(--frost-size-body);
+}
+
+.frost-chat__line--activity {
+    opacity: 0.85;
+}
+
+.frost-chat__line--empty {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.frost-chat__sender {
+    font-size: var(--frost-size-body);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    color: #FFFFFF;
+}
+
+.frost-chat__sender--party {
+    color: #9FD8FF;
+}
+
+.frost-chat__sender--global {
+    color: #FFC58A;
+}
+
+.frost-chat__sender--system {
+    color: #FFE7A8;
+}
+
+.frost-chat__sender--activity {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.frost-chat__body {
+    font-size: var(--frost-size-body);
+    color: #FFFFFF;
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.frost-chat__compose {
+    margin-top: 8px;
+    padding: 10px 14px;
+}
+
+.frost-chat__compose-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.frost-chat__compose-channel {
+    font-size: 16px;
+    color: var(--frost-accent);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    margin-right: 8px;
+}
+
+.frost-chat__compose-text {
+    font-size: var(--frost-size-body);
+    color: var(--frost-ink);
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.frost-chat__compose-hint {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+/* ---- クエスト追跡（左上） ---- */
+.frost-quest {
+    position: absolute;
+    left: 56px;
+    top: 56px;
+    width: 380px;
+}
+
+.frost-quest__entry {
+    margin-bottom: 16px;
+}
+
+.frost-quest__head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.frost-quest__title {
+    font-size: 17px;
+    color: #FFFFFF;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.frost-quest__status {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-left: 10px;
+}
+
+.frost-quest__status--done {
+    color: var(--frost-exp-hud);
+}
+
+.frost-quest__obj {
+    margin-top: 3px;
+    margin-left: 10px;
+    font-size: 14px;
+    color: #FFFFFF;
+    white-space: normal;
+}
+
+.frost-quest__obj--done {
+    opacity: 0.65;
+}
+
+.frost-quest__meta {
+    margin-top: 3px;
+    margin-left: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: normal;
+}
+
+/* ---- 採取・近接操作の表示（白い面） ---- */
+.frost-gather {
+    position: absolute;
+    left: 50%;
+    margin-left: -170px;
+    width: 340px;
+    bottom: 292px;
+    padding: 10px 16px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.frost-gather__key {
+    margin-right: 10px;
+}
+
+.frost-gather__text {
+    font-size: 16px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    white-space: normal;
+}
+
+/* ---- 通信診断（右下、設定で表示時のみ） ---- */
+.frost-diagnostics {
+    position: absolute;
+    right: 56px;
+    bottom: 56px;
+    max-width: 380px;
+}
+
+.frost-diagnostics__text {
+    font-size: 13px;
+    color: #FFFFFF;
+    -unity-text-align: lower-right;
+    white-space: normal;
+}
+
+/* ---- UI配置編集中のガイド枠 (F9) ---- */
+.frost-hud-draggable--editing {
+    border-width: 2px;
+    border-color: var(--frost-accent);
+    background-color: rgba(28, 149, 212, 0.16);
+}
+
+.frost-hud-draggable--locked {
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---- モバイル操作オーバーレイ (F10) ---- */
+.frost-mobile {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.frost-mobile__stick {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-top-left-radius: 120px;
+    border-top-right-radius: 120px;
+    border-bottom-left-radius: 120px;
+    border-bottom-right-radius: 120px;
+    background-color: rgba(246, 249, 252, 0.16);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.45);
+    align-items: center;
+    justify-content: center;
+}
+
+.frost-mobile__stick--left {
+    left: 72px;
+    bottom: 72px;
+}
+
+.frost-mobile__stick--right {
+    right: 72px;
+    bottom: 72px;
+}
+
+.frost-mobile__knob {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    border-top-left-radius: 44px;
+    border-top-right-radius: 44px;
+    border-bottom-left-radius: 44px;
+    border-bottom-right-radius: 44px;
+    background-color: rgba(246, 249, 252, 0.42);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.72);
+}
+
+.frost-mobile__label {
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+}
+
+.frost-mobile__btn {
+    position: absolute;
+    background-color: rgba(27, 42, 61, 0.48);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.55);
+    align-items: center;
+    justify-content: center;
+}
+
+.frost-mobile__btn--pressed {
+    background-color: rgba(28, 149, 212, 0.72);
+    border-color: #FFFFFF;
+}
+
+.frost-mobile__btn--sprint {
+    left: 48px;
+    bottom: 356px;
+    width: 112px;
+    height: 112px;
+    border-top-left-radius: 56px;
+    border-top-right-radius: 56px;
+    border-bottom-left-radius: 56px;
+    border-bottom-right-radius: 56px;
+}
+
+.frost-mobile__btn--jump {
+    right: 52px;
+    bottom: 438px;
+    width: 120px;
+    height: 120px;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+.frost-mobile__btn--attack {
+    right: 204px;
+    bottom: 344px;
+    width: 148px;
+    height: 148px;
+    border-top-left-radius: 74px;
+    border-top-right-radius: 74px;
+    border-bottom-left-radius: 74px;
+    border-bottom-right-radius: 74px;
+}
+
+.frost-mobile__btn--dodge {
+    right: 368px;
+    bottom: 240px;
+    width: 120px;
+    height: 120px;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+.frost-mobile__btn-label {
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+}
+
+.frost-mobile__hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+

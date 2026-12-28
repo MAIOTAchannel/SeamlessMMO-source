@@ -1,0 +1,264 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn, execFileSync } = require('node:child_process');
+
+const ALLOWED_COMMANDS = new Set(['status', 'start', 'stop', 'restart', 'logs']);
+const ZONE_NAME_PATTERN = /^[A-Za-z0-9_-]+$/;
+const UNSAFE_COMMAND_CHARS = /[;&|$`()<>\\'"*?\[\]~\r\n\t]/;
+
+const DEFAULT_BASE_DIR = '/home/maiota/seamless';
+
+function loadConfig(env = process.env) {
+  const baseDir = env.ZONECTL_BASE_DIR || DEFAULT_BASE_DIR;
+  const confPath = env.ZONECTL_CONF_PATH || path.join(baseDir, 'zonectl.conf');
+  const fileConf = {};
+
+  if (fs.existsSync(confPath)) {
+    const raw = fs.readFileSync(confPath, 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eq = trimmed.indexOf('=');
+      if (eq <= 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      const val = trimmed.slice(eq + 1).trim();
+      fileConf[key] = val;
+    }
+  }
+
+  const logMode = env.ZONECTL_LOG_MODE || fileConf.ZONECTL_LOG_MODE || 'journal';
+  if (logMode !== 'journal' && logMode !== 'file') {
+    throw new Error(`Invalid ZONECTL_LOG_MODE: ${logMode}`);
+  }
+
+  return {
+    baseDir,
+    zonesDir: env.ZONECTL_ZONES_DIR || fileConf.ZONECTL_ZONES_DIR || path.join(baseDir, 'zones'),
+    logsDir: env.ZONECTL_LOGS_DIR || fileConf.ZONECTL_LOGS_DIR || path.join(baseDir, 'logs'),
+    logMode,
+    useSudo: (env.ZONECTL_USE_SUDO ?? fileConf.ZONECTL_USE_SUDO ?? '1') !== '0',
+  };
+}
+
+function listValidZones(zonesDir) {
+  if (!fs.existsSync(zonesDir)) {
+    return [];
+  }
+  const entries = fs.readdirSync(zonesDir, { withFileTypes: true });
+  const zones = [];
+  for (const entry of entries) {
+    if (!entry.isFile() && !entry.isSymbolicLink()) continue;
+    if (!entry.name.endsWith('.env')) continue;
+    const zoneName = entry.name.slice(0, -4);
+    if (ZONE_NAME_PATTERN.test(zoneName)) {
+      zones.push(zoneName);
+    }
+  }
+  zones.sort();
+  return zones;
+}
+
+function parseCommandArgs(rawArgs, sshOriginalCommand) {
+  let tokens;
+  if (typeof sshOriginalCommand === 'string') {
+    const trimmed = sshOriginalCommand.trim();
+    if (!trimmed) {
+      throw new Error('Empty command is not allowed.');
+    }
+    if (UNSAFE_COMMAND_CHARS.test(trimmed)) {
+      throw new Error('Command contains disallowed characters.');
+    }
+    tokens = trimmed.split(/\s+/);
+  } else {
+    tokens = Array.isArray(rawArgs) ? rawArgs.map(String) : [];
+  }
+
+  if (tokens.length === 0) {
+    throw new Error('Command is required.');
+  }
+
+  const cmd = tokens[0];
+  if (!ALLOWED_COMMANDS.has(cmd)) {
+    throw new Error(`Unknown command: ${cmd}`);
+  }
+
+  if (cmd === 'status') {
+    if (tokens.length !== 1) {
+      throw new Error('status does not accept arguments.');
+    }
+    return { cmd: 'status', zone: null };
+  }
+
+  if (tokens.length !== 2) {
+    throw new Error(`${cmd} requires exactly one zone name.`);
+  }
+
+  const zone = tokens[1];
+  if (!ZONE_NAME_PATTERN.test(zone)) {
+    throw new Error(`Invalid zone name: ${zone}`);
+  }
+
+  return { cmd, zone };
+}
+
+function validateZoneName(zone, validZones) {
+  if (!ZONE_NAME_PATTERN.test(zone) || !validZones.includes(zone)) {
+    throw new Error(`Unknown zone: ${zone}`);
+  }
+}
+
+function parseExecStartPath(execStartValue) {
+  if (!execStartValue) return null;
+  const match = /path=([^;\s}]+)/.exec(execStartValue);
+  if (match) return match[1];
+  const plain = execStartValue.trim().split(/\s+/)[0];
+  return plain || null;
+}
+
+function parseSystemctlShow(zone, rawOutput) {
+  const props = {};
+  for (const line of String(rawOutput || '').split(/\r?\n/)) {
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    props[line.slice(0, eq)] = line.slice(eq + 1);
+  }
+  const pidNum = Number(props.MainPID);
+  const pid = Number.isInteger(pidNum) && pidNum > 0 ? pidNum : null;
+  const startedAt = props.ExecMainStartTimestamp && props.ExecMainStartTimestamp.trim() !== ''
+    ? props.ExecMainStartTimestamp.trim()
+    : null;
+
+  // systemd は値がないとき "[not set]" や空文字を返す。数値として読めないものは null にする（0 にしない）。
+  const toCount = (value) => (/^[0-9]+$/.test(String(value ?? '').trim()) ? Number(value) : null);
+
+  return {
+    name: zone,
+    unit: `seamless-zone@${zone}.service`,
+    activeState: props.ActiveState || 'unknown',
+    subState: props.SubState || 'unknown',
+    pid,
+    startedAt,
+    execPath: parseExecStartPath(props.ExecStart),
+    cpuUsageNSec: pid === null ? null : toCount(props.CPUUsageNSec),
+    memoryBytes: pid === null ? null : toCount(props.MemoryCurrent),
+    restarts: toCount(props.NRestarts),
+  };
+}
+
+function defaultRunSync(command, args) {
+  return execFileSync(command, args, { encoding: 'utf8' });
+}
+
+function buildLogsInvocation(config, zone) {
+  if (config.logMode === 'file') {
+    const logPath = path.join(config.logsDir, `ZoneServer-${zone}.log`);
+    return { command: 'tail', args: ['-n', '100', '-F', logPath] };
+  }
+  return {
+    command: 'journalctl',
+    args: ['-u', `seamless-zone@${zone}.service`, '-f', '-n', '100', '--no-pager'],
+  };
+}
+
+function executeCommand(parsed, config, deps = {}) {
+  const runSync = deps.runSync || defaultRunSync;
+  const spawnProc = deps.spawnProc || spawn;
+  const validZones = listValidZones(config.zonesDir);
+
+  if (parsed.cmd === 'status') {
+    const zones = validZones.map((zone) => {
+      const unit = `seamless-zone@${zone}.service`;
+      const out = runSync('systemctl', [
+        'show',
+        unit,
+        '--property=ActiveState,SubState,MainPID,ExecMainStartTimestamp,ExecStart,CPUUsageNSec,MemoryCurrent,NRestarts',
+        '--no-pager',
+      ]);
+      return parseSystemctlShow(zone, out);
+    });
+    return { type: 'json', payload: { zones } };
+  }
+
+  validateZoneName(parsed.zone, validZones);
+  const unit = `seamless-zone@${parsed.zone}.service`;
+
+  if (parsed.cmd === 'start' || parsed.cmd === 'stop' || parsed.cmd === 'restart') {
+    const cmd = config.useSudo ? 'sudo' : 'systemctl';
+    const args = config.useSudo
+      ? ['-n', 'systemctl', parsed.cmd, unit]
+      : [parsed.cmd, unit];
+    runSync(cmd, args);
+    return { type: 'json', payload: { ok: true, command: parsed.cmd, zone: parsed.zone, unit } };
+  }
+
+  if (parsed.cmd === 'logs') {
+    const invocation = buildLogsInvocation(config, parsed.zone);
+    return { type: 'stream', invocation, spawnProc };
+  }
+
+  throw new Error(`Unhandled command: ${parsed.cmd}`);
+}
+
+function runCli() {
+  let config;
+  let parsed;
+  try {
+    config = loadConfig(process.env);
+    parsed = parseCommandArgs(process.argv.slice(2), process.env.SSH_ORIGINAL_COMMAND);
+    const result = executeCommand(parsed, config);
+
+    if (result.type === 'json') {
+      process.stdout.write(`${JSON.stringify(result.payload)}\n`);
+      process.exit(0);
+    }
+
+    if (result.type === 'stream') {
+      const child = result.spawnProc(result.invocation.command, result.invocation.args, {
+        stdio: ['ignore', 'inherit', 'inherit'],
+      });
+
+      const terminateChild = () => {
+        if (!child.killed) {
+          child.kill('SIGTERM');
+        }
+      };
+
+      process.stdin.resume();
+      process.stdin.on('end', terminateChild);
+      process.stdin.on('close', terminateChild);
+      process.on('SIGHUP', terminateChild);
+      process.on('SIGTERM', terminateChild);
+      process.on('SIGINT', terminateChild);
+
+      child.on('exit', (code) => {
+        process.exit(code === null ? 0 : code);
+      });
+      child.on('error', (err) => {
+        process.stderr.write(`${JSON.stringify({ error: err.message })}\n`);
+        process.exit(1);
+      });
+    }
+  } catch (err) {
+    process.stderr.write(`${JSON.stringify({ error: err.message })}\n`);
+    process.exit(1);
+  }
+}
+
+if (require.main === module) {
+  runCli();
+}
+
+module.exports = {
+  ALLOWED_COMMANDS,
+  buildLogsInvocation,
+  executeCommand,
+  listValidZones,
+  loadConfig,
+  parseCommandArgs,
+  parseExecStartPath,
+  parseSystemctlShow,
+  validateZoneName,
+};

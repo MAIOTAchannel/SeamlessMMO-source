@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="status-root" class="frost-status-root" picking-mode="Ignore">
+        <ui:VisualElement name="status" class="frost-status frost-hud-text">
+            <ui:VisualElement class="frost-status__row">
+                <ui:Label name="hp-label" class="frost-status__note" />
+                <ui:Label name="hp-text" class="frost-status__value" />
+            </ui:VisualElement>
+            <ui:VisualElement name="hp-host" />
+            <ui:VisualElement class="frost-status__row">
+                <ui:Label name="mp-label" class="frost-status__note" />
+                <ui:Label name="mp-text" class="frost-status__value" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mp-host" />
+        </ui:VisualElement>
+        <ui:VisualElement name="status-progress" class="frost-status-progress frost-hud-text">
+            <ui:VisualElement class="frost-status__row">
+                <ui:Label name="level" class="frost-status__label" />
+                <ui:Label name="exp-text" class="frost-status__note" />
+            </ui:VisualElement>
+            <ui:VisualElement name="exp-host" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

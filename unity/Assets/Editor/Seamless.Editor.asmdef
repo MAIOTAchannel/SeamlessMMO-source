@@ -1,0 +1,6 @@
+{
+  "name": "Seamless.Editor",
+  "references": ["Seamless.Shared", "Seamless.Server", "Seamless.Client", "Unity.Addressables.Editor", "Unity.TextMeshPro", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

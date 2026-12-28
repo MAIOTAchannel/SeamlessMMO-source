@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "Complete-NotebookMachineAuthCertificate.ps1",
+      "sha256": "306ADBA28DFDB3B1B099BBE0DF8D1A1949DC568E81400A0987BBE0439BD2949C"
+    },
+    {
+      "path": "Inspect-NotebookMachineAuthCertificate.ps1",
+      "sha256": "54726AFEBF2DDF4E866619019218640A1F93FB89BBE150299B221C5BDA7C315E"
+    },
+    {
+      "path": "MachineCertificate.Common.ps1",
+      "sha256": "F79295F8EABFE0A401E0CDF70AAD062978E1B0A3ED753DC2F0C420EBFB77D130"
+    },
+    {
+      "path": "Provision-NotebookMachineAuthCertificate.ps1",
+      "sha256": "472D2195DDBA13CD8D55C7D65AA3BCC281D9112D99B64F0133DE8F3D1E0BC269"
+    },
+    {
+      "path": "PublicRsaIdentity.cs",
+      "sha256": "3480081EDE9B50BAA4CCC55CD5A5BB1F2A8B5502DE32D4831E19180513A354EC"
+    },
+    {
+      "path": "README.md",
+      "sha256": "00FCC78CF95D0879476DBF6633F1D819762E3C67556DFAE2D639148AD4ECB1A9"
+    },
+    {
+      "path": "Test-MachineCertificatePure.ps1",
+      "sha256": "BD5B0B625979D04C691D0DAB79C3E55129983189ECB70450EE2ADAD1C09C1AB3"
+    }
+  ]
+}

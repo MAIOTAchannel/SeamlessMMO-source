@@ -1,0 +1,716 @@
+/* メニュー枠・アバター空間・各ページ共通 */
+.frost-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+}
+
+.frost-menu__bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.frost-menu__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 48px 14px 48px;
+}
+
+.frost-menu__tabs {
+    flex-shrink: 1;
+}
+
+.frost-menu__gold {
+    font-size: 20px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    margin-left: 20px;
+}
+
+.frost-menu__body {
+    flex-grow: 1;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+.frost-menu__stage {
+    width: 44%;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px 48px 48px;
+}
+
+.frost-menu__left-overlay {
+    position: absolute;
+    left: 48px;
+    top: 32px;
+    bottom: 64px;
+    justify-content: center;
+}
+
+.frost-avatar {
+    flex-grow: 1;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.frost-avatar__image {
+    width: 100%;
+    height: 100%;
+}
+
+.frost-avatar__placeholder {
+    position: absolute;
+    -unity-text-align: middle-center;
+}
+
+/* 右側: 画面端から溶け込む白い面（角丸カードにしない） */
+.frost-menu__sheet {
+    width: 56%;
+    padding: 28px 56px 64px 44px;
+    border-left-width: 1px;
+    border-left-color: var(--frost-line);
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.frost-menu__sheet--wide {
+    width: 100%;
+    padding-left: 64px;
+    border-left-width: 0;
+}
+
+.frost-menu__page-host {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.frost-menu__page-host > TemplateContainer {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.frost-menu__footer {
+    position: absolute;
+    right: 48px;
+    bottom: 20px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.frost-menu__keyhint {
+    display: none;
+    font-size: var(--frost-size-note);
+    color: var(--frost-ink-2);
+}
+
+/* ---- キャラクターページ ---- */
+.frost-char {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.frost-char__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.frost-char__class-title {
+    font-size: var(--frost-size-title);
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-char__level {
+    font-size: 24px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-char__exp-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.frost-char__stats {
+    flex-direction: row;
+    margin-top: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-color: var(--frost-line);
+}
+
+.frost-char__stat {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.frost-char__stat-label {
+    font-size: 13px;
+    color: var(--frost-ink-2);
+}
+
+.frost-char__stat-value {
+    font-size: 22px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    margin-top: 2px;
+}
+
+.frost-char__section-title {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: var(--frost-ink-2);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-char__class-row {
+    flex-direction: row;
+    align-items: center;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--frost-line);
+}
+
+.frost-char__class-btn {
+    padding: 8px 18px;
+    margin: 0 4px 0 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-left-width: 0;
+    border-bottom-width: 3px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+    color: var(--frost-ink-2);
+    font-size: 16px;
+}
+
+.frost-char__class-btn:hover {
+    color: var(--frost-ink);
+}
+
+.frost-char__class-btn--active {
+    color: var(--frost-ink);
+    border-bottom-width: 3px;
+    border-bottom-color: var(--frost-accent);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-char__loadout {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.frost-char__orb--armed {
+    border-width: 3px;
+    border-color: var(--frost-accent);
+}
+
+.frost-char__scroll {
+    flex-grow: 1;
+    margin-top: 6px;
+}
+
+.frost-char__equip-slots {
+    flex-direction: column;
+}
+
+.frost-char__equip-slot {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.frost-char__equip-slot--selected .frost-char__equip-slot-name {
+    color: var(--frost-accent);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-char__equip-meta {
+    margin-left: 12px;
+    flex-direction: column;
+}
+
+.frost-char__equip-slot-name {
+    font-size: 13px;
+    color: var(--frost-ink-2);
+}
+
+.frost-char__equip-item-name {
+    font-size: 16px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-char__candidate-list {
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+.frost-char__skill-name {
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-char__skill-state {
+    font-size: var(--frost-size-note);
+    color: var(--frost-ink-2);
+}
+
+.frost-char__skill-state--ok {
+    color: var(--frost-ok);
+}
+
+.frost-char__skill-state--warn {
+    color: var(--frost-warn);
+}
+
+/* 汎用リストページ共通 */
+.frost-page {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.frost-page__title {
+    flex-shrink: 0;
+    font-size: 32px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    margin-bottom: 6px;
+}
+
+.frost-page__sub {
+    flex-shrink: 0;
+    font-size: var(--frost-size-note);
+    color: var(--frost-ink-2);
+    margin-bottom: 14px;
+    white-space: normal;
+}
+
+.frost-page__scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.frost-page__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.frost-page__action {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 14px;
+    margin-bottom: 6px;
+    padding: 5px 14px;
+    background-color: var(--frost-paper);
+    border-width: 1px;
+    border-color: var(--frost-line);
+}
+
+.frost-page__action-label {
+    margin-left: 0;
+    font-size: 15px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-page__action--disabled {
+    opacity: 0.45;
+}
+
+/* ---- バッグページ ---- */
+.frost-bag {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.frost-bag__toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--frost-line);
+}
+
+.frost-bag__sortbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.frost-bag__filters {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.frost-bag__chip {
+    padding: 8px 18px;
+    margin: 0 4px 0 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-left-width: 0;
+    border-bottom-width: 3px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+    color: var(--frost-ink-2);
+    font-size: 16px;
+}
+
+.frost-bag__chip:hover {
+    color: var(--frost-ink);
+}
+
+.frost-bag__chip--active {
+    border-top-width: 0;
+    border-right-width: 0;
+    border-left-width: 0;
+    border-bottom-width: 3px;
+    border-bottom-color: var(--frost-accent);
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-bag__sortbar .frost-bag__chip {
+    padding: 4px 12px;
+    font-size: 14px;
+    color: var(--frost-ink-3);
+    border-bottom-width: 2px;
+}
+
+.frost-bag__sortbar .frost-bag__chip:hover {
+    color: var(--frost-ink);
+}
+
+.frost-bag__sortbar .frost-bag__chip--active {
+    color: var(--frost-ink);
+    border-bottom-width: 2px;
+    border-bottom-color: var(--frost-ink);
+}
+
+.frost-bag__scroll {
+    flex-grow: 1;
+    margin-bottom: 12px;
+}
+
+.frost-bag__grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.frost-bag__tile {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.frost-bag__detail {
+    padding: 16px 20px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+    flex-direction: column;
+}
+
+.frost-bag__detail-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.frost-bag__detail-name {
+    font-size: 20px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-bag__detail-diff {
+    font-size: 16px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    margin-bottom: 4px;
+}
+
+.frost-bag__detail-diff--up {
+    color: var(--frost-ok);
+}
+
+.frost-bag__detail-diff--down {
+    color: var(--frost-hp-low);
+}
+
+.frost-bag__actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.frost-bag__overlay-diff {
+    padding: 8px 14px;
+    background-color: var(--frost-glass);
+    border-left-width: 3px;
+    border-left-color: var(--frost-accent);
+    font-size: 18px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+/* ---- 汎用リストページ補助 (F8) ---- */
+.frost-page__chips {
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--frost-line);
+}
+
+.frost-page__extra {
+    margin-bottom: 10px;
+}
+
+.frost-page__detail-text {
+    font-size: 15px;
+    color: var(--frost-ink);
+    white-space: normal;
+}
+
+.frost-row--muted {
+    opacity: 0.58;
+}
+
+/* ---- UI配置編集モード (F9) ---- */
+.frost-menu--layout-edit .frost-menu__bg {
+    display: none;
+}
+
+.frost-menu--layout-edit .frost-menu__top {
+    background-color: var(--frost-glass);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--frost-line);
+}
+
+.frost-menu--layout-edit .frost-menu__body {
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px 48px 56px 48px;
+}
+
+.frost-menu--layout-edit .frost-menu__sheet--wide {
+    width: 520px;
+    max-height: 460px;
+    padding: 20px 24px 20px 24px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+}
+
+/* ---- 設定ページ (F9) ---- */
+.frost-settings {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.frost-settings__categories {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--frost-line);
+}
+
+.frost-settings__cat {
+    padding: 8px 14px;
+    margin: 0 4px 0 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-left-width: 0;
+    border-bottom-width: 3px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+    color: var(--frost-ink-2);
+    font-size: 15px;
+}
+
+.frost-settings__cat:hover {
+    color: var(--frost-ink);
+}
+
+.frost-settings__cat--active {
+    color: var(--frost-ink);
+    border-bottom-width: 3px;
+    border-bottom-color: var(--frost-accent);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-settings__scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    margin-bottom: 10px;
+}
+
+.frost-settings__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 46px;
+    min-height: 46px;
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 3px;
+    border-left-color: rgba(0, 0, 0, 0);
+}
+
+.frost-settings__row.frost-row--selected {
+    background-color: var(--frost-paper);
+    border-left-width: 3px;
+    border-left-color: var(--frost-accent);
+}
+
+.frost-settings__label {
+    flex-grow: 1;
+    font-size: 16px;
+    color: var(--frost-ink);
+    margin-right: 12px;
+}
+
+.frost-settings__label--restart {
+    color: var(--frost-ink-2);
+}
+
+.frost-settings__control {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    width: 340px;
+    flex-shrink: 0;
+}
+
+.frost-settings__slider {
+    flex-grow: 1;
+    margin-left: 8px;
+    margin-right: 10px;
+}
+
+.frost-settings__slider .unity-base-slider__tracker {
+    height: 4px;
+    margin-top: -2px;
+    background-color: var(--frost-line);
+    border-width: 0;
+}
+
+.frost-settings__slider .unity-base-slider__dragger {
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    background-color: var(--frost-accent);
+    border-width: 0;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+}
+
+.frost-settings__value {
+    min-width: 84px;
+    font-size: 15px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-right;
+}
+
+.frost-settings__step-btn {
+    padding: 2px 10px;
+    background-color: var(--frost-paper);
+    border-width: 1px;
+    border-color: var(--frost-line);
+    color: var(--frost-ink);
+    font-size: 14px;
+}
+
+.frost-settings__choice-value {
+    min-width: 150px;
+    margin-left: 8px;
+    margin-right: 8px;
+    font-size: 15px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    -unity-text-align: middle-center;
+}
+
+.frost-settings__footer {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+    flex-direction: column;
+}
+
+.frost-settings__desc {
+    font-size: 14px;
+    color: var(--frost-ink-2);
+    white-space: normal;
+}
+
+.frost-settings__actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.frost-settings__action-chip {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 14px;
+    margin-left: 10px;
+    background-color: var(--frost-paper);
+    border-width: 1px;
+    border-color: var(--frost-line);
+}
+
+.frost-settings__action-chip--primary {
+    border-width: 2px;
+    border-color: var(--frost-accent);
+}
+
+.frost-settings__action-text {
+    margin-left: 0;
+    font-size: 14px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}

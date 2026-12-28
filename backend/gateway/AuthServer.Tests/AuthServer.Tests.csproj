@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+    <PackageReference Include="prometheus-net" Version="8.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="TlsCertificateLoaderTests.cs" />
+    <ProjectReference Include="../AuthServer/AuthServer.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="../AuthServer/UserStore.cs" Link="AuthServer/UserStore.cs" />
+    <Compile Include="../AuthServer/PasswordHasher.cs" Link="AuthServer/PasswordHasher.cs" />
+    <Compile Include="../AuthServer/AuthMetrics.cs" Link="AuthServer/AuthMetrics.cs" />
+    <Compile Include="../AuthServer/AuthCredentials.cs" Link="AuthServer/AuthCredentials.cs" />
+    <Compile Include="../AuthServer/AuthServerOptions.cs" Link="AuthServer/AuthServerOptions.cs" />
+    <Compile Include="../AuthServer/AuthProxyTrust.cs" Link="AuthServer/AuthProxyTrust.cs" />
+    <Compile Include="../AuthServer/AuthRateLimitKeys.cs" Link="AuthServer/AuthRateLimitKeys.cs" />
+    <Compile Include="../AuthServer/ControlPanelUsersCli.cs" Link="AuthServer/ControlPanelUsersCli.cs" />
+    <Compile Include="../AuthServer/AuthGrpcService.cs" Link="AuthServer/AuthGrpcService.cs" />
+    <Compile Include="../AuthServer/AuthEventLog.cs" Link="AuthServer/AuthEventLog.cs" />
+    <Compile Include="../AuthServer/AuthTokenValidation.cs" Link="AuthServer/AuthTokenValidation.cs" />
+    <Compile Include="../AuthServer/LoginRateLimiter.cs" Link="AuthServer/LoginRateLimiter.cs" />
+  </ItemGroup>
+</Project>

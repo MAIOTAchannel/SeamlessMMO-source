@@ -1,0 +1,52 @@
+# kube-prometheus-stack の Grafana 設定（R7：制御パネルへの埋め込み）
+#
+# 適用（Pi の上で。導入済みの版 87.19.0 を変えず、既存の values を引き継ぐ）:
+#   helm upgrade kube-prom prometheus-community/kube-prometheus-stack \
+#     --version 87.19.0 -n monitoring --reuse-values -f grafana-values.yaml
+#
+# <...> の 2 か所を実環境の値に置き換えて使う。置き換えたファイルはコミットしない。
+#   <your-team>               Cloudflare Access のチーム名（パネルの panel-config と同じ）
+#   <your-grafana-access-aud> Grafana 用に作った Access アプリケーションの AUD タグ
+#                             （パネル用の AUD とは別の値）
+#
+# 変えるのは「埋め込みの許可」と「Access の JWT による本人確認」だけにしてある。
+# root_url、cookie_secure、ログイン画面の無効化は入れていない。入れると、LAN（NodePort 30030、http）
+# から管理者としてログインする今の経路が使えなくなるため。README の「入れていない設定」を参照。
+
+grafana:
+  grafana.ini:
+    security:
+      # 既定では X-Frame-Options: deny が付き、iframe に表示できない。
+      allow_embedding: true
+      # 埋め込める親をパネルのホスト名だけに限る。frame-ancestors だけを送り、
+      # スクリプトなどの制限は足さない（Grafana の画面の動作を変えないため）。
+      content_security_policy: true
+      content_security_policy_template: "frame-ancestors https://mmopanel.maiotanet.work"
+
+    users:
+      # JWT で初めて入った利用者を自動で作るときの権限。
+      auto_assign_org: true
+      auto_assign_org_role: Viewer
+
+    auth.jwt:
+      enabled: true
+      # Cloudflare Access が全要求に付けるヘッダー。Cloudflare を通らない要求（LAN）には付かないので、
+      # LAN からは今までどおりログイン画面になる。
+      header_name: Cf-Access-Jwt-Assertion
+      jwk_set_url: "https://<your-team>.cloudflareaccess.com/cdn-cgi/access/certs"
+      cache_ttl: 60m
+      email_claim: email
+      username_claim: email
+      auto_sign_up: true
+      # 署名に加えて、発行者と AUD が一致することを求める。Access のポリシーを付け忘れても、
+      # 別のアプリケーション向けの JWT では入れない。
+      # Cloudflare Access の aud は配列で入る。Grafana 13.1.1 で一致することを適用時に確かめる。
+      expect_claims: '{"iss":"https://<your-team>.cloudflareaccess.com","aud":["<your-grafana-access-aud>"]}'
+      # JWT で入った利用者は、上の auto_assign_org_role の Viewer になる。Explore と編集はできない（設計書 §8 の 6）。
+      # role_attribute_path に "'Viewer'" を書く方法は、grafana.ini に書き出すと引用符が外れて
+      # JMESPath の項目参照になり、Grafana 13.1.1 で jwt.invalid_role になった（2026-11-17 実測）。
+      # 役割は JWT から取らず、既定の役割に任せる。--reuse-values は前の値を引き継ぐので、空と false を明示する。
+      role_attribute_path: ""
+      role_attribute_strict: false
+      skip_org_role_sync: false
+      allow_assign_grafana_admin: false

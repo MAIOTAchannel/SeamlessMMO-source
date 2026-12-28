@@ -1,0 +1,602 @@
+[
+  {
+    "name": "claims/create absent",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/create plain",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/create json suffix",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/create invalid charset",
+    "path": "/api/progress/lifecycle-recovery/claims/create",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/current-consumer absent",
+    "path": "/api/progress/lifecycle-recovery/claims/current-consumer",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/current-consumer plain",
+    "path": "/api/progress/lifecycle-recovery/claims/current-consumer",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/current-consumer json suffix",
+    "path": "/api/progress/lifecycle-recovery/claims/current-consumer",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/current-consumer invalid charset",
+    "path": "/api/progress/lifecycle-recovery/claims/current-consumer",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/checkpoint absent",
+    "path": "/api/progress/lifecycle-recovery/claims/checkpoint",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/checkpoint plain",
+    "path": "/api/progress/lifecycle-recovery/claims/checkpoint",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/checkpoint json suffix",
+    "path": "/api/progress/lifecycle-recovery/claims/checkpoint",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/checkpoint invalid charset",
+    "path": "/api/progress/lifecycle-recovery/claims/checkpoint",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/takeover absent",
+    "path": "/api/progress/lifecycle-recovery/claims/takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/takeover plain",
+    "path": "/api/progress/lifecycle-recovery/claims/takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/takeover json suffix",
+    "path": "/api/progress/lifecycle-recovery/claims/takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/takeover invalid charset",
+    "path": "/api/progress/lifecycle-recovery/claims/takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/terminal-cleanup-takeover absent",
+    "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/terminal-cleanup-takeover plain",
+    "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/terminal-cleanup-takeover json suffix",
+    "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/terminal-cleanup-takeover invalid charset",
+    "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/complete absent",
+    "path": "/api/progress/lifecycle-recovery/claims/complete",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/complete plain",
+    "path": "/api/progress/lifecycle-recovery/claims/complete",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/complete json suffix",
+    "path": "/api/progress/lifecycle-recovery/claims/complete",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "claims/complete invalid charset",
+    "path": "/api/progress/lifecycle-recovery/claims/complete",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "completions/query absent",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "completions/query plain",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "completions/query json suffix",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "completions/query invalid charset",
+    "path": "/api/progress/lifecycle-recovery/completions/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/inspect absent",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/inspect",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/inspect plain",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/inspect",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/inspect json suffix",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/inspect",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/inspect invalid charset",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/inspect",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-close absent",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-close",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-close plain",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-close",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-close json suffix",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-close",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-close invalid charset",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-close",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-switch absent",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-switch",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-switch plain",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-switch",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-switch json suffix",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-switch",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/advance-switch invalid charset",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/advance-switch",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/prepared-cancel absent",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/prepared-cancel",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/prepared-cancel plain",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/prepared-cancel",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/prepared-cancel json suffix",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/prepared-cancel",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "lifecycle/prepared-cancel invalid charset",
+    "path": "/api/progress/lifecycle-recovery/lifecycle/prepared-cancel",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/lease absent",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/lease plain",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/lease json suffix",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/lease invalid charset",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/submit absent",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/submit",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/submit plain",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/submit",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/submit json suffix",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/submit",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-events/submit invalid charset",
+    "path": "/api/progress/lifecycle-recovery/recovered-events/submit",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/lease absent",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/lease plain",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/lease json suffix",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/lease invalid charset",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/lease",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/query absent",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/query plain",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/query json suffix",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/example+json"
+    },
+    "body": {}
+  },
+  {
+    "name": "recovered-gather/query invalid charset",
+    "path": "/api/progress/lifecycle-recovery/recovered-gather/query",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=no-such-charset"
+    },
+    "body": {}
+  }
+]

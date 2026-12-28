@@ -1,0 +1,70 @@
+[
+  {
+    "parallel": [
+      {
+        "path": "/health",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "capture": {
+          "g": "Generation"
+        },
+        "generated": {
+          "Generation": "generation"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/session",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "handoff",
+          "SessionId": "session"
+        }
+      }
+    ]
+  },
+  {
+    "sql": "UPDATE trade_proof.service_state SET generation=generation WHERE generation=${g} AND generation=${generated:generation:0}"
+  },
+  {
+    "sql": "SELECT 1/0",
+    "sqlstate": "22012"
+  },
+  {
+    "switch": "ref"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "handoff",
+      "SessionId": "session"
+    }
+  },
+  {
+    "switch": "cpp"
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "handoff",
+      "SessionId": "session"
+    }
+  },
+  {
+    "path": "/health",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  }
+]

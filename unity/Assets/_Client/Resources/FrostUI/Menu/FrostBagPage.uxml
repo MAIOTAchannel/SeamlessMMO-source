@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="bag-page" class="frost-bag">
+        <ui:VisualElement class="frost-bag__toolbar">
+            <ui:VisualElement name="filter-row" class="frost-bag__filters" />
+            <ui:Label name="kind-count" class="frost-note" />
+        </ui:VisualElement>
+        <ui:VisualElement class="frost-bag__sortbar">
+            <ui:VisualElement name="sort-row" class="frost-bag__filters" />
+            <ui:Button name="sort-dir-btn" class="frost-bag__chip" text="昇順" />
+        </ui:VisualElement>
+        <ui:ScrollView name="grid-scroll" class="frost-bag__scroll">
+            <ui:Label name="empty-label" class="frost-note frost-hidden" />
+            <ui:VisualElement name="tile-grid" class="frost-bag__grid" />
+        </ui:ScrollView>
+        <ui:VisualElement name="detail-box" class="frost-bag__detail frost-paper">
+            <ui:VisualElement class="frost-bag__detail-head">
+                <ui:Label name="detail-name" class="frost-bag__detail-name" />
+                <ui:Label name="detail-meta" class="frost-note" />
+            </ui:VisualElement>
+            <ui:Label name="detail-diff" class="frost-bag__detail-diff frost-hidden" />
+            <ui:Label name="detail-stack" class="frost-note" />
+            <ui:Label name="detail-equipped" class="frost-note frost-hidden" />
+            <ui:VisualElement class="frost-bag__actions">
+                <ui:VisualElement name="primary-action" class="frost-page__action">
+                    <ui:Label class="frost-key frost-key--small" text="F" picking-mode="Ignore" />
+                    <ui:Label name="primary-action-label" class="frost-page__action-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="discard-hint" class="frost-note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

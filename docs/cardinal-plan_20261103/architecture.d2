@@ -1,0 +1,80 @@
+direction: right
+operator: 運営者 {
+  shape: person
+}
+muse: Muse と運営制御 {
+  ui: 主窓口と履歴
+  chief: 集中統括 大規模モデル
+  local: 地域分析 小型モデル群
+  workflow: 受付 制作 検証 適用 復旧
+  guard: 共有ロック 停止 実行前確認
+  history: 判断 変更 適用 案件 {
+    shape: cylinder
+  }
+}
+audit: 独立監査と停止権
+game: ゲームサービス {
+  state: 移動 戦闘 進行 資産の正本 {
+    shape: cylinder
+  }
+  command: 認証済み専用操作
+  observe: .NET収集 集計
+}
+evidence: 監査証拠と既存検索API {
+  shape: cylinder
+}
+catalog: SEP21 有効版と停止の正本
+delivery: SEP23 素材とClient配送
+panel: 既存サーバーパネル
+operator -> muse.ui: 未確認 規則採用と判断不能案件 {
+  style.stroke-dash: 3
+}
+game.state -> game.observe: 未確認 観測集計 {
+  style.stroke-dash: 3
+}
+game.state -> evidence: 既存監査の記録経路 範囲限定
+game.observe -> muse.local: 未確認 集計snapshot {
+  style.stroke-dash: 3
+}
+muse.local -> muse.chief: 未確認 地域分析 {
+  style.stroke-dash: 3
+}
+evidence -> muse.chief: 未確認 認証済み調査 {
+  style.stroke-dash: 3
+}
+muse.chief -> muse.workflow: 未確認 判断と候補 {
+  style.stroke-dash: 3
+}
+muse.workflow -> audit: 未確認 対象版と試験証拠 {
+  style.stroke-dash: 3
+}
+audit -> muse.guard: 未確認 拒否と停止 {
+  style.stroke-dash: 3
+}
+muse.guard -> muse.workflow: 未確認 許可範囲と停止状態 {
+  style.stroke-dash: 3
+}
+muse.workflow -> game.command: 未確認 許可済み専用操作 {
+  style.stroke-dash: 3
+}
+game.command -> game.state: 未確認 期待版とreceipt {
+  style.stroke-dash: 3
+}
+muse.workflow -> catalog: 未確認 有効化と停止要求 {
+  style.stroke-dash: 3
+}
+catalog -> game.command: 未確認 scope fence {
+  style.stroke-dash: 3
+}
+catalog -> delivery: 未確認 同一manifest {
+  style.stroke-dash: 3
+}
+muse.workflow -> muse.history: 未確認 判断と結果の記録 {
+  style.stroke-dash: 3
+}
+game.command -> muse.workflow: 未確認 receiptと効果確認 {
+  style.stroke-dash: 3
+}
+muse.ui -> panel: 未確認 対象版付き詳細リンク {
+  style.stroke-dash: 3
+}

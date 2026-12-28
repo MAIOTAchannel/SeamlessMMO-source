@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#E9EEF3;width:1920px;height:1080px;display:flex;flex-wrap:wrap;gap:24px;padding:40px;box-sizing:border-box;align-content:flex-start}
+.t{width:176px;height:176px;border-radius:6px;position:relative;background:radial-gradient(circle at 50% 38%, rgba(var(--c),.55), rgba(var(--c),.12) 55%, #18202a 100%), #18202a;box-shadow: inset 0 0 0 1px rgba(var(--c),.8), inset 0 0 0 3px rgba(0,0,0,.4), 0 4px 10px rgba(0,0,0,.25)}
+.t img{position:absolute;left:6%;top:6%;width:88%;height:88%}
+</style><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+const keys = ["sword", "cloakOld", "cloakNew", "potionRed", "potionBlue", "ore", "crystal", "ring", "bow", "scroll",
+  "hide", "shield", "herb", "boots", "key", "gauntlet", "staff", "helm", "amulet"];
+const icons = Object.fromEntries(keys.map((k) => [k, `icons/${k}.png`]));
+const cols = ["92,156,230","160,123,230","87,181,138","154,165,179","240,172,82"];
+Object.entries(icons).forEach(([k,v],i)=>{const d=document.createElement("div");d.className="t";d.style.setProperty("--c",cols[i%5]);d.innerHTML=`<img src="${v}">`;document.body.appendChild(d);});
+Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>{window.done=true;});
+</script></body></html>

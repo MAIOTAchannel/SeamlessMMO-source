@@ -1,0 +1,3 @@
+# ZoneServer / Client の起動引数（行ごと）。ローカル環境のみで保持し、コミットしない。
+launch-args.json
+launch-args.json.*.tmp

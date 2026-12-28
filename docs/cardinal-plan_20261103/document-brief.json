@@ -1,0 +1,60 @@
+{
+  "purpose": "集中型カーディナルの設計と実装順序と受入計画",
+  "audience": "運営者と実装担当",
+  "request_ref": "goal-objective.md",
+  "final_delivery_required": true,
+  "deliverable_role": "final_artifact",
+  "format": "Repository Markdown with editable D2 and rendered SVG/PNG",
+  "template_status": "none",
+  "template_ref": null,
+  "source_refs": [
+    "source-manifest.json"
+  ],
+  "editable_required": true,
+  "visual_check_required": true,
+  "visual_check_reason": "構成図のラベル、接続、境界を最終PNGで確認する",
+  "final_owner": "root",
+  "acceptance": [
+    {
+      "id": "P01",
+      "text": "原要求の全機能、制約、段階、受入条件を計画に対応付ける",
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "id": "P02",
+      "text": "現行ソースと計画と未確認を区別し参照版を残す",
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "id": "P03",
+      "text": "正本、権限、冪等性、障害、復旧の整合を別文脈で確認する",
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "id": "P04",
+      "text": "D2とPNG/SVGの図が読めて境界・接続が本文と一致する",
+      "categories": [
+        "display",
+        "editable"
+      ]
+    },
+    {
+      "id": "P05",
+      "text": "MarkdownとD2が編集可能でローカル参照を解決できる",
+      "categories": [
+        "editable"
+      ]
+    }
+  ],
+  "scope": "Planning artifacts only; no implementation, deployment, invitation, sanctions, or billing",
+  "dispatch_allowed": false,
+  "model_selection": "not_finalized",
+  "runtime_status": "not_checked",
+  "write_limit": "Only this new plan directory; no OS-enforced filesystem sandbox; no global write detection claimed"
+}

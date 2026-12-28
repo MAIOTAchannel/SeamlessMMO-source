@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: progress
+spec:
+  template:
+    spec:
+      containers:
+        - name: progress
+          env:
+            - name: PROGRESS_REWARD_CATALOG_PATH
+              value: /run/seamless-progress-rewards/reward-catalog.json
+          volumeMounts:
+            - name: progress-reward-catalog
+              mountPath: /run/seamless-progress-rewards
+              readOnly: true
+      volumes:
+        - name: progress-reward-catalog
+          configMap:
+            name: progress-reward-catalog

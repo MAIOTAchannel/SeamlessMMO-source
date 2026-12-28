@@ -1,0 +1,5 @@
+{
+  "name": "Seamless.Shared",
+  "references": ["Unity.Addressables", "Unity.ResourceManager", "Unity.InputSystem", "Unity.Behavior"],
+  "autoReferenced": true
+}

@@ -1,0 +1,325 @@
+# backend (.NET 4 services) CI/CD.
+#   CI : self-hosted [windows-ci](amd64) で test と build。arm64 イメージを buildx ビルド → GHCR(private) へ push
+#   CD : Pi 上の self-hosted runner が GHCR から pull して k3s を更新
+#
+# 前提（一度だけ手動セットアップ）:
+#   1. Pi に self-hosted runner を登録（ラベル: pi）… deploy/pi/setup-github-runner.sh
+#   2. k3s に GHCR 読取用の imagePullSecret を作成（名前: ghcr-pull, namespace: default）
+#      kubectl create secret docker-registry ghcr-pull \
+#        --docker-server=ghcr.io --docker-username=MAIOTAchannel \
+#        --docker-password=<GHCR_READ_PAT> -n default
+#   3. auth-secret / gateway-secret / auth-tls を作成（deploy/k8s/secrets.example.yaml）
+#      未作成のまま deploy すると、Auth と Gateway は終了コード 78 で起動を拒否する。
+name: backend-cicd
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'backend/**'
+      - 'unity/Assets/_Shared/Scripts/Networking/BoundedEventChannelPolicy.cs'
+      - 'unity/Assets/_Shared/Scripts/Networking/ZoneTransferSkillHandoffProtocol.cs'
+      - 'unity/Assets/_Shared/Scripts/Networking/ZoneTransferOrchestrationProtocol.cs'
+      - 'unity/Assets/_Server/Scripts/Progress/ZoneLifecycleAuthorityRecord.cs'
+      - 'NuGet.Config'
+      - 'artifacts/nuget/Seamless.LiteNetLib.Bounded.2.1.4-bounded-event-network.3.nupkg'
+      - '.dockerignore'
+      - 'docker-bake.hcl'
+      - '.github/scripts/Invoke-ParallelDotnetTests.ps1'
+      - 'deploy/k8s/**'
+      - '.github/workflows/backend-cicd.yml'
+  workflow_dispatch:
+
+# runner は windows-ci / pi が 1 台ずつなので、同じ ref の実行は 1 本ずつ流す。待機中の古い実行は
+# 新しい push に置き換わる（最新のコミットが前のコミットを含むため）。実行中の deploy は中断しない。
+concurrency:
+  group: backend-cicd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  OWNER: maiotachannel        # GHCR は小文字必須
+
+jobs:
+  # 品質ゲート。ここが落ちたらイメージを push もデプロイもしない
+  # （docs/system-gap-analysis.md 5.1）。
+  test:
+    name: build & test (.NET)
+    runs-on: [self-hosted, windows-ci]
+    # NOTE-SERVER の実行ポリシーはスクリプトを禁止しているため、ステップの一時 .ps1 はポリシーを迂回して実行する。
+    defaults:
+      run:
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # runner サービス（LocalSystem）の PATH には Docker Desktop の CLI が入っていない（NOTE-SERVER はユーザー単位のインストール）。
+      # Testcontainers 以外に docker CLI を直接起動するテストもあるため、見つけて PATH に足す。
+      - name: Put Docker CLI on PATH
+        run: |
+          # 全ユーザー向け（Program Files）とユーザー単位（AppData\Local\Programs）の両方のインストール先を探す。
+          $candidates = @(Join-Path $env:ProgramFiles 'Docker\Docker\resources\bin') +
+            @(Get-ChildItem -Path "$env:SystemDrive\Users\*\AppData\Local\Programs\DockerDesktop\resources\bin" -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          $bin = $candidates | Where-Object { Test-Path (Join-Path $_ 'docker.exe') } | Select-Object -First 1
+          if (-not $bin) { Write-Error 'docker.exe was not found in any Docker Desktop install location.'; exit 1 }
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+          Write-Host "Docker CLI: $bin"
+
+      # サービスのアカウントによっては C:\Program Files\dotnet に書けない（NETWORK SERVICE で失敗した）。
+      # 新しいパッチは runner が必ず書ける永続の tool cache に入れ、次回以降は再利用する。
+      - uses: actions/setup-dotnet@v4
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore backend/gateway/GatewayServer.slnx
+
+      - name: Build (Release)
+        run: dotnet build backend/gateway/GatewayServer.slnx -c Release --no-restore
+
+      # 互いに独立したテストプロジェクトを同時に実行する（直列では約 16 分）。Progress / Legacy は
+      # Testcontainers の PostgreSQL、Auth は実 SQLite、Unit は Redis を使う。E2E はタイミングに敏感なので
+      # この後に単独で流す。
+      # Unit と Progress は同じ ProgressDomain.dll を読み込む。windows-ci runner のアプリケーション制御ポリシーは、
+      # ビルドしたての DLL を 2 プロセスが同時に読み込むと拒否する（0x800711C7）ため、同じ Group で順に流す。
+      - name: Unit, Progress, Auth and Legacy migration tests
+        timeout-minutes: 30
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        run: |
+          & .github/scripts/Invoke-ParallelDotnetTests.ps1 -TimeoutMinutes 25 -Tests @(
+            @{ Name = 'backend-tests';          Group = 'progress-domain'; Project = 'backend/gateway/GatewayServer.Tests/GatewayServer.Tests.csproj' },
+            @{ Name = 'progress-tests';         Group = 'progress-domain'; Project = 'backend/gateway/ProgressServer.Tests/ProgressServer.Tests.csproj' },
+            @{ Name = 'auth-tests';             Project = 'backend/gateway/AuthServer.Tests/AuthServer.Tests.csproj' },
+            @{ Name = 'legacy-migration-tests'; Project = 'backend/gateway/LegacyProgressMigration.Tests/LegacyProgressMigration.Tests.csproj' })
+          exit $LASTEXITCODE
+
+      - name: Restore and build ZoneManager tests
+        run: |
+          dotnet restore backend/gateway/ZoneManagerServer/Tests/ZoneManagerServer.Tests.csproj
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build backend/gateway/ZoneManagerServer/Tests/ZoneManagerServer.Tests.csproj -c Release --no-restore
+          exit $LASTEXITCODE
+
+      - name: ZoneManager tests
+        timeout-minutes: 20
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        run: |
+          & .github/scripts/Invoke-ParallelDotnetTests.ps1 -TimeoutMinutes 18 -Tests @(
+            @{ Name = 'zonemanager-tests'; Group = 'zonemanager'; Project = 'backend/gateway/ZoneManagerServer/Tests/ZoneManagerServer.Tests.csproj' })
+          exit $LASTEXITCODE
+
+      # GatewayRemoteArtifactClosureE2ETests は publish 済み remote Gateway の参照閉包を検査する。
+      # 通常の build では publish/ が出ないので、E2E の前に --no-build で publish だけ行う。
+      - name: Publish remote Gateway artifact
+        run: >-
+          dotnet publish backend/gateway/GatewayServer/GatewayServer.csproj
+          -c Release --no-build
+
+      # Auth / ZoneManager / Gateway を実プロセスで起動して通しで検証する
+      # （docs/system-gap-analysis.md 5.2）。UDP のループバックを使うため runner 内で完結する。
+      - name: End-to-end smoke tests
+        timeout-minutes: 30
+        env:
+          SEAMLESS_TEST_TIMEOUT_SCALE: "2"
+        run: >-
+          dotnet test backend/gateway/E2ETests/E2ETests.csproj
+          -c Release --no-build
+          --logger "trx;LogFileName=backend-e2e-tests.trx"
+          --results-directory artifacts/test-results
+
+      # 推移的依存関係まで含めて既知脆弱性を検査する。検出時は失敗させる。
+      # dotnet list は脆弱性を見つけても終了コード 0 を返すため、出力の行頭 '>' で判定する
+      # （検出時のみ "   > パッケージ名 ... 重大度" の行が出る）。
+      - name: Vulnerability audit (Windows)
+        # windows-ci runner では `bash` が WSL のスタブ (System32\bash.exe) に解決されて起動できないため、
+        # Windows では同梱の PowerShell 5.1 で実行し、Linux runner では従来の bash 版を使う。
+        if: runner.os == 'Windows'
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          dotnet list backend/gateway/GatewayServer.slnx package --vulnerable --include-transitive | Tee-Object -FilePath artifacts/vulnerable-packages.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Select-String -Path artifacts/vulnerable-packages.txt -Pattern '^\s*>' -Quiet) {
+            Write-Host "::error::Vulnerable NuGet packages detected. See the backend-test-results artifact."
+            exit 1
+          }
+
+      - name: Vulnerability audit (Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          dotnet list backend/gateway/GatewayServer.slnx package --vulnerable --include-transitive > artifacts/vulnerable-packages.txt
+          cat artifacts/vulnerable-packages.txt
+          if grep -qE '^[[:space:]]*>' artifacts/vulnerable-packages.txt; then
+            echo "::error::Vulnerable NuGet packages detected. See the backend-test-results artifact."
+            exit 1
+          fi
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: artifacts/
+          if-no-files-found: warn
+
+  build:
+    name: build & push (4 images)
+    needs: test
+    # 自動デプロイは vars.AUTO_DEPLOY == 'true' のときだけ。未設定なら手動起動（workflow_dispatch）だけデプロイする。
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_DEPLOY == 'true'
+    runs-on: [self-hosted, windows-ci]
+    defaults:
+      run:
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+    permissions:
+      contents: read
+      packages: write
+    # docker-bake.hcl の 4 target を 1 つの builder で並列にビルドする。
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put Docker CLI on PATH
+        run: |
+          # 全ユーザー向け（Program Files）とユーザー単位（AppData\Local\Programs）の両方のインストール先を探す。
+          $candidates = @(Join-Path $env:ProgramFiles 'Docker\Docker\resources\bin') +
+            @(Get-ChildItem -Path "$env:SystemDrive\Users\*\AppData\Local\Programs\DockerDesktop\resources\bin" -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          $bin = $candidates | Where-Object { Test-Path (Join-Path $_ 'docker.exe') } | Select-Object -First 1
+          if (-not $bin) { Write-Error 'docker.exe was not found in any Docker Desktop install location.'; exit 1 }
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+          Write-Host "Docker CLI: $bin"
+
+      # LocalSystem にはユーザーの ~/.docker が無く buildx プラグインが見えないため、runner 専用の設定を使う。
+      # tool cache は実行をまたいで残るので、buildx の builder（seamless-ci）の状態もここに保存される。
+      - name: Use a runner-owned Docker CLI config
+        run: |
+          $bin = Split-Path (Get-Command docker -ErrorAction Stop).Source
+          $plugins = @((Join-Path (Split-Path $bin) 'cli-plugins'), (Join-Path (Split-Path (Split-Path (Split-Path $bin))) 'cli-plugins')) |
+            Where-Object { Test-Path (Join-Path $_ 'docker-buildx.exe') } | Select-Object -First 1
+          if (-not $plugins) { Write-Error "docker-buildx.exe was not found next to $bin."; exit 1 }
+          $config = Join-Path $env:RUNNER_TOOL_CACHE 'docker-config'
+          New-Item -ItemType Directory -Force -Path $config | Out-Null
+          $json = ConvertTo-Json -InputObject @{ cliPluginsExtraDirs = @($plugins) }
+          [IO.File]::WriteAllText((Join-Path $config 'config.json'), $json, (New-Object Text.UTF8Encoding $false))
+          Add-Content -Path $env:GITHUB_ENV -Value "DOCKER_CONFIG=$config"
+          Write-Host "Docker CLI plugins: $plugins"
+
+      - uses: docker/setup-qemu-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # builder を実行ごとに作り直さず runner 上に残し、BuildKit のローカルキャッシュを次回へ引き継ぐ。
+      # 以前の type=gha キャッシュは 1 イメージあたり約 3 分を GitHub Actions Cache との転送に使っていた。
+      - name: Ensure persistent buildx builder
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        run: |
+          $names = @(docker buildx ls --format '{{.Name}}')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($names -contains 'seamless-ci') {
+            # 手動で別 driver の同名 builder が作られていたら、専用キャッシュを持つ docker-container で作り直す。
+            $driver = @(docker buildx inspect seamless-ci | Select-String '^Driver:\s+(\S+)' | ForEach-Object { $_.Matches[0].Groups[1].Value })
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($driver -notcontains 'docker-container') {
+              docker buildx rm seamless-ci
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              $names = @()
+            }
+          }
+          if ($names -notcontains 'seamless-ci') {
+            docker buildx create --name seamless-ci --driver docker-container
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          docker buildx inspect seamless-ci --bootstrap
+          exit $LASTEXITCODE
+
+      - name: Build & push (linux/arm64)
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
+        env:
+          IMAGE_PREFIX: ${{ env.REGISTRY }}/${{ env.OWNER }}
+          TAG: ${{ github.sha }}
+        run: |
+          docker buildx bake --builder seamless-ci --push
+          exit $LASTEXITCODE
+
+  # apply する Kustomize base と deploy 手順の静的検証。落ちたら Pi へは適用しない。
+  deploy-config:
+    uses: ./.github/workflows/deploy-config-ci.yml
+
+  deploy:
+    name: deploy to Pi k3s
+    needs: [build, deploy-config]
+    # 自動デプロイは vars.AUTO_DEPLOY == 'true' のときだけ。未設定なら手動起動（workflow_dispatch）だけデプロイする。
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_DEPLOY == 'true'
+    runs-on: [self-hosted, pi]
+    steps:
+      # Pi の SD カードは容量も I/O も細い。deploy に必要なのは manifest と Gateway の skills.json だけなので、
+      # Unity プロジェクト（約3.3GB）を作業ツリーに展開しない。
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /deploy/
+            /backend/gateway/GatewayServer/skills.json
+          sparse-checkout-cone-mode: false
+
+      - name: Apply manifests & roll out new images
+        run: |
+          set -euo pipefail
+          export KUBECONFIG=$HOME/.kube/config
+          TAG=${{ github.sha }}
+          REPO=${{ env.REGISTRY }}/${{ env.OWNER }}
+
+          # レビュー済み base（Progress / Auth / Gateway / ZoneManager / NetworkPolicy）を適用してから、
+          # 各サービスを今回の同一 SHA タグへ更新する。skills.json を repository root から読むため
+          # load restrictor を外して render する（deploy/k8s/secrets.example.yaml 6 節）。
+          OVERLAY=deploy/k8s
+          SERVERS="zonemanager auth progress gateway"
+          # 全サーバーのイメージを同時に pull・展開すると SD カードの I/O が詰まり、kubelet の image GC も
+          # 重なって containerd とプローブがタイムアウトする（2026-10-21）。apply の前にサーバーの
+          # Deployment を pause し、下で 1 つずつ resume して rollout を待つ。失敗時も pause を残さない。
+          set_paused() { kubectl -n default patch deployment/"$1" --type=merge -p "{\"spec\":{\"paused\":$2}}" >/dev/null 2>&1 || true; }
+          resume_all() { for d in $SERVERS; do set_paused "$d" false; done; }
+          trap resume_all EXIT
+          for d in $SERVERS; do set_paused "$d" true; done
+          # manifest の :latest は imagePullPolicy IfNotPresent で Pi に残る古いイメージを掴むため、
+          # apply 前に今回の SHA タグへ書き換える。apply が途中で失敗しても古い :latest で起動しない。
+          kubectl kustomize "$OVERLAY" --load-restrictor LoadRestrictionsNone \
+            | sed -E "s#($REPO/seamless-(auth|gateway|progress|zonemanager)):latest#\1:$TAG#g" \
+            | kubectl apply -f -
+          # SQLite の定期バックアップ（docs/operations-runbook.md 2 章）。
+          kubectl apply -f deploy/k8s/backup-cronjob.yaml
+          # Prometheus 連携（ServiceMonitor）と Grafana ダッシュボードも同期する。
+          kubectl apply -f deploy/k8s/servicemonitors.yaml
+          kubectl apply -f deploy/k8s/monitoring/grafana-dashboard.yaml
+
+          kubectl -n default set image deployment/zonemanager zonemanager=$REPO/seamless-zonemanager:$TAG
+          kubectl -n default set image deployment/auth        auth=$REPO/seamless-auth:$TAG
+          kubectl -n default set image deployment/progress    progress=$REPO/seamless-progress:$TAG
+          kubectl -n default set image deployment/gateway     gateway=$REPO/seamless-gateway:$TAG
+
+          kubectl -n default rollout status statefulset/progress-postgres --timeout=300s
+          kubectl -n default rollout status deployment/redis       --timeout=180s
+          set_paused zonemanager false
+          kubectl -n default rollout status deployment/zonemanager --timeout=180s
+          set_paused auth false
+          kubectl -n default rollout status deployment/auth        --timeout=180s
+          set_paused progress false
+          kubectl -n default rollout status deployment/progress    --timeout=180s
+          set_paused gateway false
+          kubectl -n default rollout status deployment/gateway     --timeout=180s
+
+      - name: Show result
+        run: |
+          export KUBECONFIG=$HOME/.kube/config
+          kubectl -n default get pods -o wide

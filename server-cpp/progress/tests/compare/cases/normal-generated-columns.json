@@ -1,0 +1,40 @@
+{
+  "trade_proof.player_gather_cooldown": {
+    "next_available_at": "normal-gather-next"
+  },
+  "trade_proof.command_result": {
+    "created_at": "trade-command-created"
+  },
+  "trade_proof.session_registration": {
+    "created_at": "registration-created"
+  },
+  "trade_proof.player_progress_consumer": {
+    "claimed_at": "consumer-claimed"
+  },
+  "trade_proof.player_progress_consumer_epoch": {
+    "updated_at": "consumer-updated"
+  },
+  "trade_proof.command_epoch": {
+    "expires_at": "epoch-expires"
+  },
+  "trade_proof.player_progress_outbox": {
+    "outbox_id": "outbox",
+    "created_at": "outbox-created",
+    "delivered_at": "outbox-delivered"
+  },
+  "trade_proof.reward_event_result": {
+    "created_at": "reward-created",
+    "payload.Player.Inventory.*.StackId": "stack"
+  },
+  "trade_proof.normal_command_result": {
+    "created_at": "normal-created",
+    "payload.Player.Inventory.*.StackId": "stack",
+    "payload.Player.Equipment.*.StackId": "stack"
+  },
+  "trade_proof.inventory_stack": {
+    "stack_id": "stack"
+  },
+  "trade_proof.player_equipment": {
+    "stack_id": "stack"
+  }
+}

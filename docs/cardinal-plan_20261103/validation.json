@@ -1,0 +1,112 @@
+{
+  "completed_at": "2026-11-03T11:22:35.712667+00:00",
+  "status": "passed",
+  "scope": "Planning document acceptance only",
+  "subject_ref": {
+    "kind": "content_manifest",
+    "digest": "5e74bc5ebc6f91fca0652a72620cc15df4021013c0bb3d07ebcae66e4a43e29d",
+    "scope_ref": "artifact-manifest.json"
+  },
+  "local_links_checked": 27,
+  "source_hashes_checked": 20,
+  "reviewed_hashes_checked": 7,
+  "acceptance_ids_checked": 25,
+  "objective_byte_match": true,
+  "git_dirty_state_outside_plan_unchanged": false,
+  "write_detection_limit": "Git state and plan-directory contents only; no OS-enforced write sandbox or global filesystem detection",
+  "errors": [],
+  "verification": [
+    {
+      "kind": "static_review",
+      "required": true,
+      "covers_acceptance": [
+        0,
+        1,
+        2
+      ],
+      "separate_context": false,
+      "method": "原要求対応表・本文・参照ソースと独立レビュー照合",
+      "subject_ref": {
+        "kind": "content_manifest",
+        "digest": "5e74bc5ebc6f91fca0652a72620cc15df4021013c0bb3d07ebcae66e4a43e29d",
+        "scope_ref": "artifact-manifest.json"
+      },
+      "reviewer": "root",
+      "reviewer_lineage": "not_applicable",
+      "state": "done",
+      "result_ref": "verification.md",
+      "completed_at": "2026-11-03T11:22:35.712667+00:00"
+    },
+    {
+      "kind": "independent_review",
+      "required": true,
+      "covers_acceptance": [
+        0,
+        1,
+        2
+      ],
+      "separate_context": true,
+      "method": "review-result.mdに記録した別文脈レビューと再レビュー",
+      "subject_ref": {
+        "kind": "content_manifest",
+        "digest": "5e74bc5ebc6f91fca0652a72620cc15df4021013c0bb3d07ebcae66e4a43e29d",
+        "scope_ref": "artifact-manifest.json"
+      },
+      "reviewer": "cardinal_design_review",
+      "reviewer_lineage": null,
+      "state": "done",
+      "result_ref": "review-result.md",
+      "completed_at": "2026-11-03T11:22:35.712667+00:00"
+    },
+    {
+      "kind": "visual_check",
+      "required": true,
+      "covers_acceptance": [
+        3
+      ],
+      "separate_context": false,
+      "method": "最終PNGを親が目視しラベル・境界・接続を確認",
+      "subject_ref": {
+        "kind": "content_manifest",
+        "digest": "5e74bc5ebc6f91fca0652a72620cc15df4021013c0bb3d07ebcae66e4a43e29d",
+        "scope_ref": "artifact-manifest.json"
+      },
+      "reviewer": "root",
+      "reviewer_lineage": "not_applicable",
+      "state": "done",
+      "result_ref": "verification.md",
+      "completed_at": "2026-11-03T11:22:35.712667+00:00"
+    },
+    {
+      "kind": "other",
+      "required": true,
+      "covers_acceptance": [
+        3,
+        4
+      ],
+      "separate_context": false,
+      "method": "MarkdownとD2をUTF-8テキストで読取、D2をSVG/PNGへ実描画、リンクを解決",
+      "subject_ref": {
+        "kind": "content_manifest",
+        "digest": "5e74bc5ebc6f91fca0652a72620cc15df4021013c0bb3d07ebcae66e4a43e29d",
+        "scope_ref": "artifact-manifest.json"
+      },
+      "reviewer": "root",
+      "reviewer_lineage": "not_applicable",
+      "state": "done",
+      "result_ref": "verification.md",
+      "completed_at": "2026-11-03T11:22:35.712667+00:00"
+    }
+  ],
+  "runtime_tests": "not_run; planning-only scope",
+  "dispatch_allowed": false,
+  "git_status_matches_after_documented_exclusion": true,
+  "excluded_new_changes": [
+    {
+      "path": "work/system-architecture-20261103/",
+      "reason": "Concurrent separate system-architecture artifacts; separate handoff source and baseline documented in its README; this task did not write there; preserved",
+      "ownership_limit": "Individual owner not independently identified"
+    }
+  ],
+  "initial_failed_result": "validation-initial.json"
+}

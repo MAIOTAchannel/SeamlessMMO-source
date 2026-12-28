@@ -1,0 +1,131 @@
+[
+  {
+    "name": "registration and placement",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('user',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('user','auth-v3:11111111-2222-3333-4444-555555555555',1,'2026-01-01Z','11111111-2222-3333-4444-555555555555');\nINSERT INTO trade_proof.player_zone_placement(user_id,placement_id,session_epoch,zone_id,zone_name,state) VALUES ('user','11111111-2222-3333-4444-555555555555',1,'11111111-2222-3333-4444-555555555555','zone-name','Active');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('user',1,'11111111-2222-3333-4444-555555555555',2,'11111111-2222-3333-4444-555555555555','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_progress_consumer_epoch VALUES ('user',2,'2026-01-01Z');"
+  },
+  {
+    "name": "player fixture",
+    "sql": "INSERT INTO trade_proof.wallet VALUES('user',100); INSERT INTO trade_proof.player_status(user_id) VALUES('user'); INSERT INTO trade_proof.player_quest_summary(user_id) VALUES('user'); INSERT INTO trade_proof.player_skill_loadout(user_id,slot_no) SELECT 'user',n FROM generate_series(0,5) n; INSERT INTO trade_proof.player_learned_skill(user_id,skill_id) SELECT 'user',s FROM unnest(ARRAY['skill_power_strike','skill_guard','skill_heal']) s;"
+  },
+  {
+    "name": "seed existing command epoch",
+    "sql": "INSERT INTO trade_proof.command_epoch(user_id,epoch,expires_at) VALUES('user',3,'2099-01-01Z'); UPDATE trade_proof.player_root SET last_issued_command_epoch=3,current_command_epoch=3 WHERE user_id='user';"
+  },
+  {
+    "withLock": {
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended('trade-user:user',0));",
+      "blocked": {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/current-consumer",
+        "name": "ordinary consumer",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "ProtocolVersion": 2,
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        },
+        "capture": {
+          "lookupOutcome": "Outcome",
+          "ordinary": "CurrentOrdinaryConsumer",
+          "epoch": "CurrentOrdinaryConsumer.ConsumerEpoch"
+        }
+      },
+      "whileHeld": [
+        {
+          "method": "POST",
+          "path": "/api/progress/normal/session",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "user",
+            "ProtocolVersion": 2,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerClaimId": "22222222-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4
+          },
+          "name": "new registration",
+          "capture": {
+            "queueOutcome": "Outcome"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/normal/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "user",
+      "ProtocolVersion": 2,
+      "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+      "ConsumerClaimId": "22222222-2222-3333-4444-555555555555",
+      "GatewayInstanceId": "gateway-new",
+      "RoutingOwnerFencingToken": 4
+    },
+    "name": "new registration",
+    "capture": {
+      "operationOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "read observed outcomes",
+    "sql": "SELECT ${queueOutcome}, ${lookupOutcome}, ${operationOutcome};"
+  },
+  {
+    "name": "verify serialized results",
+    "sql": "SELECT 1/(${queueOutcome}='Busy' AND ${operationOutcome}='Ok' AND ${lookupOutcome}='Ok')::int; SELECT 1/(${epoch}=2)::int; SELECT 1/(count(*)=1 AND min(consumer_epoch)=3 AND min(consumer_claim_id::text)='22222222-2222-3333-4444-555555555555')::int FROM trade_proof.player_progress_consumer; SELECT 1/(count(*)=0)::int FROM trade_proof.player_lifecycle_recovery_claim;"
+  },
+  {
+    "name": "associate session_registration generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,session_epoch),'created_at',created_at)::text FROM trade_proof.session_registration ORDER BY jsonb_build_array(user_id,session_epoch)",
+    "generated": {
+      "created_at": "registration-created"
+    }
+  },
+  {
+    "name": "associate player_progress_consumer generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id),'claimed_at',claimed_at)::text FROM trade_proof.player_progress_consumer ORDER BY jsonb_build_array(user_id)",
+    "generated": {
+      "claimed_at": "consumer-claimed"
+    }
+  },
+  {
+    "name": "associate player_progress_consumer_epoch generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id),'updated_at',updated_at)::text FROM trade_proof.player_progress_consumer_epoch ORDER BY jsonb_build_array(user_id)",
+    "generated": {
+      "updated_at": "consumer-updated"
+    }
+  },
+  {
+    "name": "associate command_epoch generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,epoch),'expires_at',expires_at)::text FROM trade_proof.command_epoch ORDER BY jsonb_build_array(user_id,epoch)",
+    "generated": {
+      "expires_at": "epoch-expires"
+    }
+  },
+  {
+    "name": "associate player_progress_outbox generated values by stable key",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,progress_revision),'outbox_id',outbox_id,'created_at',created_at,'delivered_at',delivered_at)::text FROM trade_proof.player_progress_outbox ORDER BY jsonb_build_array(user_id,progress_revision)",
+    "generated": {
+      "outbox_id": "outbox",
+      "created_at": "outbox-created",
+      "delivered_at": "outbox-delivered"
+    }
+  }
+]

@@ -1,0 +1,211 @@
+{
+  "shapes": [
+    {
+      "id": 1,
+      "center": [
+        2,
+        0,
+        0
+      ],
+      "half": [
+        0.5,
+        2,
+        2
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "frame": 1,
+      "tick": 0,
+      "dt": 0.016,
+      "entity": 1,
+      "kind": "ray",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "length": 5,
+      "mask": 1,
+      "tolerance": 0.0001,
+      "expected": {
+        "shape": 1,
+        "distance": 1.5,
+        "point": [
+          1.5,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "face": 4294967295
+      }
+    },
+    {
+      "frame": 1,
+      "tick": 0,
+      "dt": 0.016,
+      "entity": 1,
+      "kind": "sweep",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "length": 5,
+      "mask": 1,
+      "tolerance": 0.0001,
+      "expected": {
+        "shape": 1,
+        "distance": 1.25,
+        "point": [
+          1.5,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "face": 4294967295
+      },
+      "a": [
+        0,
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0,
+        0
+      ],
+      "radius": 0.25
+    },
+    {
+      "frame": 1,
+      "tick": 0,
+      "dt": 0.016,
+      "entity": 1,
+      "kind": "sphere",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "length": 5,
+      "mask": 1,
+      "tolerance": 0.0001,
+      "expected": [
+        {
+          "shape": 1,
+          "distance": 1.25,
+          "point": [
+            1.5,
+            0,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "face": 4294967295
+        }
+      ],
+      "radius": 0.25,
+      "capacity": 4
+    },
+    {
+      "frame": 1,
+      "tick": 0,
+      "dt": 0.016,
+      "entity": 1,
+      "kind": "overlap",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "length": 5,
+      "mask": 1,
+      "tolerance": 0.0001,
+      "expected": true,
+      "a": [
+        2,
+        0,
+        0
+      ],
+      "b": [
+        2,
+        1,
+        0
+      ],
+      "radius": 0.25
+    },
+    {
+      "frame": 1,
+      "tick": 0,
+      "dt": 0.016,
+      "entity": 1,
+      "kind": "box",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "length": 5,
+      "mask": 1,
+      "tolerance": 0.0001,
+      "expected": [
+        1
+      ],
+      "center": [
+        2,
+        0,
+        0
+      ],
+      "half": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "capacity": 4
+    }
+  ]
+}

@@ -1,0 +1,1320 @@
+[
+  {
+    "name": "Replay the guild join recorded before switch",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000215",
+      "GuildId": "interop-guild",
+      "FromUserId": "interop-master",
+      "InviteRevision": 1000,
+      "Operation": "AcceptInvite"
+    }
+  },
+  {
+    "name": "Join missing guild",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000201",
+      "GuildId": "missing",
+      "FromUserId": "dan",
+      "InviteRevision": 1000
+    }
+  },
+  {
+    "name": "Invite allowed",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "TargetUserId": "bob"
+    }
+  },
+  {
+    "name": "Force guild join-order overflow",
+    "sql": "UPDATE trade_proof.guild_state SET next_join_order=9223372036854775807 WHERE guild_id='fixture-guild';"
+  },
+  {
+    "name": "Join-order overflow leaves membership unchanged",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000211",
+      "GuildId": "fixture-guild",
+      "FromUserId": "dan",
+      "InviteRevision": 1000
+    }
+  },
+  {
+    "name": "Fill guild to maximum capacity",
+    "sql": "INSERT INTO trade_proof.guild_member(user_id,guild_id,join_order) SELECT 'fill-'||n,'fixture-guild',n FROM generate_series(2,50) n;"
+  },
+  {
+    "name": "Full guild rejects invite",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000212",
+      "GuildId": "fixture-guild",
+      "FromUserId": "dan",
+      "InviteRevision": 1000
+    }
+  },
+  {
+    "name": "Restore guild capacity and join order",
+    "sql": "DELETE FROM trade_proof.guild_member WHERE guild_id='fixture-guild' AND user_id LIKE 'fill-%'; UPDATE trade_proof.guild_state SET next_join_order=2 WHERE guild_id='fixture-guild';"
+  },
+  {
+    "parallel": [
+      {
+        "name": "Parallel same-session invite replay 0",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Parallel same-session invite replay 1",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Parallel same-session invite replay 2",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Parallel same-session invite replay 3",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Parallel same-session invite replay 4",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Parallel same-session invite replay 5",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "name": "Concurrent invite replay wave 2, request 1",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 2, request 2",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 2, request 3",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 2, request 4",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 2, request 5",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 2, request 6",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "name": "Concurrent invite replay wave 3, request 1",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 3, request 2",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 3, request 3",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 3, request 4",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 3, request 5",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 3, request 6",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "name": "Concurrent invite replay wave 4, request 1",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 4, request 2",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 4, request 3",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 4, request 4",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 4, request 5",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      },
+      {
+        "name": "Concurrent invite replay wave 4, request 6",
+        "method": "POST",
+        "path": "/api/guild/accept-invite",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "bob",
+          "SessionEpoch": 1,
+          "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+          "ConsumerEpoch": 2,
+          "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+          "GatewayInstanceId": "gateway",
+          "RoutingOwnerFencingToken": 3,
+          "OperationId": "00000000-0000-0000-0000-000000000202",
+          "GuildId": "fixture-guild",
+          "FromUserId": "dan",
+          "InviteRevision": 1000
+        }
+      }
+    ]
+  },
+  {
+    "name": "Repeat accepted invite",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000202",
+      "GuildId": "fixture-guild",
+      "FromUserId": "dan",
+      "InviteRevision": 1000
+    }
+  },
+  {
+    "name": "Non-master cannot kick",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000203",
+      "TargetUserId": "dan"
+    }
+  },
+  {
+    "name": "Master kicks bob",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000204",
+      "TargetUserId": "bob"
+    }
+  },
+  {
+    "name": "Master kicks absent bob",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000205",
+      "TargetUserId": "bob"
+    }
+  },
+  {
+    "name": "Cara accepts",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000206",
+      "GuildId": "fixture-guild",
+      "FromUserId": "dan",
+      "InviteRevision": 1000
+    }
+  },
+  {
+    "name": "Master leaves and transfers",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000207"
+    }
+  },
+  {
+    "name": "Final member disbands",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000208"
+    }
+  },
+  {
+    "name": "Read missing result",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000210",
+      "Operation": "Leave"
+    }
+  },
+  {
+    "name": "Create a fixed guild for two competing users",
+    "sql": "BEGIN; INSERT INTO trade_proof.guild_state(guild_id,state,name,master_user_id,revision,next_join_order) VALUES('contested-guild','Active','Contested','dan',1,2); INSERT INTO trade_proof.guild_member(user_id,guild_id,join_order) VALUES('dan','contested-guild',1); COMMIT;"
+  },
+  {
+    "withLock": {
+      "sql": "SELECT guild_id FROM trade_proof.guild_state WHERE guild_id='contested-guild' FOR UPDATE;",
+      "blocked": [
+        {
+          "name": "Bob joins the contested guild first",
+          "method": "POST",
+          "path": "/api/guild/accept-invite",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "bob",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000213",
+            "GuildId": "contested-guild",
+            "FromUserId": "dan",
+            "InviteRevision": 1000
+          }
+        },
+        {
+          "name": "Cara waits for the same guild row",
+          "method": "POST",
+          "path": "/api/guild/accept-invite",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "cara",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000214",
+            "GuildId": "contested-guild",
+            "FromUserId": "dan",
+            "InviteRevision": 1000
+          }
+        }
+      ],
+      "whileHeld": []
+    }
+  },
+  {
+    "name": "Same-guild writes preserve the member order and one result per command",
+    "sql": "DO $check$ BEGIN IF (SELECT array_agg(user_id ORDER BY join_order) FROM trade_proof.guild_member WHERE guild_id='contested-guild') IS DISTINCT FROM ARRAY['dan','bob','cara']::text[] OR (SELECT count(*) FROM trade_proof.guild_command_result WHERE operation_id IN ('00000000-0000-0000-0000-000000000213','00000000-0000-0000-0000-000000000214') AND outcome='Changed')<>2 THEN RAISE EXCEPTION 'Guild membership or results do not match the recorded lock order'; END IF; END $check$;"
+  },
+  {
+    "name": "Requester cannot accept",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000301",
+      "Operation": "Accept",
+      "TargetUserId": "cara",
+      "ExpectedPairRevision": 1
+    }
+  },
+  {
+    "name": "Recipient cannot cancel",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000302",
+      "Operation": "Cancel",
+      "TargetUserId": "bob",
+      "ExpectedPairRevision": 1
+    }
+  },
+  {
+    "name": "Wrong revision",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000303",
+      "Operation": "Reject",
+      "TargetUserId": "bob",
+      "ExpectedPairRevision": 2
+    }
+  },
+  {
+    "name": "Recipient accepts pending",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000304",
+      "Operation": "Accept",
+      "TargetUserId": "bob",
+      "ExpectedPairRevision": 1
+    }
+  },
+  {
+    "name": "Recipient retries accept",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000304",
+      "Operation": "Accept",
+      "TargetUserId": "bob",
+      "ExpectedPairRevision": 1
+    }
+  },
+  {
+    "name": "Read friends",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3
+    }
+  },
+  {
+    "name": "Remove the friendship",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000305",
+      "Operation": "Remove",
+      "TargetUserId": "cara",
+      "ExpectedPairRevision": 2
+    }
+  },
+  {
+    "name": "Request missing friend",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000306",
+      "Operation": "Request",
+      "TargetUserId": "nobody",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "Request again instead of reusing revision",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000307",
+      "Operation": "Request",
+      "TargetUserId": "cara",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "Reject latest pending",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000308",
+      "Operation": "Reject",
+      "TargetUserId": "bob",
+      "ExpectedPairRevision": 4
+    }
+  },
+  {
+    "name": "Request after reject",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000309",
+      "Operation": "Request",
+      "TargetUserId": "bob",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "Cancel latest pending",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "cara",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000310",
+      "Operation": "Cancel",
+      "TargetUserId": "bob",
+      "ExpectedPairRevision": 6
+    }
+  },
+  {
+    "name": "Set pending capacity for requester",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) SELECT 'pending-'||n,1 FROM generate_series(1,100) n;\nINSERT INTO trade_proof.friend_pair(user_low,user_high,state,requester_user_id,revision) SELECT 'bob','pending-'||n,'Pending','bob',1 FROM generate_series(1,100) n;"
+  },
+  {
+    "name": "Directional pending capacity",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000311",
+      "Operation": "Request",
+      "TargetUserId": "cara",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "Release capacity for reverse-order competing requests",
+    "sql": "DELETE FROM trade_proof.friend_pair WHERE user_high LIKE 'pending-%';"
+  },
+  {
+    "withLock": {
+      "sql": "SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('trade-user:bob',0));",
+      "blocked": [
+        {
+          "name": "Bob requests Cara first",
+          "method": "POST",
+          "path": "/api/friends/command",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "bob",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000320",
+            "Operation": "Request",
+            "TargetUserId": "cara",
+            "ExpectedPairRevision": 0
+          }
+        },
+        {
+          "name": "Cara also requests Bob",
+          "method": "POST",
+          "path": "/api/friends/command",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "cara",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000321",
+            "Operation": "Request",
+            "TargetUserId": "bob",
+            "ExpectedPairRevision": 0
+          }
+        }
+      ],
+      "whileHeld": []
+    }
+  },
+  {
+    "name": "Exactly one pending pair and two distinct results",
+    "sql": "SELECT state,requester_user_id,revision FROM trade_proof.friend_pair WHERE user_low='bob' AND user_high='cara'; SELECT actor_user_id,outcome FROM trade_proof.friend_command_result WHERE operation_id IN ('00000000-0000-0000-0000-000000000320','00000000-0000-0000-0000-000000000321') ORDER BY actor_user_id;"
+  },
+  {
+    "name": "Cancel pending pair before exercising the reverse order",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000323",
+      "Operation": "Cancel",
+      "TargetUserId": "cara",
+      "ExpectedPairRevision": 8
+    }
+  },
+  {
+    "withLock": {
+      "sql": "SELECT pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('trade-user:bob',0));",
+      "blocked": [
+        {
+          "name": "Cara acquires the common user lock first",
+          "method": "POST",
+          "path": "/api/friends/command",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "cara",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000012",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000324",
+            "Operation": "Request",
+            "TargetUserId": "bob",
+            "ExpectedPairRevision": 0
+          }
+        },
+        {
+          "name": "Bob acquires the common user lock second",
+          "method": "POST",
+          "path": "/api/friends/command",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "UserId": "bob",
+            "SessionEpoch": 1,
+            "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "OperationId": "00000000-0000-0000-0000-000000000325",
+            "Operation": "Request",
+            "TargetUserId": "cara",
+            "ExpectedPairRevision": 0
+          }
+        }
+      ],
+      "whileHeld": []
+    }
+  },
+  {
+    "name": "Reverse acquisition preserves one pair and distinct durable outcomes",
+    "sql": "DO $check$ BEGIN IF (SELECT count(*) FROM trade_proof.friend_pair WHERE user_low='bob' AND user_high='cara' AND state='Pending' AND requester_user_id='cara' AND revision=10)<>1 OR (SELECT count(*) FROM trade_proof.friend_command_result WHERE operation_id='00000000-0000-0000-0000-000000000324' AND outcome='Changed')<>1 OR (SELECT count(*) FROM trade_proof.friend_command_result WHERE operation_id='00000000-0000-0000-0000-000000000325' AND outcome='InvalidState')<>1 THEN RAISE EXCEPTION 'Reverse lock acquisition left unexpected friend state'; END IF; END $check$;"
+  },
+  {
+    "name": "Set friendship revision at the signed 64-bit limit",
+    "sql": "UPDATE trade_proof.friend_user_state SET revision=9223372036854775807 WHERE user_id='bob';"
+  },
+  {
+    "name": "Revision overflow rolls back without a result row",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000322",
+      "Operation": "Request",
+      "TargetUserId": "alice",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "No pair or result committed on revision overflow",
+    "sql": "DO $check$ BEGIN IF EXISTS(SELECT 1 FROM trade_proof.friend_pair WHERE user_low='alice' AND user_high='bob') OR EXISTS(SELECT 1 FROM trade_proof.friend_command_result WHERE operation_id='00000000-0000-0000-0000-000000000322') THEN RAISE EXCEPTION 'Friend revision overflow left a partial write'; END IF; END $check$;"
+  },
+  {
+    "name": "Remove Outcome from the stored friend result",
+    "sql": "UPDATE trade_proof.friend_command_result SET payload=payload-'Outcome' WHERE operation_id='00000000-0000-0000-0000-000000000300';"
+  },
+  {
+    "name": "Malformed stored friend result never replays",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "bob",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000011",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000300",
+      "Operation": "Request",
+      "TargetUserId": "cara",
+      "ExpectedPairRevision": 0
+    }
+  },
+  {
+    "name": "Stored friend result failure also makes guild health unavailable",
+    "path": "/health/guild",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "name": "Use one timestamp per test database for nondeterministic social write times",
+    "sql": "DO $fixture$ DECLARE col record; BEGIN FOR col IN SELECT table_name,column_name FROM information_schema.columns WHERE table_schema='trade_proof' AND data_type='timestamp with time zone' AND table_name IN ('player_root','guild_state','guild_member','guild_command_result','friend_user_state','friend_pair','friend_command_result') LOOP EXECUTE format('UPDATE trade_proof.%I SET %I=%L WHERE %I IS NOT NULL',col.table_name,col.column_name,'2026-01-01Z',col.column_name); END LOOP; END $fixture$;"
+  }
+]

@@ -1,0 +1,585 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Desktop" compressed="false">
+  <diagram id="page-1" name="01 MAIN 実機">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="1000" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="01　MAIN | 実際に起動していた構成" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#182c47;strokeColor=#182c47;fontColor=#ffffff;fontFamily=Meiryo;fontSize=25;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="34" y="28" width="1372" height="58" />
+        </mxCell>
+        <mxCell id="sub" value="2026-11-13 JST に Windows のプロセス・待受を確認。実線の枠＝稼働を観測。破線の矢印＝実装上の関係。" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Meiryo;fontSize=14;fontColor=#42576e;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="94" width="1360" height="34" />
+        </mxCell>
+        <mxCell id="main" value="MAIN ｜ Windows ネイティブ・Docker の稼働コンテナなし" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e9f2ff;fillOpacity=28;container=1;collapsible=0;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="278" y="149" width="1115" height="668" />
+        </mxCell>
+        <mxCell id="client" value="Unity クライアント&lt;br&gt;この観測では未確認" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f0f3f7;strokeColor=#acb8c8;fontColor=#34455b;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="46" y="402" width="185" height="76" />
+        </mxCell>
+        <mxCell id="auth" value="AuthServer&lt;br&gt;TCP 7070 / localhost" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="26" y="72" width="222" height="71" />
+        </mxCell>
+        <mxCell id="gw" value="GatewayServer&lt;br&gt;UDP 9050 / 9051&lt;br&gt;TCP 9090" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="26" y="244" width="222" height="87" />
+        </mxCell>
+        <mxCell id="pr" value="ProgressServer&lt;br&gt;TCP 7080 / 9185&lt;br&gt;localhost" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="26" y="421" width="222" height="84" />
+        </mxCell>
+        <mxCell id="zm" value="ZoneManagerServer&lt;br&gt;TCP 7060" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="313" y="244" width="225" height="87" />
+        </mxCell>
+        <mxCell id="z0" value="AdventureTrailGrassland&lt;br&gt;UDP 10000 / TCP 11000" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="659" y="59" width="416" height="64" />
+        </mxCell>
+        <mxCell id="z1" value="AdventureTrailVillage&lt;br&gt;UDP 10001 / TCP 11001" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="659" y="146" width="416" height="64" />
+        </mxCell>
+        <mxCell id="z2" value="StarterTownCore&lt;br&gt;UDP 10002 / TCP 11002" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="659" y="233" width="416" height="64" />
+        </mxCell>
+        <mxCell id="z3" value="StarterTownEast&lt;br&gt;UDP 10003 / TCP 11003" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="659" y="320" width="416" height="64" />
+        </mxCell>
+        <mxCell id="z4" value="StarterTownSouth&lt;br&gt;UDP 10004 / TCP 11004" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="659" y="407" width="416" height="64" />
+        </mxCell>
+        <mxCell id="z5" value="StarterTownWest&lt;br&gt;UDP 10005 / TCP 11005" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="659" y="494" width="416" height="64" />
+        </mxCell>
+        <mxCell id="zgroup" value="Unity Dedicated ZoneServer × 6" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#182c47;strokeColor=#182c47;fontColor=#ffffff;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="main">
+          <mxGeometry as="geometry" x="659" y="583" width="416" height="50" />
+        </mxCell>
+        <mxCell id="edge-0" value="ログイン経路" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" edge="1" source="client" target="auth" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="251" y="417" />
+              <mxPoint x="251" y="256" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="ゲーム接続" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="client" target="gw" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="登録情報の参照" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="gw" target="zm" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="進行 API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="gw" target="pr" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="ゾーン登録・生存通知" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.3;entryX=0.8;entryY=1;" edge="1" source="zgroup" target="zm" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="861" y="747" />
+              <mxPoint x="861" y="527" />
+              <mxPoint x="771" y="527" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="Zone ↔ Gateway UDP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8;entryX=0.9;entryY=1;" edge="1" source="zgroup" target="gw" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="847" y="772" />
+              <mxPoint x="550" y="772" />
+              <mxPoint x="550" y="515" />
+              <mxPoint x="504" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-0" value="出典: MAIN の Get-Process / Get-NetTCPConnection / Get-NetUDPEndpoint / docker ps（読み取り専用）" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="852" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="待受の確認は、ログイン成功・相互通信・DB 接続・ファイアウォール通過・インターネット公開を保証しません。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="884" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="Pi/i3 の配備記録とは別環境です。MAIN 上で使われている DB 接続先は未検証のため描いていません。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="916" width="1350" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-2" name="02 Azure と Pi 配備">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="1000" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="02　外部プレイヤー経路 | Azure / 自宅" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#182c47;strokeColor=#182c47;fontColor=#ffffff;fontFamily=Meiryo;fontSize=25;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="34" y="28" width="1372" height="58" />
+        </mxCell>
+        <mxCell id="sub" value="11月9〜10日の A4 リハーサルで確認された配備。11月13日現在の遠隔環境の稼働を保証する図ではありません。" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Meiryo;fontSize=14;fontColor=#42576e;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="94" width="1360" height="34" />
+        </mxCell>
+        <mxCell id="az" value="Azure VM ｜ edge-relay" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f1ecfb;fillOpacity=28;container=1;collapsible=0;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="285" y="150" width="264" height="551" />
+        </mxCell>
+        <mxCell id="pi" value="自宅 Raspberry Pi ｜ k3s" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e9f2ff;fillOpacity=28;container=1;collapsible=0;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="629" y="150" width="447" height="551" />
+        </mxCell>
+        <mxCell id="i3" value="自宅 Linux x86_64 ｜ i3server" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f6ef;fillOpacity=28;container=1;collapsible=0;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1111" y="150" width="283" height="551" />
+        </mxCell>
+        <mxCell id="client" value="外部プレイヤー&lt;br&gt;Unity クライアント" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="310" width="180" height="72" />
+        </mxCell>
+        <mxCell id="dns" value="Cloudflare DNS&lt;br&gt;DNS only" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f0f3f7;strokeColor=#acb8c8;fontColor=#34455b;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="205" width="180" height="63" />
+        </mxCell>
+        <mxCell id="hap" value="HAProxy&lt;br&gt;TCP 443 中継" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="az">
+          <mxGeometry as="geometry" x="28" y="67" width="205" height="68" />
+        </mxCell>
+        <mxCell id="dnat" value="nftables DNAT&lt;br&gt;UDP 9050 中継" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="az">
+          <mxGeometry as="geometry" x="28" y="252" width="205" height="68" />
+        </mxCell>
+        <mxCell id="ing" value="Traefik Ingress&lt;br&gt;TLS 終端" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="pi">
+          <mxGeometry as="geometry" x="23" y="67" width="181" height="68" />
+        </mxCell>
+        <mxCell id="auth" value="AuthServer&lt;br&gt;gRPC-Web" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="pi">
+          <mxGeometry as="geometry" x="241" y="67" width="179" height="68" />
+        </mxCell>
+        <mxCell id="gw" value="GatewayServer&lt;br&gt;UDP / ゲーム接続" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="pi">
+          <mxGeometry as="geometry" x="23" y="252" width="181" height="68" />
+        </mxCell>
+        <mxCell id="pr" value="ProgressServer&lt;br&gt;進行データ API" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="pi">
+          <mxGeometry as="geometry" x="241" y="252" width="179" height="68" />
+        </mxCell>
+        <mxCell id="zm" value="ZoneManager&lt;br&gt;ゾーン登録" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="pi">
+          <mxGeometry as="geometry" x="23" y="412" width="181" height="68" />
+        </mxCell>
+        <mxCell id="pg" value="PostgreSQL&lt;br&gt;進行データ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="pi">
+          <mxGeometry as="geometry" x="241" y="412" width="179" height="68" />
+        </mxCell>
+        <mxCell id="zones" value="Unity Dedicated&lt;br&gt;4プロセス&lt;br&gt;runtimeZoneId 21–24" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="i3">
+          <mxGeometry as="geometry" x="34" y="257" width="219" height="113" />
+        </mxCell>
+        <mxCell id="edge-0" value="名前解決" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="client" target="dns" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="TCP 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" source="client" target="hap" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="261" y="328" />
+              <mxPoint x="261" y="251" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="UDP 9050" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" source="client" target="dnat" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="261" y="364" />
+              <mxPoint x="261" y="436" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="WireGuard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="hap" target="ing" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="gRPC-Web" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="ing" target="auth" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="WireGuard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="dnat" target="gw" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="gw" target="pr" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="pr" target="pg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="登録参照" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="gw" target="zm" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="ゲーム中継" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.18;entryX=1;entryY=0.25;" edge="1" source="zones" target="gw" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1091" y="427" />
+              <mxPoint x="1091" y="343" />
+              <mxPoint x="852" y="343" />
+              <mxPoint x="852" y="419" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="登録・生存通知" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.77;entryX=1;entryY=0.6;" edge="1" source="zones" target="zm" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="494" />
+              <mxPoint x="1100" y="525" />
+              <mxPoint x="848" y="525" />
+              <mxPoint x="848" y="603" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-0" value="出典: docs/home-hosting-h3-azure-relay-plan_20261029.md §§8–12、deploy/edge-relay/azure/" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="852" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="A4: 8/8 のログイン・Gateway 接続・ゾーン参加を確認。バックエンドのセッション継続課題は残存。耐久性・収容人数の保証ではありません。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="884" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="Pi 側から WireGuard を確立。ホスト名・IP・証明書や接続キーの値は非掲載。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="916" width="1350" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-3" name="03 配備定義">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="1000" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="03　Kubernetes | ベース配備定義" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#182c47;strokeColor=#182c47;fontColor=#ffffff;fontFamily=Meiryo;fontSize=25;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="34" y="28" width="1372" height="58" />
+        </mxCell>
+        <mxCell id="sub" value="リポジトリの実装・Kubernetes ベース定義。MAIN の稼働環境そのものを表す図ではありません。" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Meiryo;fontSize=14;fontColor=#42576e;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="94" width="1360" height="34" />
+        </mxCell>
+        <mxCell id="cluster" value="Kubernetes / k3s ｜ base 定義" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e9f2ff;fillOpacity=28;container=1;collapsible=0;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="146" width="795" height="568" />
+        </mxCell>
+        <mxCell id="outside" value="クラスタ外 / 別配置" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f1ecfb;fillOpacity=28;container=1;collapsible=0;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1118" y="146" width="278" height="568" />
+        </mxCell>
+        <mxCell id="client" value="Unity クライアント" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="298" width="202" height="65" />
+        </mxCell>
+        <mxCell id="tls" value="Auth Ingress&lt;br&gt;TLS 終端" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="26" y="68" width="172" height="68" />
+        </mxCell>
+        <mxCell id="udp" value="Gateway Service&lt;br&gt;LoadBalancer / UDP" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="26" y="224" width="172" height="68" />
+        </mxCell>
+        <mxCell id="auth" value="AuthServer&lt;br&gt;ログイン・認証" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="266" y="68" width="186" height="68" />
+        </mxCell>
+        <mxCell id="gw" value="GatewayServer&lt;br&gt;クライアント接続・中継" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="266" y="224" width="186" height="68" />
+        </mxCell>
+        <mxCell id="authdb" value="SQLite / auth-data PVC&lt;br&gt;アカウント" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="564" y="68" width="197" height="68" />
+        </mxCell>
+        <mxCell id="progress" value="ProgressServer&lt;br&gt;進行データの正本 API" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="564" y="224" width="197" height="68" />
+        </mxCell>
+        <mxCell id="pg" value="PostgreSQL&lt;br&gt;進行データ + PVC" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="564" y="384" width="197" height="68" />
+        </mxCell>
+        <mxCell id="zm" value="ZoneManagerServer&lt;br&gt;ゾーン登録・検索 / 7060" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="266" y="384" width="186" height="68" />
+        </mxCell>
+        <mxCell id="redis" value="Redis + PVC&lt;br&gt;用途・接続は p.5 参照" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cluster">
+          <mxGeometry as="geometry" x="266" y="479" width="186" height="58" />
+        </mxCell>
+        <mxCell id="zone" value="Unity Dedicated&lt;br&gt;ZoneServer（x86_64）" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="outside">
+          <mxGeometry as="geometry" x="29" y="384" width="224" height="68" />
+        </mxCell>
+        <mxCell id="edge-0" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" source="client" target="tls" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="278" y="318" />
+              <mxPoint x="278" y="248" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="UDP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1" source="client" target="udp" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="278" y="344" />
+              <mxPoint x="278" y="404" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="tls" target="auth" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="永続化" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="auth" target="authdb" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="UDP 9050" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="udp" target="gw" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="HTTPS / TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="gw" target="progress" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="progress" target="pg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="HTTP / ゾーン検索" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="gw" target="zm" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="登録・生存通知" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.65;entryX=1;entryY=0.65;" edge="1" source="zone" target="zm" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="575" />
+              <mxPoint x="1110" y="485" />
+              <mxPoint x="795" y="485" />
+              <mxPoint x="795" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="ゲーム通信（UDP）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.2;entryX=1;entryY=0.2;" edge="1" source="zone" target="gw" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1127" y="543" />
+              <mxPoint x="1127" y="322" />
+              <mxPoint x="788" y="322" />
+              <mxPoint x="788" y="384" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-0" value="出典: deploy/k8s/{kustomization,auth,gateway,progress,zonemanager,postgres,redis}.yaml / deploy/pi/README.md" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="852" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="注: Gateway は Auth が発行したトークンをローカル検証します。ログインごとの Gateway→Auth 呼び出しではありません。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="884" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="矢印のない箱は同じ環境の定義を示しますが、接続関係の推定はしていません。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="916" width="1350" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-4" name="04 ログインとゾーン移動">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="1000" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="04　ログインとゾーン移動 | 実装フロー" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#182c47;strokeColor=#182c47;fontColor=#ffffff;fontFamily=Meiryo;fontSize=25;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="34" y="28" width="1372" height="58" />
+        </mxCell>
+        <mxCell id="sub" value="矢印は処理順。正常系の代表経路であり、稼働環境での再現試験ではありません。" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Meiryo;fontSize=14;fontColor=#42576e;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="94" width="1360" height="34" />
+        </mxCell>
+        <mxCell id="login" value="ログイン / 同一 Gateway セッションを確立" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e9f2ff;fillOpacity=28;container=1;collapsible=0;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="43" y="145" width="1350" height="155" />
+        </mxCell>
+        <mxCell id="transition" value="境界通過 / Gateway が A から B に中継先を変更" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f1ecfb;fillOpacity=28;container=1;collapsible=0;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="43" y="322" width="1350" height="482" />
+        </mxCell>
+        <mxCell id="loginui" value="① Unity クライアント&lt;br&gt;登録（必要時）・ログイン" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="login">
+          <mxGeometry as="geometry" x="29" y="59" width="255" height="68" />
+        </mxCell>
+        <mxCell id="auth" value="② AuthServer&lt;br&gt;ユーザー ID・トークンを発行" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="login">
+          <mxGeometry as="geometry" x="362" y="59" width="252" height="68" />
+        </mxCell>
+        <mxCell id="hello" value="③ Gateway&lt;br&gt;UDP / SessionHello2" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="login">
+          <mxGeometry as="geometry" x="695" y="59" width="250" height="68" />
+        </mxCell>
+        <mxCell id="session" value="④ Gateway → Progress&lt;br&gt;セッション確立 → Connected" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="login">
+          <mxGeometry as="geometry" x="1027" y="59" width="289" height="68" />
+        </mxCell>
+        <mxCell id="s1" value="1. Zone A&lt;br&gt;境界で事前準備・方向付き離脱" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="29" y="61" width="255" height="76" />
+        </mxCell>
+        <mxCell id="s2" value="2. Gateway → ZoneManager&lt;br&gt;移動元を検証・移動先 B を選択" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="362" y="61" width="252" height="76" />
+        </mxCell>
+        <mxCell id="s3" value="3. Gateway → Progress / B&lt;br&gt;配置 Prepare・B の受け入れ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="695" y="61" width="250" height="76" />
+        </mxCell>
+        <mxCell id="s4" value="4. Gateway → Zone A&lt;br&gt;Drain / 最終イベント番号" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="1027" y="61" width="289" height="76" />
+        </mxCell>
+        <mxCell id="s5" value="5. Gateway → Progress / B&lt;br&gt;配置 Switch → Commit → B Activated" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="1027" y="218" width="289" height="76" />
+        </mxCell>
+        <mxCell id="s6" value="6. Gateway&lt;br&gt;クライアントの中継先を B に変更" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="695" y="218" width="250" height="76" />
+        </mxCell>
+        <mxCell id="s7" value="7. Gateway ↔ Unity&lt;br&gt;座標フレーム通知 → ACK&lt;br&gt;保留パケットを解放" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="362" y="218" width="252" height="76" />
+        </mxCell>
+        <mxCell id="s8" value="8. B の Visit 永続化を確認&lt;br&gt;Gateway が Zone A を退役" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="29" y="218" width="255" height="76" />
+        </mxCell>
+        <mxCell id="frame" value="座標変換: 移動先ローカル座標 = 移動元ローカル座標 +（移動元原点 − 移動先原点）" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f0f3f7;strokeColor=#acb8c8;fontColor=#34455b;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="transition">
+          <mxGeometry as="geometry" x="29" y="363" width="1287" height="66" />
+        </mxCell>
+        <mxCell id="edge-0" value="認証" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="loginui" target="auth" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="取得したトークンを提示" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="auth" target="hello" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="認証・進行初期化" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="hello" target="session" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="位置・速度・移動先" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="s1" target="s2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="移動先確定" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="s2" target="s3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="受け入れ準備完了" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="s3" target="s4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="DrainReady" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="s4" target="s5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="Activated" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="s5" target="s6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="座標バインド" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="s6" target="s7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="退役の追加条件: Visit 永続化" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="s7" target="s8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-0" value="出典: Client.cs、ZoneBoundaryTrigger.cs、GatewayTransferOrchestrationHostBinding.cs、GatewayServer.cs、ZoneCoordinateFrame.cs" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="852" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="クライアントは移動先 ZoneServer に直接つなぎ直しません。Visit 永続化は ACK と別の条件で、図は代表的な順序を示します。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="884" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="タイムアウト・取消・再試行などの例外系と、旧プロトコルの経路は省略。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="916" width="1350" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-5" name="05 永続化と運用">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="1000" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="05　永続化・監視・デプロイ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#182c47;strokeColor=#182c47;fontColor=#ffffff;fontFamily=Meiryo;fontSize=25;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="34" y="28" width="1372" height="58" />
+        </mxCell>
+        <mxCell id="sub" value="実線＝ベース設定または実装上の関係。破線＝別手順・オーバーレイ。現行稼働はここでは断定しません。" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Meiryo;fontSize=14;fontColor=#42576e;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="94" width="1360" height="34" />
+        </mxCell>
+        <mxCell id="data" value="データ面 ｜ ベース定義" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff2df;fillOpacity=28;container=1;collapsible=0;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="44" y="144" width="1348" height="402" />
+        </mxCell>
+        <mxCell id="ops" value="運用面 ｜ 適用条件あり" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f1ecfb;fillOpacity=28;container=1;collapsible=0;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;fontStyle=1;align=left;verticalAlign=top;spacingTop=7;spacingLeft=9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="44" y="571" width="1348" height="244" />
+        </mxCell>
+        <mxCell id="auth" value="AuthServer" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="32" y="89" width="175" height="59" />
+        </mxCell>
+        <mxCell id="authdb" value="SQLite&lt;br&gt;auth-data PVC" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="32" y="261" width="175" height="67" />
+        </mxCell>
+        <mxCell id="gw" value="GatewayServer" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="275" y="89" width="175" height="59" />
+        </mxCell>
+        <mxCell id="redis" value="Redis&lt;br&gt;redis-data PVC" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="351" y="261" width="192" height="67" />
+        </mxCell>
+        <mxCell id="zm" value="ZoneManagerServer" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="512" y="89" width="188" height="59" />
+        </mxCell>
+        <mxCell id="pr" value="ProgressServer" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="791" y="89" width="188" height="59" />
+        </mxCell>
+        <mxCell id="pg" value="PostgreSQL&lt;br&gt;progress-postgres-data PVC" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fff2df;strokeColor=#dbab63;fontColor=#663c10;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="791" y="261" width="222" height="67" />
+        </mxCell>
+        <mxCell id="au" value="Audit Collector&lt;br&gt;未適用 overlay" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="1087" y="89" width="222" height="59" />
+        </mxCell>
+        <mxCell id="audb" value="監査用 PostgreSQL&lt;br&gt;未適用 overlay" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="data">
+          <mxGeometry as="geometry" x="1087" y="261" width="222" height="67" />
+        </mxCell>
+        <mxCell id="ci" value="GitHub Actions&lt;br&gt;backend-cicd" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f0f3f7;strokeColor=#acb8c8;fontColor=#34455b;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="ops">
+          <mxGeometry as="geometry" x="32" y="86" width="208" height="67" />
+        </mxCell>
+        <mxCell id="ghcr" value="GHCR&lt;br&gt;コンテナイメージ" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f0f3f7;strokeColor=#acb8c8;fontColor=#34455b;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="ops">
+          <mxGeometry as="geometry" x="308" y="86" width="204" height="67" />
+        </mxCell>
+        <mxCell id="runner" value="Pi runner&lt;br&gt;k3s へ配備" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f0f3f7;strokeColor=#acb8c8;fontColor=#34455b;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="ops">
+          <mxGeometry as="geometry" x="576" y="86" width="200" height="67" />
+        </mxCell>
+        <mxCell id="metrics" value="Prometheus / Grafana&lt;br&gt;Auth・Gateway・ZoneManager 等" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="ops">
+          <mxGeometry as="geometry" x="830" y="86" width="222" height="67" />
+        </mxCell>
+        <mxCell id="kuma" value="Uptime Kuma&lt;br&gt;ヘルス監視" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="ops">
+          <mxGeometry as="geometry" x="1098" y="86" width="207" height="67" />
+        </mxCell>
+        <mxCell id="edge-0" value="アカウント" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="auth" target="authdb" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="Gateway 状態" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" edge="1" source="gw" target="redis" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="406" y="355" />
+              <mxPoint x="433" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="ゾーン登録" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" source="zm" target="redis" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="355" />
+              <mxPoint x="548" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="進行 API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.9;exitY=0;entryX=0.1;entryY=0;" edge="1" source="gw" target="pr" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="476" y="197" />
+              <mxPoint x="854" y="197" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="進行データ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="pr" target="pg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="監査イベント" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#8c789e;dashed=1;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="au" target="audb" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="build / push" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="ci" target="ghcr" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="pull" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#496789;dashed=0;fontSize=12;fontFamily=Meiryo;fontColor=#203956;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="ghcr" target="runner" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-0" value="出典: deploy/k8s/*.yaml、deploy/k8s-audit/、deploy/pi/README.md、.github/workflows/backend-cicd.yml" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="852" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="運用補足: Auth SQLite のバックアップ CronJob と PostgreSQL の復旧は別。監査オーバーレイは標準ベースと別管理。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="884" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-2" value="メトリクス・監視の設定例は稼働確認済みを意味しません。資格情報・接続文字列は図に記載していません。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="916" width="1350" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-6" name="06 別構成と根拠">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="1000" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="06　別構成 | 現行配備と混同しないもの" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#182c47;strokeColor=#182c47;fontColor=#ffffff;fontFamily=Meiryo;fontSize=25;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="34" y="28" width="1372" height="58" />
+        </mxCell>
+        <mxCell id="sub" value="リポジトリに存在していても、今回の MAIN 観測や A4 の公開経路に含まれるとは限りません。" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Meiryo;fontSize=14;fontColor=#42576e;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="94" width="1360" height="34" />
+        </mxCell>
+        <mxCell id="compose" value="Docker Compose ｜ 開発構成&lt;br&gt;Auth・Gateway・Progress・ZoneManager・任意の ZoneServer&lt;br&gt;MAIN の観測では稼働コンテナなし" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e9f2ff;strokeColor=#80a6d8;fontColor=#15385e;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="165" width="645" height="118" />
+        </mxCell>
+        <mxCell id="agones" value="Agones ｜ クラスタ内 ZoneServer&lt;br&gt;x86_64 Fleet。外部 i3server 配備とは別の方式" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="165" width="645" height="118" />
+        </mxCell>
+        <mxCell id="multi" value="Multi-Gateway ｜ Kubernetes オーバーレイ&lt;br&gt;Gateway ×2 / ZoneManager ×2、共有 Redis。&lt;br&gt;静的検証と、実ネットワークでの検証は別。" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="319" width="645" height="118" />
+        </mxCell>
+        <mxCell id="audit" value="監査 ｜ Kubernetes オーバーレイ&lt;br&gt;Collector + ジャーナル PVC / パーティション整備。&lt;br&gt;未適用の足場。通常配備の稼働構成に含めない。" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f1ecfb;strokeColor=#a994cb;fontColor=#493465;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="319" width="645" height="118" />
+        </mxCell>
+        <mxCell id="proof" value="Trade Proof / Pi gate-1 ｜ 検証・移行用&lt;br&gt;フル配備の代用ではない。gate-1 は既存 Gateway を維持。" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f0f3f7;strokeColor=#acb8c8;fontColor=#34455b;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="473" width="645" height="118" />
+        </mxCell>
+        <mxCell id="bounds" value="今回の確認範囲&lt;br&gt;MAIN の起動・待受、A4 の実地記録、ベース設定、正常系コード。&lt;br&gt;遠隔の最新稼働、外部公開の現在値、耐久性は未確認。" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e8f6ef;strokeColor=#77b69b;fontColor=#14513d;fontFamily=Meiryo;fontSize=15;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="740" y="473" width="645" height="118" />
+        </mxCell>
+        <mxCell id="note-0" value="参照: deploy/docker/、deploy/agones/、deploy/k8s-multigateway/、deploy/k8s-audit/、deploy/trade-proof/、deploy/k8s/overlays/pi-gate1/" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="852" width="1350" height="30" />
+        </mxCell>
+        <mxCell id="note-1" value="配備記録の時点とリポジトリの状態を区別するため、頁ごとに出典と確認方法を付記しています。" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Meiryo;fontSize=13;fontColor=#41546b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="884" width="1350" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,338 @@
+[
+  {
+    "name": "/api/guild/create: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "",
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "/api/guild/create: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Create\",\"TargetUserId\":\"\",\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "/api/guild/accept-invite: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "",
+      "GuildId": "fixture-guild",
+      "FromUserId": "dan",
+      "InviteRevision": 1000,
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "/api/guild/accept-invite: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/guild/accept-invite",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Create\",\"TargetUserId\":\"\",\"GuildId\":\"fixture-guild\",\"FromUserId\":\"dan\",\"InviteRevision\":1000,\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "/api/guild/leave: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "",
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "/api/guild/leave: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/guild/leave",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Create\",\"TargetUserId\":\"\",\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "/api/guild/kick: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "bob",
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "/api/guild/kick: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/guild/kick",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Create\",\"TargetUserId\":\"bob\",\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "/api/guild/recorded-command: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "",
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "/api/guild/recorded-command: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Create\",\"TargetUserId\":\"\",\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "/api/guild/own-snapshot: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "",
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "/api/guild/own-snapshot: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Create\",\"TargetUserId\":\"\",\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "/api/guild/invite-eligibility: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Create",
+      "TargetUserId": "bob",
+      "ProtocolVersion": "+2"
+    }
+  },
+  {
+    "name": "/api/guild/invite-eligibility: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/guild/invite-eligibility",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Create\",\"TargetUserId\":\"bob\",\"ProtocolVersion\":2}"
+  },
+  {
+    "name": "/api/friends/command: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Request",
+      "TargetUserId": "bob",
+      "ProtocolVersion": "+1"
+    }
+  },
+  {
+    "name": "/api/friends/command: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Request\",\"TargetUserId\":\"bob\",\"ProtocolVersion\":1}"
+  },
+  {
+    "name": "/api/friends/read: numeric string with plus sign",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Request",
+      "TargetUserId": "",
+      "ProtocolVersion": "+1"
+    }
+  },
+  {
+    "name": "/api/friends/read: malformed earlier duplicate field",
+    "method": "POST",
+    "path": "/api/friends/read",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": "{\"SessionEpoch\":false,\"UserId\":\"alice\",\"SessionEpoch\":1,\"AuthSessionId\":\"00000000-0000-0000-0000-000000000010\",\"ConsumerEpoch\":2,\"ConsumerClaimId\":\"00000000-0000-0000-0000-000000000009\",\"GatewayInstanceId\":\"gateway\",\"RoutingOwnerFencingToken\":1,\"OperationId\":\"00000000-0000-0000-0000-000000000123\",\"Operation\":\"Request\",\"TargetUserId\":\"\",\"ProtocolVersion\":1}"
+  },
+  {
+    "name": "Friend command null TargetUserId is a DTO value rejected by the service",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Request",
+      "TargetUserId": null,
+      "ProtocolVersion": "+1"
+    }
+  },
+  {
+    "name": "Friend command null UserId is a DTO value rejected by the service",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": null,
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "00000000-0000-0000-0000-000000000123",
+      "Operation": "Request",
+      "TargetUserId": "bob",
+      "ProtocolVersion": "+1"
+    }
+  },
+  {
+    "name": "BadRequest echoes a Unicode and punctuation operation ID",
+    "method": "POST",
+    "path": "/api/friends/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": null,
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 1,
+      "OperationId": "月🌙<&>+'\"\\",
+      "Operation": "Request",
+      "TargetUserId": "bob",
+      "ProtocolVersion": "+1"
+    }
+  }
+]

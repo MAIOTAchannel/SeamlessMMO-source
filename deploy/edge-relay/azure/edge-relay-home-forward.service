@@ -1,0 +1,14 @@
+[Unit]
+Description=Edge relay home forward (wg0 -> k3s DNAT)
+After=wg-quick@wg0.service network-online.target
+Wants=wg-quick@wg0.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=K3S_IP=192.168.0.71
+ExecStart=/usr/local/sbin/edge-relay-home-forward.sh
+ExecStop=/usr/local/sbin/edge-relay-home-forward.sh --remove
+
+[Install]
+WantedBy=multi-user.target

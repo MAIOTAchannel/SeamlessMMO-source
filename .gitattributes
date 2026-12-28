@@ -1,0 +1,63 @@
+# Large binary art assets are stored through Git LFS so the Git repository stays usable.
+unity/Assets/_Shared/Environment/**/*.bin filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Shared/Environment/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Shared/Environment/**/*.png filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Shared/Environment/**/*.hdr filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Shared/ThirdParty/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Shared/ThirdParty/**/*.png filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Shared/ThirdParty/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Client/Scenes/**/*.exr filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Client/Scenes/**/*.png filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Client/Audio/**/*.wav filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Client/Audio/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Plugins/SteamAudio/Binaries/**/*.dll filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Plugins/SteamAudio/Binaries/**/*.so filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Plugins/SteamAudio/Binaries/**/*.a filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Plugins/SteamAudio/Binaries/**/MacOS/* filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Client/Art/EnterableTownhouse20260928/Textures/*.jpg filter=lfs diff=lfs merge=lfs -text
+unity/Assets/_Client/Art/EnterableTownhouse20260928/Textures/*.png filter=lfs diff=lfs merge=lfs -text
+docs/*.xlsx filter=lfs diff=lfs merge=lfs -text
+
+# Hivemind Haunted Village（変換元アートパッケージ）。
+# ハッシュ固定テスト（HauntedVillage*SceneTests）が変換元シーンの変更を検出できるよう追跡する。
+# 実体の大きいバイナリは LFS へ回し、Git リポジトリ本体を肥大化させない。
+unity/Assets/Hivemind/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Hivemind/**/*.png filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Hivemind/**/*.tga filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Hivemind/**/*.exr filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Hivemind/**/*.hdr filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Hivemind/**/*.asset filter=lfs diff=lfs merge=lfs -text
+unity/Assets/Hivemind/**/*.unity filter=lfs diff=lfs merge=lfs -text
+
+# 監査ログのスキーマは SHA256 で固定されている（PostgresAuditPartitionMaintenance.V7SchemaSha256 など）。
+# core.autocrlf=true の Windows チェックアウトで CRLF に変わるとピンが外れるため、常に LF で展開する。
+docs/player-audit/*.sql text eol=lf
+# Pi(Linux) で使うファイルは Windows チェックアウトでも LF に固定する
+deploy/pi/*.py text eol=lf
+deploy/pi/*.sh text eol=lf
+deploy/pi/*.service text eol=lf
+deploy/pi/*.timer text eol=lf
+deploy/pi/*.example text eol=lf
+
+# i3(Linux) へ送って実行するファイル。CRLF のまま送ると zone-launch が構文エラーになり、zonectl のシバンも解釈されない。
+deploy/i3/zone-launch text eol=lf
+deploy/i3/zonectl text eol=lf
+deploy/i3/*.service text eol=lf
+deploy/i3/*.example text eol=lf
+# Fluent Bit と Loki の設定も i3 へそのまま送るので、サブフォルダも LF に固定する。
+deploy/i3/**/*.service text eol=lf
+deploy/i3/**/*.example text eol=lf
+deploy/i3/**/*.conf text eol=lf
+deploy/i3/**/*.yaml text eol=lf
+# i3 で実行する適用スクリプトと、そこから psql に流す SQL（\if などのメタコマンドは CR があると壊れる）。
+deploy/i3/**/*.sh text eol=lf
+deploy/gamelog/*.sql text eol=lf
+
+# server-cpp のシェルスクリプトは Linux コンテナ内で実行する（CR があると set -o pipefail などが壊れる）。
+server-cpp/**/*.sh text eol=lf
+
+# dns（Linux）へそのまま配置する NSG updater。CR があると shebang と systemd unit が壊れる。
+deploy/edge-relay/azure/edge-relay-nsg-updater.* text eol=lf
+
+# i3（Linux）へそのまま配置する C++ ゾーンの起動・切り替え用ファイル。
+deploy/i3-cpp/** text eol=lf

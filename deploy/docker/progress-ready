@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+[ -n "${PROGRESS_SERVICE_SECRET:-}" ] || exit 1
+# Reject newline or carriage return before interpreting stdin as header lines.
+case "$PROGRESS_SERVICE_SECRET" in
+    *"
+"*|*"$(printf '\r')"*) exit 1 ;;
+esac
+# The shell builtin writes the header to curl's stdin, keeping it out of argv.
+# Disable curlrc and proxy settings. Verify the same certificate name as Gateway.
+status=$(
+    printf 'X-Progress-Secret: %s\n' "$PROGRESS_SERVICE_SECRET" |
+        curl -q --silent --noproxy '*' --max-time 3 \
+            --cacert /run/seamless-progress-ca/ca.crt \
+            --connect-to progress:7080:127.0.0.1:7080 \
+            --header @- --output /dev/null --write-out '%{http_code}' \
+            https://progress:7080/health
+)
+[ "$status" = 200 ]

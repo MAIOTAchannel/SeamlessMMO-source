@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeamlessMMO Control Panel</title>
+  <style>
+    :root {
+      --bg: #0f141b;
+      --panel: #171e27;
+      --panel-2: #1e2632;
+      --border: #2a3444;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3b82f6;
+      --ok: #22c55e;
+      --warn: #eab308;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    nav {
+      width: 210px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    nav h1 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+    nav button {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    nav button.active {
+      background: var(--panel-2);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .pill.ok { border-color: var(--ok); color: #86efac; }
+    .pill.warn { border-color: var(--warn); color: #fde047; }
+    .pill.err { border-color: var(--err); color: #fca5a5; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 15px; margin: 0 0 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .btn {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); }
+    .btn.danger { border-color: var(--err); color: #fca5a5; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    input, select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    pre.logbox {
+      background: #090c10;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      height: 420px;
+      overflow: auto;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      nav { width: 100%; flex-direction: row; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>SeamlessMMO</h1>
+    <button data-page="status" class="active">全体ステータス</button>
+    <button data-page="ops">サーバー運用</button>
+    <button data-page="logs">ログコンソール</button>
+    <button data-page="data">データ管理</button>
+    <button data-page="grafana">検索とグラフ</button>
+  </nav>
+  <main>
+    <div class="topbar">
+      <div class="status-pills" id="health-pills">
+        <span class="pill" id="pill-k3s">k3s: 未取得</span>
+        <span class="pill" id="pill-zm">ZoneManager: 未取得</span>
+        <span class="pill" id="pill-i3">i3: 未取得</span>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <span class="muted" id="sse-status">SSE: 接続中...</span>
+        <button class="btn" id="btn-refresh">今すぐ更新</button>
+      </div>
+    </div>
+
+    <section id="page-status" class="page active">
+      <div class="card">
+        <h2>ZoneServer の状態（i3 のプロセスと ZoneManager の登録）</h2>
+        <div id="zones-status-meta" class="muted" style="margin-bottom:8px;"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>ゾーン</th><th>判定</th><th>プロセス</th><th title="1 コアを 100% とした使用率。i3 は 4 コアなので全体の上限は 400%">CPU（1コア=100%）</th><th>メモリ</th><th>起動時刻</th><th>自動再起動</th><th>在籍人数</th><th>ZoneManager 登録</th><th>新規受付</th><th>PID</th>
+            </tr>
+          </thead>
+          <tbody id="status-zones-body"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>k3s ワークロード</h2>
+        <table>
+          <thead><tr><th>種別</th><th>名前</th><th>希望台数</th><th>Ready</th><th>更新済み</th></tr></thead>
+          <tbody id="status-workloads-body"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>k3s Pod</h2>
+        <table>
+          <thead><tr><th>Pod</th><th>状態</th><th>Ready</th><th>再起動回数</th><th title="1 コアを 100% とした使用率。Pi は 4 コアなので全体の上限は 400%">CPU（1コア=100%）</th><th>メモリ</th></tr></thead>
+          <tbody id="status-pods-body"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>最新イベント</h2>
+        <table>
+          <thead><tr><th>時刻</th><th>種別</th><th>対象</th><th>理由</th><th>内容</th></tr></thead>
+          <tbody id="status-events-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="page-ops" class="page">
+      <div class="card">
+        <h2>k3s ワークロード操作</h2>
+        <table>
+          <thead><tr><th>名前</th><th>現在（Ready/希望）</th><th>台数の変更</th><th>再起動</th></tr></thead>
+          <tbody id="ops-workloads-body"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>i3 ゾーン操作</h2>
+        <table>
+          <thead><tr><th>ゾーン</th><th>在籍</th><th>新規受付</th><th>プロセス</th><th>操作</th></tr></thead>
+          <tbody id="ops-zones-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="page-logs" class="page">
+      <div class="card">
+        <h2>ログ追尾</h2>
+        <div class="row">
+          <select id="log-source">
+            <option value="k3s">k3s Pod</option>
+            <option value="i3">i3 ZoneServer</option>
+          </select>
+          <select id="log-target"></select>
+          <input id="log-tail" type="number" value="100" min="1" max="1000" style="width:80px;">
+          <button class="btn primary" id="btn-log-start">追尾開始</button>
+          <button class="btn" id="btn-log-stop">停止</button>
+          <button class="btn" id="btn-log-clear">消去</button>
+        </div>
+        <pre class="logbox" id="log-output"></pre>
+      </div>
+    </section>
+
+    <section id="page-grafana" class="page">
+      <div class="card">
+        <h2>検索とグラフ（Grafana）</h2>
+        <div id="grafana-note" class="muted" style="margin-bottom:8px;"></div>
+        <iframe id="grafana-frame" title="Grafana" referrerpolicy="no-referrer"
+          style="width:100%; height:72vh; border:1px solid var(--border, #333); border-radius:6px; display:none;"></iframe>
+      </div>
+    </section>
+
+    <section id="page-data" class="page">
+      <div class="tabs">
+        <button class="btn primary" data-datatab="sql">PostgreSQL (progress)</button>
+        <button class="btn" data-datatab="redis">Redis</button>
+        <button class="btn" data-datatab="auth">Auth アカウント</button>
+      </div>
+      <div id="datatab-sql" class="card">
+        <h2>PostgreSQL（progress データベース固定）</h2>
+        <div class="row">
+          <button class="btn" id="btn-sql-schema">テーブル再読込</button>
+          <select id="sql-table-select"></select>
+          <input id="sql-search" placeholder="検索..." style="width:180px;">
+          <button class="btn primary" id="btn-sql-query">表示</button>
+          <button class="btn danger" id="btn-sql-delete-selected">選択行を削除</button>
+        </div>
+        <div id="sql-result" class="muted"></div>
+        <div style="margin-top:12px;">
+          <div class="muted">SQL 直接実行（SELECT 以外は対象名 <code>progress</code> の確認が必要）</div>
+          <div class="row" style="margin-top:4px;">
+            <textarea id="sql-raw-input" rows="3" style="width:100%;" placeholder="SELECT ..."></textarea>
+          </div>
+          <button class="btn" id="btn-sql-raw-run">実行</button>
+          <pre id="sql-raw-output" class="muted"></pre>
+        </div>
+      </div>
+      <div id="datatab-redis" class="card" style="display:none;">
+        <h2>Redis</h2>
+        <div class="row">
+          <input id="redis-pattern" value="*" placeholder="pattern">
+          <button class="btn primary" id="btn-redis-scan">キーを検索</button>
+        </div>
+        <div id="redis-keys" class="row"></div>
+        <div class="row">
+          <input id="redis-key" placeholder="key" style="width:220px;">
+          <button class="btn" id="btn-redis-get">値を表示</button>
+          <input id="redis-val" placeholder="value" style="width:220px;">
+          <button class="btn" id="btn-redis-set">値を保存</button>
+          <button class="btn danger" id="btn-redis-del">キーを削除</button>
+        </div>
+        <pre id="redis-output" class="muted"></pre>
+        <div class="row">
+          <input id="redis-cmd" placeholder="例: INFO keyspace" style="width:320px;">
+          <button class="btn danger" id="btn-redis-cmd">任意コマンド実行</button>
+        </div>
+      </div>
+      <div id="datatab-auth" class="card" style="display:none;">
+        <h2>Auth アカウント</h2>
+        <div class="row">
+          <input id="auth-search" placeholder="ユーザー名検索...">
+          <button class="btn primary" id="btn-auth-list">一覧取得</button>
+        </div>
+        <div class="row">
+          <input id="auth-new-user" placeholder="新規ユーザー名">
+          <input id="auth-new-pass" type="password" placeholder="パスワード">
+          <button class="btn primary" id="btn-auth-create">作成</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>ユーザー名</th><th>操作</th></tr></thead>
+          <tbody id="auth-users-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let latestState = { k3s: null, zones: null };
+    let logEventSource = null;
+
+    function formatTime(iso) {
+      if (!iso) return '未取得';
+      try { return new Date(iso).toLocaleString('ja-JP'); } catch { return iso; }
+    }
+
+    function formatPill(el, label, statusObj) {
+      el.className = 'pill';
+      if (!statusObj || statusObj.status === 'unfetched') {
+        el.textContent = `${label}: 未取得`;
+        return;
+      }
+      if (statusObj.status === 'error') {
+        el.classList.add(statusObj.stale ? 'warn' : 'err');
+        const tag = statusObj.stale ? '失敗（古い値を表示中）' : '失敗';
+        el.textContent = `${label}: ${tag} / 最終成功: ${formatTime(statusObj.lastSuccessAt)}`;
+        return;
+      }
+      el.classList.add('ok');
+      el.textContent = `${label}: 正常 / 最終取得: ${formatTime(statusObj.lastSuccessAt)}`;
+    }
+
+    async function api(path, body) {
+      const res = await fetch(path, {
+        method: body === undefined ? 'GET' : 'POST',
+        headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        err.details = data.details;
+        throw err;
+      }
+      return data;
+    }
+
+    function askConfirm(message, expected) {
+      const input = window.prompt(`${message}\n\n続行するには対象名 "${expected}" を入力してください:`);
+      if (input === null) return null;
+      return input;
+    }
+
+    function appendTextCell(tr, text) {
+      const td = document.createElement('td');
+      td.textContent = text;
+      tr.appendChild(td);
+      return td;
+    }
+
+    // 新規受付（drain）の状態。drain 中は新しいプレイヤーを割り当てない。
+    function formatDrainSummary(summary) {
+      if (summary === 'all') return '停止中（drain）';
+      if (summary === 'partial') return '一部停止中（drain）';
+      if (summary === 'none') return '受付中';
+      return '未取得';
+    }
+
+    function formatUnitState(activeState, subState) {
+      if (!activeState) return '未取得';
+      const labels = {
+        active: '稼働中',
+        inactive: '停止',
+        failed: '異常終了',
+        activating: '起動中',
+        deactivating: '停止処理中',
+        reloading: '再読込中',
+      };
+      const label = labels[activeState] || activeState;
+      return activeState === 'active' && subState === 'running' ? label : `${label}（${activeState}/${subState || '-'}）`;
+    }
+
+    function formatDiscrepancy(code) {
+      const labels = {
+        ok: '正常',
+        partial: '一部未取得',
+        registered_unit_stopped: '登録あり・プロセス停止',
+        unit_running_unregistered: '稼働中・未登録',
+        unexpected_exec_path: '想定外の実行パス',
+        stopped: '停止',
+      };
+      return labels[code] || String(code ?? '未取得');
+    }
+
+    function formatBytes(bytes) {
+      if (typeof bytes !== 'number') return '未取得';
+      return bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(2)} GiB` : `${Math.round(bytes / 1024 ** 2)} MiB`;
+    }
+
+    function renderState() {
+      const k3s = latestState.k3s;
+      const zones = latestState.zones;
+
+      formatPill($('pill-k3s'), 'k3s', k3s);
+      formatPill($('pill-zm'), 'ZoneManager', zones?.zoneManager);
+      formatPill($('pill-i3'), 'i3', zones?.i3);
+
+      // Zones status & ops
+      const zBody = $('status-zones-body');
+      const zOpsBody = $('ops-zones-body');
+      zBody.innerHTML = '';
+      zOpsBody.innerHTML = '';
+      const zList = Array.isArray(zones?.zones) ? zones.zones : [];
+      $('zones-status-meta').textContent = zList.length === 0 ? 'ゾーン情報なし（未取得または0件）' : '';
+
+      for (const z of zList) {
+        const tr = document.createElement('tr');
+        const regText = z.registered === null ? '未取得' : (z.registered ? 'あり' : 'なし');
+        const playersText = z.playerCount === null ? '未取得' : String(z.playerCount);
+        const drainText = formatDrainSummary(z.drainingSummary);
+        const unitText = formatUnitState(z.activeState, z.subState);
+        const running = z.activeState === 'active';
+
+        appendTextCell(tr, z.name);
+        const verdictTd = appendTextCell(tr, formatDiscrepancy(z.discrepancy));
+        if (z.discrepancy !== 'ok') verdictTd.style.fontWeight = 'bold';
+        if (z.unexpectedExecPath) verdictTd.title = `実行パス: ${z.execPath || '-'}`;
+        appendTextCell(tr, unitText);
+        appendTextCell(tr, typeof z.cpuPercent === 'number' ? `${z.cpuPercent.toFixed(1)}%` : (running ? '計測中' : '-'));
+        appendTextCell(tr, running ? formatBytes(z.memoryBytes) : '-');
+        appendTextCell(tr, z.startedAt || '-');
+        appendTextCell(tr, typeof z.restarts === 'number' ? `${z.restarts} 回` : '未取得');
+        appendTextCell(tr, playersText);
+        appendTextCell(tr, regText);
+        appendTextCell(tr, drainText);
+        appendTextCell(tr, z.pid ?? '-');
+        zBody.appendChild(tr);
+
+        const otr = document.createElement('tr');
+        appendTextCell(otr, z.name);
+        appendTextCell(otr, playersText);
+        appendTextCell(otr, drainText);
+        appendTextCell(otr, unitText);
+        const td = document.createElement('td');
+        otr.appendChild(td);
+
+        const servers = Array.isArray(z.servers) ? z.servers : [];
+        if (servers.length === 1) {
+          const s = servers[0];
+          for (const [label, fn] of [
+            ['新規受付を止める', () => doDrain(s.zoneId, true)],
+            ['新規受付を再開', () => doDrain(s.zoneId, false)],
+          ]) {
+            const b = document.createElement('button');
+            b.className = 'btn';
+            b.style.marginRight = '4px';
+            b.textContent = label;
+            b.onclick = fn;
+            td.appendChild(b);
+          }
+        } else if (servers.length > 1) {
+          for (const s of servers) {
+            const wrap = document.createElement('span');
+            wrap.style.marginRight = '8px';
+            const lbl = document.createElement('span');
+            lbl.className = 'muted';
+            lbl.textContent = `${s.ip || '?'}:${s.port ?? '?'} (${s.draining ? '新規受付 停止中' : '受付中'}) `;
+            wrap.appendChild(lbl);
+            for (const [label, fn] of [
+              ['新規受付を止める', () => doDrain(s.zoneId, true)],
+              ['新規受付を再開', () => doDrain(s.zoneId, false)],
+            ]) {
+              const b = document.createElement('button');
+              b.className = 'btn';
+              b.style.marginRight = '4px';
+              b.textContent = label;
+              b.onclick = fn;
+              wrap.appendChild(b);
+            }
+            td.appendChild(wrap);
+          }
+        }
+
+        for (const [label, fn] of [
+          ['起動', () => doZoneControl(z.name, 'start', z.playerCount)],
+          ['停止', () => doZoneControl(z.name, 'stop', z.playerCount)],
+          ['再起動', () => doZoneControl(z.name, 'restart', z.playerCount)],
+        ]) {
+          const b = document.createElement('button');
+          b.className = label === '停止' || label === '再起動' ? 'btn danger' : 'btn';
+          b.style.marginRight = '4px';
+          b.textContent = label;
+          b.onclick = fn;
+          td.appendChild(b);
+        }
+        zOpsBody.appendChild(otr);
+      }
+
+      // Workloads
+      const wBody = $('status-workloads-body');
+      const wOpsBody = $('ops-workloads-body');
+      wBody.innerHTML = '';
+      wOpsBody.innerHTML = '';
+      for (const w of Array.isArray(k3s?.workloads) ? k3s.workloads : []) {
+        const tr = document.createElement('tr');
+        appendTextCell(tr, w.kind);
+        appendTextCell(tr, w.name);
+        appendTextCell(tr, w.desired ?? '未取得');
+        appendTextCell(tr, String(w.ready));
+        appendTextCell(tr, String(w.updated));
+        wBody.appendChild(tr);
+
+        if (w.kind === 'deploy') {
+          const max = w.name === 'zonemanager' ? 1 : (w.name === 'gateway' ? 4 : 2);
+          const otr = document.createElement('tr');
+          appendTextCell(otr, w.name);
+          appendTextCell(otr, `${w.ready}/${w.desired ?? '?'}`);
+          const scaleTd = document.createElement('td');
+          const restartTd = document.createElement('td');
+          otr.append(scaleTd, restartTd);
+
+          const input = document.createElement('input');
+          input.type = 'number';
+          input.min = '0';
+          input.max = String(max);
+          input.value = String(w.desired ?? 0);
+          input.style.width = '64px';
+          const scaleBtn = document.createElement('button');
+          scaleBtn.className = 'btn';
+          scaleBtn.textContent = `台数を変更（0〜${max}）`;
+          scaleBtn.onclick = () => doScale(w.name, Number(input.value));
+          scaleTd.append(input, ' ', scaleBtn);
+
+          const restartBtn = document.createElement('button');
+          restartBtn.className = 'btn danger';
+          restartBtn.textContent = '再起動（順次入替）';
+          restartBtn.onclick = () => doRestart(w.name);
+          restartTd.appendChild(restartBtn);
+          wOpsBody.appendChild(otr);
+        }
+      }
+
+      // Pods
+      const pBody = $('status-pods-body');
+      pBody.innerHTML = '';
+      for (const p of Array.isArray(k3s?.pods) ? k3s.pods : []) {
+        const tr = document.createElement('tr');
+        appendTextCell(tr, p.name);
+        appendTextCell(tr, p.phase);
+        appendTextCell(tr, p.ready);
+        appendTextCell(tr, String(p.restarts));
+        appendTextCell(tr, typeof p.cpuPercent === 'number' ? `${p.cpuPercent.toFixed(1)}%` : '未取得');
+        appendTextCell(tr, p.memory ?? '未取得');
+        pBody.appendChild(tr);
+      }
+
+      // Events
+      const eBody = $('status-events-body');
+      eBody.innerHTML = '';
+      for (const ev of Array.isArray(k3s?.events) ? k3s.events : []) {
+        const tr = document.createElement('tr');
+        appendTextCell(tr, formatTime(ev.lastTimestamp));
+        appendTextCell(tr, ev.type);
+        appendTextCell(tr, ev.object);
+        appendTextCell(tr, ev.reason);
+        appendTextCell(tr, ev.message);
+        eBody.appendChild(tr);
+      }
+
+      updateLogTargets();
+    }
+
+    function updateLogTargets() {
+      const src = $('log-source').value;
+      const sel = $('log-target');
+      const prev = sel.value;
+      sel.innerHTML = '';
+      const items = src === 'k3s'
+        ? (latestState.k3s?.pods || []).map((p) => p.name)
+        : (latestState.zones?.zones || []).map((z) => z.name);
+      for (const name of items) {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      }
+      if (prev && items.includes(prev)) sel.value = prev;
+    }
+
+    async function doScale(name, replicas) {
+      let confirmName;
+      if (replicas === 0) {
+        confirmName = askConfirm(`Deployment "${name}" のレプリカ数を 0 にします。`, name);
+        if (confirmName === null) return;
+      }
+      try {
+        await api('/api/workloads/scale', { kind: 'deploy', name, replicas, confirmName });
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function doRestart(name) {
+      const confirmName = askConfirm(`Deployment "${name}" を rollout restart します。`, name);
+      if (confirmName === null) return;
+      try {
+        await api('/api/workloads/restart', { kind: 'deploy', name, confirmName });
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function doDrain(zoneId, drain) {
+      try {
+        await api('/api/zones/drain', { zoneId, drain });
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function doZoneControl(zone, action, playerCount) {
+      let confirmName;
+      if (action === 'stop' || action === 'restart') {
+        const countLabel = playerCount === null ? '不明' : `${playerCount} 人`;
+        if (playerCount === null || playerCount > 0) {
+          confirmName = askConfirm(
+            `ゾーン "${zone}" には在籍者（${countLabel}）がいます。先に「新規受付を止める」を行うことを推奨します。このまま${action === 'stop' ? '停止' : '再起動'}を実行しますか？`,
+            zone
+          );
+          if (confirmName === null) return;
+        }
+      }
+      try {
+        await api('/api/zones/control', { zone, action, confirmName });
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // Navigation
+    document.querySelectorAll('nav button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('nav button').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        $(`page-${btn.dataset.page}`).classList.add('active');
+      };
+    });
+
+    // 検索とグラフ（Grafana の埋め込み）。パネルは中継せず、ブラウザーが Grafana を直接開く。
+    // ダッシュボード一覧を開き、どのダッシュボードを見るかは Grafana 自身のメニューと検索で選ぶ。
+    let grafanaConfig = null;
+    async function loadGrafana() {
+      const note = $('grafana-note');
+      const frame = $('grafana-frame');
+      try {
+        grafanaConfig = await api('/api/grafana');
+      } catch (err) {
+        grafanaConfig = null;
+        note.textContent = `設定を取得できませんでした: ${err.message}`;
+        return;
+      }
+      if (!grafanaConfig.enabled) {
+        note.textContent = 'Grafana の埋め込みは未設定です（CP_GRAFANA_URL）。';
+        return;
+      }
+      note.textContent = '';
+      frame.src = new URL('/dashboards', grafanaConfig.origin).toString();
+      frame.style.display = '';
+    }
+    document.querySelector('nav button[data-page="grafana"]').addEventListener('click', () => {
+      if (grafanaConfig === null) loadGrafana();
+    });
+
+    document.querySelectorAll('[data-datatab]').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-datatab]').forEach((b) => b.classList.remove('primary'));
+        btn.classList.add('primary');
+        for (const tab of ['sql', 'redis', 'auth']) {
+          $(`datatab-${tab}`).style.display = tab === btn.dataset.datatab ? 'block' : 'none';
+        }
+      };
+    });
+
+    $('btn-refresh').onclick = async () => {
+      try {
+        const res = await api('/api/refresh', {});
+        latestState = { k3s: res.k3s, zones: res.zones };
+        renderState();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    $('log-source').onchange = updateLogTargets;
+    $('btn-log-start').onclick = () => {
+      if (logEventSource) logEventSource.close();
+      const source = $('log-source').value;
+      const target = $('log-target').value;
+      const tail = $('log-tail').value || '100';
+      if (!target) return alert('対象を選択してください。');
+      $('log-output').textContent = '';
+      logEventSource = new EventSource(`/api/logs/stream?source=${encodeURIComponent(source)}&target=${encodeURIComponent(target)}&tail=${encodeURIComponent(tail)}`);
+      logEventSource.addEventListener('log', (e) => {
+        const data = JSON.parse(e.data);
+        $('log-output').textContent += data.text;
+      });
+      logEventSource.addEventListener('error', (e) => {
+        if (e.data) $('log-output').textContent += `\n[error] ${e.data}\n`;
+      });
+    };
+    $('btn-log-stop').onclick = () => {
+      if (logEventSource) { logEventSource.close(); logEventSource = null; }
+    };
+    $('btn-log-clear').onclick = () => { $('log-output').textContent = ''; };
+
+    // Data: SQL
+    let lastSqlRows = [];
+    $('btn-sql-schema').onclick = async () => {
+      try {
+        const data = await api('/api/data/sql/schema');
+        const sel = $('sql-table-select');
+        sel.innerHTML = '';
+        for (const t of data.tables || []) {
+          const opt = document.createElement('option');
+          opt.value = `${t.schema}.${t.name}`;
+          opt.textContent = `${t.schema}.${t.name}`;
+          sel.appendChild(opt);
+        }
+      } catch (err) { alert(err.message); }
+    };
+    $('btn-sql-query').onclick = async () => {
+      try {
+        const table = $('sql-table-select').value;
+        const search = $('sql-search').value;
+        const data = await api('/api/data/sql/query', { table, search, limit: 50, offset: 0 });
+        lastSqlRows = data.rows || [];
+        $('sql-result').textContent = JSON.stringify(lastSqlRows, null, 2);
+      } catch (err) { alert(err.message); }
+    };
+    $('btn-sql-delete-selected').onclick = async () => {
+      const table = $('sql-table-select').value;
+      if (!lastSqlRows.length) return alert('先に行を表示してください。');
+      const confirmName = askConfirm(`先頭行をテーブル "${table}" から削除します。`, table);
+      if (confirmName === null) return;
+      try {
+        await api('/api/data/sql/row', { table, action: 'delete', key: lastSqlRows[0], original: lastSqlRows[0], confirmName });
+        alert('削除しました');
+      } catch (err) { alert(err.message); }
+    };
+    $('btn-sql-raw-run').onclick = async () => {
+      const sql = $('sql-raw-input').value;
+      const isSelect = /^\s*(?:SELECT|WITH)\b/i.test(sql) && !sql.includes(';');
+      let confirmName;
+      if (!isSelect) {
+        confirmName = askConfirm('SELECT 以外の SQL を progress データベースで実行します。', 'progress');
+        if (confirmName === null) return;
+      }
+      try {
+        const data = await api('/api/data/sql/raw', { sql, confirmName });
+        $('sql-raw-output').textContent = data.output || '(empty)';
+      } catch (err) { alert(err.message); }
+    };
+
+    // Data: Redis
+    $('btn-redis-scan').onclick = async () => {
+      try {
+        const data = await api('/api/data/redis/scan', { pattern: $('redis-pattern').value || '*' });
+        const box = $('redis-keys');
+        box.innerHTML = '';
+        for (const k of data.keys || []) {
+          const b = document.createElement('button');
+          b.className = 'btn';
+          b.textContent = k;
+          b.onclick = () => { $('redis-key').value = k; $('btn-redis-get').click(); };
+          box.appendChild(b);
+        }
+      } catch (err) { alert(err.message); }
+    };
+    $('btn-redis-get').onclick = async () => {
+      try {
+        const data = await api('/api/data/redis/get', { key: $('redis-key').value });
+        $('redis-output').textContent = JSON.stringify(data, null, 2);
+      } catch (err) { alert(err.message); }
+    };
+    $('btn-redis-set').onclick = async () => {
+      try {
+        const data = await api('/api/data/redis/set', { key: $('redis-key').value, value: $('redis-val').value });
+        $('redis-output').textContent = JSON.stringify(data, null, 2);
+      } catch (err) { alert(err.message); }
+    };
+    $('btn-redis-del').onclick = async () => {
+      const key = $('redis-key').value;
+      const confirmName = askConfirm(`Redis キー "${key}" を削除します。`, key);
+      if (confirmName === null) return;
+      try {
+        const data = await api('/api/data/redis/del', { key, confirmName });
+        $('redis-output').textContent = JSON.stringify(data, null, 2);
+      } catch (err) { alert(err.message); }
+    };
+    $('btn-redis-cmd').onclick = async () => {
+      const args = $('redis-cmd').value.trim().split(/\s+/).filter(Boolean);
+      const confirmName = askConfirm('Redis の任意コマンドを実行します。', 'redis');
+      if (confirmName === null) return;
+      try {
+        const data = await api('/api/data/redis/command', { args, confirmName });
+        $('redis-output').textContent = data.output || '(empty)';
+      } catch (err) { alert(err.message); }
+    };
+
+    // Data: Auth
+    async function loadAuthUsers() {
+      const data = await api('/api/data/auth/list', { search: $('auth-search').value || '', limit: 50, offset: 0 });
+      const body = $('auth-users-body');
+      body.innerHTML = '';
+      for (const u of data.rows || []) {
+        const tr = document.createElement('tr');
+        appendTextCell(tr, u.id || u.userId);
+        appendTextCell(tr, u.username);
+        const actionTd = document.createElement('td');
+        tr.appendChild(actionTd);
+        const del = document.createElement('button');
+        del.className = 'btn danger';
+        del.textContent = '削除';
+        del.onclick = async () => {
+          const confirmName = askConfirm(`アカウント "${u.username}" を削除します。`, u.username);
+          if (confirmName === null) return;
+          try {
+            await api('/api/data/auth/mutate', {
+              action: 'delete',
+              userId: u.id || u.userId,
+              username: u.username,
+              version: String(u.version ?? u.revision ?? '1'),
+              confirmName,
+            });
+            await loadAuthUsers();
+          } catch (err) { alert(err.message); }
+        };
+        actionTd.appendChild(del);
+        body.appendChild(tr);
+      }
+    }
+    $('btn-auth-list').onclick = () => loadAuthUsers().catch((e) => alert(e.message));
+    $('btn-auth-create').onclick = async () => {
+      try {
+        await api('/api/data/auth/mutate', {
+          action: 'create',
+          username: $('auth-new-user').value,
+          password: $('auth-new-pass').value,
+        });
+        $('auth-new-pass').value = '';
+        await loadAuthUsers();
+      } catch (err) { alert(err.message); }
+    };
+
+    // SSE state stream
+    const es = new EventSource('/api/events');
+    es.onopen = () => { $('sse-status').textContent = 'SSE: 接続中'; };
+    es.onerror = () => { $('sse-status').textContent = 'SSE: 再接続待ち...'; };
+    es.addEventListener('state', (e) => {
+      const data = JSON.parse(e.data);
+      latestState = { k3s: data.k3s, zones: data.zones };
+      renderState();
+    });
+  </script>
+</body>
+</html>

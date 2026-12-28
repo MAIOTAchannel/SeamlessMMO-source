@@ -1,0 +1,9 @@
+{
+  "name": "Seamless.Tests.EnemyRecording.PlayMode",
+  "references": ["Seamless.Shared", "Seamless.Server", "Unity.Behavior", "Unity.Behavior.SerializableGUID"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "LiteNetLib.dll", "Newtonsoft.Json.dll"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "autoReferenced": false
+}

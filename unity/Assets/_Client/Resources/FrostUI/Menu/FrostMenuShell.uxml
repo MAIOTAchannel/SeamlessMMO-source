@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="menu-shell" class="frost-menu">
+        <ui:VisualElement name="sky-host" class="frost-menu__bg" picking-mode="Ignore" />
+        <ui:VisualElement name="top-bar" class="frost-menu__top">
+            <ui:VisualElement name="tabs-host" class="frost-menu__tabs" />
+            <ui:Label name="gold" class="frost-menu__gold" />
+        </ui:VisualElement>
+        <ui:VisualElement name="body" class="frost-menu__body">
+            <ui:VisualElement name="stage" class="frost-menu__stage">
+                <ui:VisualElement name="avatar-host" class="frost-avatar" />
+                <ui:VisualElement name="left-overlay" class="frost-menu__left-overlay" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="sheet" class="frost-menu__sheet frost-glass">
+                <ui:VisualElement name="page-host" class="frost-menu__page-host" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="footer" class="frost-menu__footer" picking-mode="Ignore">
+            <ui:Label name="key-hint" class="frost-menu__keyhint" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

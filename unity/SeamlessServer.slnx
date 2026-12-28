@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="Seamless.Client.csproj" />
+  <Project Path="Seamless.Server.csproj" />
+  <Project Path="Seamless.Shared.csproj" />
+  <Project Path="Seamless.Editor.csproj" />
+  <Project Path="Seamless.Tests.EditMode.csproj" />
+</Solution>

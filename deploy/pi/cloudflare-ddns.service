@@ -1,0 +1,24 @@
+# Cloudflare DDNS 更新（1回実行）。cloudflare-ddns.timer から定期起動する。
+# 配置: /etc/systemd/system/cloudflare-ddns.service
+[Unit]
+Description=Update Cloudflare A records (auth/gw.maiotanet.work) to the current public IPv4
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# CF_API_TOKEN 等。権限 600・root 所有にする（deploy/pi/cloudflare-ddns.env.example 参照）。
+# DynamicUser でも、EnvironmentFile は権限を落とす前に systemd(root) が読むので問題ない。
+EnvironmentFile=/etc/seamless/cloudflare-ddns.env
+# スクリプトは他ユーザーから読める必要がある（/opt/seamless は 755、スクリプトは 755）。
+ExecStart=/usr/bin/python3 /opt/seamless/cloudflare-ddns.py
+# 応答が細切れに続いて止まった場合でも timer が止まらないよう上限を付ける。
+TimeoutStartSec=2min
+# 終了コード 2（安全のため見送り）も failed として残し、systemctl --failed や監視で気付けるようにする。
+# timer は次回も起動するので、一時的な見送りは自然に解消する。
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

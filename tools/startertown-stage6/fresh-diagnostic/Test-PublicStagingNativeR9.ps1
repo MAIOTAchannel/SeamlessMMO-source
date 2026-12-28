@@ -1,0 +1,13 @@
+[CmdletBinding()]param([Parameter(Mandatory=$true)][string]$OutputPath)
+Set-StrictMode -Version Latest;$ErrorActionPreference='Stop'
+$t=$null;$e=$null;$main=Join-Path $PSScriptRoot 'Stage-FreshDiagnosticPublicIncomingR9.ps1';$ast=[Management.Automation.Language.Parser]::ParseFile($main,[ref]$t,[ref]$e);if($e.Count){throw 'Parser'}
+function Assert-Stage([bool]$Condition){if(-not $Condition){throw 'Fixture assertion'}}
+$n=@($ast.FindAll({param($x)$x -is [Management.Automation.Language.FunctionDefinitionAst] -and $x.Name -ceq 'Invoke-OwnedPublicController'},$false));Assert-Stage ($n.Count -eq 1)
+# Only the fixture's imported deadline is two seconds; production remains 120.
+$body=$n[0].Extent.Text;Assert-Stage ($body.Contains('TotalSeconds -lt 120'));$body=$body.Replace('TotalSeconds -lt 120','TotalSeconds -lt 2');. ([scriptblock]::Create($body))
+$controllerResults=New-Object Collections.Generic.List[object];$checks=New-Object Collections.Generic.List[object]
+$cmd=Join-Path $env:WINDIR 'System32\cmd.exe'
+[void](Invoke-OwnedPublicController 'FixtureFastZero' $cmd @('/d','/c','exit','0'));$r=$controllerResults[$controllerResults.Count-1];Assert-Stage ($r.completed -and $r.exitCode -eq 0 -and $r.ownerStarted);$checks.Add([pscustomobject]@{name='veryfast-exit0';passed=$true;exitCode=$r.exitCode;nativeImageObserved=$r.nativeImageObserved})
+$rejected=$false;try{[void](Invoke-OwnedPublicController 'FixtureFastNonzero' $cmd @('/d','/c','exit','7'))}catch{$rejected=$true};$r=$controllerResults[$controllerResults.Count-1];Assert-Stage ($rejected -and $r.completed -and $r.exitCode -eq 7);$checks.Add([pscustomobject]@{name='fast-exitnonzero';passed=$true;exitCode=$r.exitCode;nativeImageObserved=$r.nativeImageObserved})
+$ps=Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe';$rejected=$false;$before=[Diagnostics.Stopwatch]::StartNew();try{[void](Invoke-OwnedPublicController 'FixtureLiveDeadline' $ps @('-NoProfile','-NonInteractive','-Command','Start-Sleep -Seconds 30'))}catch{$rejected=$true};$r=$controllerResults[$controllerResults.Count-1];Assert-Stage ($rejected -and -not $r.completed -and $r.ownerStarted -and $r.ownedCleanupProved -and $r.ownedCleanupCompleted -and $before.Elapsed.TotalSeconds -lt 12);$checks.Add([pscustomobject]@{name='live-deadline-ownedcleanup';passed=$true;elapsedSeconds=$before.Elapsed.TotalSeconds;nativeImageObserved=$r.nativeImageObserved})
+$doc=[pscustomobject]@{passed=3;failed=0;productionDeadlineSeconds=120;fixtureImportedDeadlineSeconds=2;powerShell=$PSVersionTable.PSVersion.ToString();checks=$checks.ToArray();noteOperations=0};[IO.File]::WriteAllText($OutputPath,($doc|ConvertTo-Json -Depth 6),[Text.UTF8Encoding]::new($false));'native checks passed: 3'

@@ -1,0 +1,96 @@
+{
+  "//": "検証用クエストカタログ（ガント48番 / docs/quest-system-spec.md 第7章）。",
+  "//targetId": "kill は EnemyDefinition.EnemyId、visitZone はゾーン名、gather/craft/equip は対象 ID を指す。",
+  "//visitZone": "到達目的は requiredCount にかかわらず 1 段階として扱われる。",
+  "maxActiveQuests": 5,
+  "requesterNodeIds": ["trail_village_requester"],
+  "quests": [
+    {
+      "id": "q_slime_hunt",
+      "title": "スライム退治",
+      "summary": "検証エリアに湧くスライムを 5 体倒す。",
+      "rewardExperience": 100,
+      "objectives": [
+        {
+          "kind": "kill",
+          "targetId": "enemy01",
+          "requiredCount": 5,
+          "description": "スライムを倒す"
+        }
+      ]
+    },
+    {
+      "id": "q_startertown_exploration",
+      "title": "スタータータウンの探索",
+      "summary": "薬草を採取し、野外調合薬を作り、東のスライムを倒す。",
+      "rewardExperience": 50,
+      "objectives": [
+        { "kind": "gather", "targetId": "material_herb", "requiredCount": 1, "description": "薬草を採取する" },
+        { "kind": "craft", "targetId": "recipe_field_potion", "requiredCount": 1, "description": "野外調合薬を作る" },
+        { "kind": "kill", "targetId": "startertown_slime", "requiredCount": 1, "description": "東のスライムを倒す" }
+      ]
+    },
+    {
+      "id": "q_archer_hunt",
+      "title": "弓兵の掃討",
+      "summary": "遠距離から撃ってくるアーチャーを 3 体倒す。",
+      "rewardExperience": 150,
+      "objectives": [
+        {
+          "kind": "kill",
+          "targetId": "enemy02",
+          "requiredCount": 3,
+          "description": "アーチャーを倒す"
+        }
+      ]
+    },
+    {
+      "id": "q_border_patrol",
+      "title": "国境巡回",
+      "summary": "境界を越えて Zone_2 まで進み、ガーディアンを 1 体倒す。",
+      "rewardExperience": 200,
+      "objectives": [
+        {
+          "kind": "visitZone",
+          "targetId": "Zone_2",
+          "requiredCount": 1,
+          "description": "Zone_2 へ到達する"
+        },
+        {
+          "kind": "kill",
+          "targetId": "enemy03",
+          "requiredCount": 1,
+          "description": "ガーディアンを倒す"
+        }
+      ]
+    },
+    {
+      "id": "q_trail_preparation",
+      "title": "旅支度",
+      "summary": "草原で素材を集め、旅人の胴当てを仕立てて装備する。",
+      "requesterNodeId": "trail_village_requester",
+      "canAbandon": false,
+      "rewardExperience": 50,
+      "objectives": [
+        { "kind": "gather", "targetId": "material_iron_ore", "requiredCount": 3, "description": "鉄鉱石を集める" },
+        { "kind": "gather", "targetId": "material_fiber", "requiredCount": 2, "description": "繊維を集める" },
+        { "kind": "kill", "targetId": "enemy01", "requiredCount": 2, "description": "スライムを倒す" },
+        { "kind": "craft", "targetId": "recipe_trail_armor", "requiredCount": 1, "description": "旅人の胴当てを仕立てる" },
+        { "kind": "equip", "targetId": "armor_trail", "requiredCount": 1, "description": "旅人の胴当てを装備する" }
+      ]
+    },
+    {
+      "id": "q_trail_guardian",
+      "title": "道を守る者",
+      "summary": "草原の守護者を倒し、村の依頼人へ報告する。",
+      "requesterNodeId": "trail_village_requester",
+      "prerequisiteQuestId": "q_trail_preparation",
+      "unavailableReason": "準備を報告する",
+      "canAbandon": false,
+      "rewardExperience": 50,
+      "objectives": [
+        { "kind": "kill", "targetId": "enemy_trail_guardian", "requiredCount": 1, "description": "守護者を倒す" }
+      ]
+    }
+  ]
+}

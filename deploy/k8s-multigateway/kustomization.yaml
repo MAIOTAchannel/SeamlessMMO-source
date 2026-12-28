@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# 既定の deploy/k8s は単一Gateway + SQLite のまま残す。これは共有Redis/PostgreSQLを
+# 用意した検証環境だけに適用する、明示的な multi-Gateway overlay である。
+resources:
+  - ../k8s
+
+patches:
+  - path: gateway-multigateway.yaml
+  - path: zonemanager-shared-registry.yaml

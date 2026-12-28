@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: auth-cutover-
+  namespace: default
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: seamless-auth
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: backup
+          image: alpine:3.20
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              apk add --no-cache sqlite >/dev/null
+              umask 077
+              mkdir -p /backup/auth-cutover
+              work=$(mktemp -d /backup/auth-cutover/snapshot.XXXXXXXX)
+              sqlite3 -readonly /auth-data/auth.db ".backup '$work/auth.db'"
+              sqlite3 -readonly "$work/auth.db" 'PRAGMA integrity_check;' | grep -qx ok
+              sha256sum "$work/auth.db"
+              printf 'restore point: %s/auth.db\n' "$work"
+          volumeMounts:
+            - name: auth-data
+              mountPath: /auth-data
+              readOnly: true
+            - name: backups
+              mountPath: /backup
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: auth-data
+          persistentVolumeClaim:
+            claimName: auth-data
+            readOnly: true
+        - name: backups
+          persistentVolumeClaim:
+            claimName: seamless-backups

@@ -1,0 +1,139 @@
+[
+  {
+    "name": "registration and placement",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('user',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('user','auth-v3:11111111-2222-3333-4444-555555555555',1,'2026-01-01Z','11111111-2222-3333-4444-555555555555');\nINSERT INTO trade_proof.player_zone_placement(user_id,placement_id,session_epoch,zone_id,zone_name,state) VALUES ('user','11111111-2222-3333-4444-555555555555',1,'11111111-2222-3333-4444-555555555555','zone-name','Prepared');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('user',1,'11111111-2222-3333-4444-555555555555',2,'11111111-2222-3333-4444-555555555555','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_progress_consumer_epoch VALUES ('user',2,'2026-01-01Z');"
+  },
+  {
+    "name": "player fixture",
+    "sql": "INSERT INTO trade_proof.wallet VALUES('user',100); INSERT INTO trade_proof.player_status(user_id) VALUES('user'); INSERT INTO trade_proof.player_quest_summary(user_id) VALUES('user'); INSERT INTO trade_proof.player_skill_loadout(user_id,slot_no) SELECT 'user',n FROM generate_series(0,5) n; INSERT INTO trade_proof.player_learned_skill(user_id,skill_id) SELECT 'user',s FROM unnest(ARRAY['skill_power_strike','skill_guard','skill_heal']) s;"
+  },
+  {
+    "name": "command epoch",
+    "sql": "INSERT INTO trade_proof.command_epoch(user_id,epoch,expires_at) VALUES('user',3,'2099-01-01Z'); UPDATE trade_proof.player_root SET last_issued_command_epoch=3,current_command_epoch=3 WHERE user_id='user';"
+  },
+  {
+    "withLock": {
+      "sql": "SELECT pg_advisory_xact_lock(hashtextextended('trade-user:user',0));",
+      "blocked": {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        },
+        "capture": {
+          "claimOutcome": "Outcome"
+        }
+      },
+      "whileHeld": [
+        {
+          "method": "POST",
+          "path": "/api/progress/normal/command",
+          "headers": {
+            "X-Progress-Secret": "compare"
+          },
+          "body": {
+            "ProtocolVersion": 2,
+            "UserId": "user",
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3,
+            "Command": {
+              "CommandEpoch": 3,
+              "Sequence": 1,
+              "ExpectedProgressRevision": 0,
+              "Operation": "SetCharacterClass",
+              "CharacterClass": 1
+            }
+          },
+          "name": "ordinary SetCharacterClass",
+          "capture": {
+            "queueOutcome": "Outcome"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/normal/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "ProtocolVersion": 2,
+      "UserId": "user",
+      "SessionEpoch": 1,
+      "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "Command": {
+        "CommandEpoch": 3,
+        "Sequence": 1,
+        "ExpectedProgressRevision": 0,
+        "Operation": "SetCharacterClass",
+        "CharacterClass": 1
+      }
+    },
+    "name": "ordinary SetCharacterClass",
+    "capture": {
+      "postOutcome": "Outcome"
+    }
+  },
+  {
+    "name": "read observed outcomes",
+    "sql": "SELECT ${queueOutcome}, ${postOutcome}, ${claimOutcome};"
+  },
+  {
+    "name": "check responses and mutations",
+    "sql": "SELECT 1/(${queueOutcome}='Busy' AND ${postOutcome}='ConsumerSuperseded' AND ${claimOutcome}='Ok')::int; SELECT 1/(count(*)=0)::int FROM trade_proof.normal_command_result; SELECT 1/(count(*)=1)::int FROM trade_proof.player_lifecycle_recovery_claim; SELECT 1/(count(*)=0)::int FROM trade_proof.player_progress_consumer;"
+  },
+  {
+    "name": "map normal result time",
+    "sql": "SELECT json_build_object('key',user_id,'created',created_at,'recent',created_at BETWEEN now()-interval '10 minutes' AND now()) FROM trade_proof.normal_command_result ORDER BY user_id",
+    "generated": {
+      "created": "normal-created"
+    }
+  },
+  {
+    "name": "map committed invalidation",
+    "sql": "SELECT json_build_object('key',user_id,'outbox',outbox_id,'created',created_at,'recent',created_at BETWEEN now()-interval '10 minutes' AND now()) FROM trade_proof.player_progress_outbox ORDER BY user_id",
+    "generated": {
+      "outbox": "outbox",
+      "created": "outbox-created"
+    }
+  },
+  {
+    "name": "map claim clocks",
+    "sql": "SELECT json_build_object('key',user_id,'created',created_at,'updated',updated_at,'within',created_at BETWEEN now()-interval '10 minutes' AND updated_at AND updated_at<=now()) FROM trade_proof.player_lifecycle_recovery_claim ORDER BY user_id",
+    "generated": {
+      "created": "claim-created",
+      "updated": "claim-updated"
+    }
+  }
+]

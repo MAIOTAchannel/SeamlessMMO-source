@@ -1,0 +1,99 @@
+# Auth SQLite（auth.db）の定期バックアップ（docs/operations-runbook.md 2 章）。
+#
+# WAL モードで開かれている SQLite を単純に cp すると壊れたコピーになる。
+# `sqlite3 ... ".backup"` はオンラインバックアップ API を使うため、
+# Auth を止めずに一貫したスナップショットを取れる。
+#
+# 前提:
+#   1. 単一ノード k3s であること。RWO の PVC は同じノード上の Pod からしか同時マウントできない。
+#      複数ノードへ広げる場合は、PVC を RWX にするか、バックアップを各アプリ側の処理へ移す。
+#   2. 保存先 PVC(seamless-backups) を用意する。ノードのローカルパスで足りるなら
+#      hostPath へ差し替えてもよい。
+#   3. 取得したファイルはクラスタ外へ退避すること。同じノードに置いたままでは
+#      ノード故障で一緒に失われる。
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: seamless-backups
+  labels:
+    app: seamless-backup
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: seamless-sqlite-backup
+  labels:
+    app: seamless-backup
+spec:
+  # 毎日 04:00（クラスタのタイムゾーン）。負荷の低い時間帯に寄せる。
+  schedule: "0 4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # 失敗しても延々と再試行しない。失敗はアラートで拾う。
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          # auth-data は RWO なので、Auth Pod と同じノードへ寄せる。
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app: seamless-auth
+                  topologyKey: kubernetes.io/hostname
+          containers:
+            - name: backup
+              # sqlite3 CLI を含む軽量イメージ。固定タグで再現性を確保する。
+              image: alpine:3.20
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -eu
+                  apk add --no-cache sqlite >/dev/null
+                  stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+                  mkdir -p /backup/auth
+
+                  # .backup はオンラインバックアップ API を使うため、
+                  # 書き込み中の DB でも一貫したコピーになる。
+                  sqlite3 /auth-data/auth.db ".backup '/backup/auth/auth-${stamp}.db'"
+
+                  # 取ったコピーが壊れていないことをその場で確かめる。
+                  # 壊れていれば Job を失敗させ、静かに壊れたバックアップを溜めない。
+                  sqlite3 "/backup/auth/auth-${stamp}.db" "PRAGMA integrity_check;" | grep -qx ok
+
+                  # 14 世代より古いものを削除する。
+                  ls -1t /backup/auth/*.db | tail -n +15 | xargs -r rm -f
+
+                  echo "backup completed: ${stamp}"
+              volumeMounts:
+                - name: auth-data
+                  mountPath: /auth-data
+                  readOnly: true
+                - name: backups
+                  mountPath: /backup
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 500m
+                  memory: 256Mi
+          volumes:
+            - name: auth-data
+              persistentVolumeClaim:
+                claimName: auth-data
+                readOnly: true
+            - name: backups
+              persistentVolumeClaim:
+                claimName: seamless-backups

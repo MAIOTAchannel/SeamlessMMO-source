@@ -1,0 +1,11 @@
+{
+  "rewards": [
+    { "enemyId": "enemy01", "experience": 10, "dropItemId": "slime_jelly", "dropDefinitionVersion": 1, "dropMaxStack": 20 },
+    { "enemyId": "enemy02", "experience": 15, "dropItemId": "archer_feather", "dropDefinitionVersion": 1, "dropMaxStack": 20 },
+    { "enemyId": "enemy03", "experience": 30, "dropItemId": "guardian_core", "dropDefinitionVersion": 1, "dropMaxStack": 10 },
+    { "enemyId": "enemy_trail_guardian", "experience": 30 },
+    { "enemyId": "startertown_slime", "experience": 12, "dropItemId": "slime_jelly", "dropDefinitionVersion": 1, "dropMaxStack": 20 },
+    { "enemyId": "startertown_horn_rabbit", "experience": 18 },
+    { "enemyId": "startertown_wild_boar", "experience": 26 }
+  ]
+}

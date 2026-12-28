@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'E2ETests'">
+    <Compile Include="$(MSBuildThisFileDirectory)zone_host_combat_reference.cs" />
+    <Compile Include="$(MSBuildProjectDirectory)/../../../unity/Assets/_Shared/Scripts/Packets/MovementPackets.cs" />
+    <Compile Include="$(MSBuildProjectDirectory)/../../../unity/Assets/_Shared/Scripts/Packets/CombatPackets.cs" />
+  </ItemGroup>
+</Project>
+

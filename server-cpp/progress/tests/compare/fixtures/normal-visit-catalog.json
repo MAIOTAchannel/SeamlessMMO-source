@@ -1,0 +1,15 @@
+{
+  "quests": [
+    {
+      "id": "visit-twice",
+      "rewardExperience": 10,
+      "objectives": [
+        {
+          "kind": "VisitZone",
+          "targetId": "Zone_Default",
+          "requiredCount": 2
+        }
+      ]
+    }
+  ]
+}

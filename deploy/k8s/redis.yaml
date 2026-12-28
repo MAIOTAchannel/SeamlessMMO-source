@@ -1,0 +1,109 @@
+# Gateway realtime（pub/sub・presence・session ownership・targeted forwarding）と
+# ZoneManager の共有 registry / outbox lease が使う Redis。単一ノード k3s 向けの 1 replica 構成。
+# 接続文字列は gateway-realtime-secret の REDIS_CONNECTION_STRING（例: redis:6379）で配る。
+# 永続化は RDB のみ（15 分ごとと正常停止時）。lease / presence は失っても再構築されるが、所有権の連番は巻き戻せない。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-data
+  labels:
+    app: seamless-redis
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels:
+    app: seamless-redis
+spec:
+  replicas: 1
+  # RDB を持つ単一 Pod なので、新旧を同時に起動しない。
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: seamless-redis
+  template:
+    metadata:
+      labels:
+        app: seamless-redis
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: redis
+          securityContext:
+            allowPrivilegeEscalation: false
+          image: redis:7.4-alpine
+          imagePullPolicy: IfNotPresent
+          args:
+            - redis-server
+            # AOF は SD カードへの常時書き込み（毎秒 0.4〜5MB）で Postgres の COMMIT を止めていたので使わない（2026-12-12）。
+            # 所有権の連番（{gateway-realtime}:ownership:fencing）は Postgres 側と大小比較されるため、空の Redis で起動してはいけない。
+            # AOF のみの既存 PVC へ切り替える場合は、事前に SAVE/BGSAVE で dump.rdb を作ってから適用する（空起動すると所有権連番が巻き戻る）。
+            # 異常終了・OOM 時は最大 15 分分の更新が失われ得るため、今後の課題として起動時の Postgres との連番照合と BGSAVE CoW 余力の確保が必要。
+            # 15 分ごとと正常停止時に RDB を書き、再起動ではそれを読み込む。
+            - --appendonly
+            - "no"
+            - --save
+            - "900 1"
+            - --maxmemory
+            - 256mb
+            - --maxmemory-policy
+            - noeviction
+          ports:
+            - name: redis
+              containerPort: 6379
+              protocol: TCP
+          # SD カードの I/O が詰まると exec プローブは既定の 1 秒で返らない（2026-10-21）。
+          # 再起動はデータ消失や再同期を招くので、liveness は 5 秒 × 6 回（約1分）まで待つ。
+          livenessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 3
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: redis-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  labels:
+    app: seamless-redis
+spec:
+  type: ClusterIP
+  selector:
+    app: seamless-redis
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: 6379
+      protocol: TCP

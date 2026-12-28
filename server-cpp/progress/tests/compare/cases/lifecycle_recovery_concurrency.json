@@ -1,0 +1,2024 @@
+[
+  {
+    "name": "registration and placement",
+    "sql": "INSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('user',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('user','auth-v3:11111111-2222-3333-4444-555555555555',1,'2026-01-01Z','11111111-2222-3333-4444-555555555555');\nINSERT INTO trade_proof.player_zone_placement(user_id,placement_id,session_epoch,zone_id,zone_name,state) VALUES ('user','11111111-2222-3333-4444-555555555555',1,'11111111-2222-3333-4444-555555555555','zone-name','Prepared');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('user',1,'11111111-2222-3333-4444-555555555555',2,'11111111-2222-3333-4444-555555555555','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_progress_consumer_epoch VALUES ('user',2,'2026-01-01Z');"
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "name": "independent user 0",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-0",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 1",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-1",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 2",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-2",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 3",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-3",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 4",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-4",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 5",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-5",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "name": "independent user 0",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-0",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 1",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-1",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 2",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-2",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 3",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-3",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 4",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-4",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 5",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-5",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "name": "independent user 0",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-0",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 1",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-1",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 2",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-2",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 3",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-3",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 4",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-4",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 5",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-5",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "name": "independent user 0",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-0",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 1",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-1",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 2",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-2",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 3",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-3",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 4",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-4",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 5",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-5",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "name": "independent user 0",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-0",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 1",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-1",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 2",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-2",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 3",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-3",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 4",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-4",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 5",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-5",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/create",
+        "name": "create5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "AuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "CurrentOrdinaryConsumerExpected": {
+            "SessionEpoch": 1,
+            "AuthSessionId": "11111111-2222-3333-4444-555555555555",
+            "ConsumerEpoch": 2,
+            "ConsumerClaimId": "11111111-2222-3333-4444-555555555555",
+            "GatewayInstanceId": "gateway",
+            "RoutingOwnerFencingToken": 3
+          },
+          "CurrentRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 4,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "name": "independent user 0",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-0",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 1",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-1",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 2",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-2",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 3",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-3",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 4",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-4",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      {
+        "name": "independent user 5",
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/completions/query",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "parallel-5",
+          "RecoveryId": "00000000-0000-4000-8000-000000000001",
+          "OriginalAuthorityKey": "original",
+          "OriginalAuthoritySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ConfirmedGeneration": 2,
+          "ConfirmedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  {
+    "name": "create timestamp proof",
+    "sql": "CREATE TABLE public.lifecycle_test_clock AS SELECT created_at,updated_at FROM trade_proof.player_lifecycle_recovery_claim; SELECT 1/(count(*)=1)::int FROM public.lifecycle_test_clock; SELECT 1/(created_at BETWEEN now()-interval '10 minutes' AND updated_at AND updated_at<=now())::int, created_at=updated_at FROM trade_proof.player_lifecycle_recovery_claim;"
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "parallel": [
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed0",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed1",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed2",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed3",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed4",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/progress/lifecycle-recovery/claims/terminal-cleanup-takeover",
+        "name": "takeover confirmed5",
+        "headers": {
+          "X-Progress-Secret": "compare"
+        },
+        "body": {
+          "UserId": "user",
+          "RecoveryId": "abcdef01-0102-0304-0506-1234567890ab",
+          "OriginalAuthorityKey": "lifecycle-recovery-original-v1:acf775c08e6618d658cc5e4a6838ddf78cffeef945f884f4a8eb49526d26bcbc",
+          "ConfirmedAuthorityRecord": "AAAAAQAAAAAAAAABAQsBAgIAAAACAAAAB3Nlc3Npb24AAAAEdXNlchEREREiIjMzRERVVVVVVVUAAAAAAAAAAQAAAAAAAAACERERESIiMzNERFVVVVVVVQAAAAdnYXRld2F5AAAAAAAAAAMRERERIiIzM0REVVVVVVVVAAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAl6b25lLW5hbWUAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAACQxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUAAAAAAAAAAQAAAAR1c2VyAAAAAAAAAAERERERIiIzM0REVVVVVVVVAX//////////AAAAJDExMTExMTExLTIyMjItMzMzMy00NDQ0LTU1NTU1NTU1NTU1NQAAAAAAAAABAAAABHVzZXIAAAAAAAAAAREREREiIjMzRERVVVVVVVUBAAAAAAAAAAAAAAAAAAAAAP//////////AQHvzasCAQQDBQYSNFZ4kKsAAAAAAQHvzasCAQQDBQYSNFZ4kKsDAAAAAAAAAAARERERIiIzM0REVVVVVVVVAAA=",
+          "NewRecoveryAuthority": {
+            "GatewayInstanceId": "gateway-new",
+            "RoutingOwnerFencingToken": 5,
+            "ZoneRegistrationValidated": true,
+            "RecoveryLeaseValidated": true,
+            "RedisOwnershipValidated": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "takeover confirmed timestamp proof",
+    "sql": "SELECT 1/(c.created_at=b.created_at AND c.updated_at>b.updated_at AND c.updated_at<=now())::int FROM trade_proof.player_lifecycle_recovery_claim c CROSS JOIN public.lifecycle_test_clock b; UPDATE public.lifecycle_test_clock SET updated_at=(SELECT updated_at FROM trade_proof.player_lifecycle_recovery_claim);"
+  },
+  {
+    "name": "single claim, exactly one rotation, no ordinary consumer",
+    "sql": "SELECT 1/(count(*)=1 AND min(claim_version)=2 AND min(recovery_epoch)=2 AND min(routing_owner_fencing_token)=5)::int FROM trade_proof.player_lifecycle_recovery_claim; SELECT 1/(count(*)=0)::int FROM trade_proof.player_progress_consumer; DROP TABLE public.lifecycle_test_clock;"
+  },
+  {
+    "name": "map claim clocks",
+    "sql": "SELECT json_build_object('key',user_id,'created',created_at,'updated',updated_at,'within',created_at BETWEEN now()-interval '10 minutes' AND updated_at AND updated_at<=now()) FROM trade_proof.player_lifecycle_recovery_claim ORDER BY user_id",
+    "generated": {
+      "created": "claim-created",
+      "updated": "claim-updated"
+    }
+  }
+]

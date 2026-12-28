@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# C++ Gateway を 2 Pod にする overlay。稼働中の構成は deploy/k8s-cpp-prod（1 Pod）のままで、
+# これは適用していない。適用の条件は README.md を参照。
+resources:
+  - ../k8s-cpp-prod
+
+patches:
+  - path: gateway-multigateway.yaml

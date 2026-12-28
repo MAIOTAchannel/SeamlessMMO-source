@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup><Compile Remove="scale/**/*.cs" /></ItemGroup>
+  <PropertyGroup><LnlSource Condition="'$(LnlSource)' == ''">../../../third_party/Seamless.LiteNetLib.Bounded/LiteNetLib/LiteNetLib.csproj</LnlSource></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(LnlSource)" /></ItemGroup>
+</Project>

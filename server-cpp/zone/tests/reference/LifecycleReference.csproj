@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>annotations</Nullable>
+    <DefineConstants Condition="'$(RunOriginalFixtures)' == 'true'">$(DefineConstants);UNITY_EDITOR</DefineConstants>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <LiteNetLibPath Condition="'$(LiteNetLibPath)' == ''">../../../../.nuget/packages/seamless.litenetlib.bounded/2.1.4-bounded-event-network.3/lib/net8.0/LiteNetLib.dll</LiteNetLibPath>
+    <UnityAssets>../../../../unity/Assets</UnityAssets>
+    <Progress>$(UnityAssets)/_Server/Scripts/Progress</Progress>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LiteNetLib"><HintPath>$(LiteNetLibPath)</HintPath></Reference>
+    <Compile Include="LifecycleReference.cs" Condition="'$(RunOriginalFixtures)' != 'true'" />
+    <Compile Include="LifecycleFixtures.cs" Condition="'$(RunOriginalFixtures)' == 'true'" />
+    <Compile Include="$(UnityAssets)/_Shared/Scripts/Metrics/ZoneSourceRetirementDiagnostics.cs" Link="Metrics/ZoneSourceRetirementDiagnostics.cs" />
+    <Compile Include="$(UnityAssets)/_Server/Scripts/Packets/GatewayControlPackets.cs" Link="Packets/GatewayControlPackets.cs" />
+    <Compile Include="$(UnityAssets)/_Shared/Scripts/Networking/ZoneTransferSkillHandoffProtocol.cs;$(UnityAssets)/_Shared/Scripts/Networking/ZoneTransferOrchestrationProtocol.cs;$(UnityAssets)/_Shared/Scripts/Networking/LifecycleRecoveryWireProtocol.cs" Link="Networking/%(Filename)%(Extension)" />
+    <Compile Include="$(Progress)/ZoneDurableOutbox.cs" Link="Progress/ZoneDurableOutbox.cs" />
+    <Compile Include="$(Progress)/ZoneGatherPermitRegistry.cs" Link="Progress/ZoneGatherPermitRegistry.cs" />
+    <Compile Include="$(Progress)/ZoneLifecycleAuthorityAdapters.cs" Link="Progress/ZoneLifecycleAuthorityAdapters.cs" />
+    <Compile Include="$(Progress)/ZoneLifecycleAuthorityRecord.cs" Link="Progress/ZoneLifecycleAuthorityRecord.cs" />
+    <Compile Include="$(Progress)/ZoneLifecycleAuthorityRuntime.cs" Link="Progress/ZoneLifecycleAuthorityRuntime.cs" />
+    <Compile Include="$(Progress)/ZoneLifecycleAuthoritySidecar.cs" Link="Progress/ZoneLifecycleAuthoritySidecar.cs" />
+    <Compile Include="$(Progress)/ZoneLifecycleRecoveryDiscovery.cs" Link="Progress/ZoneLifecycleRecoveryDiscovery.cs" />
+    <Compile Include="$(Progress)/ZoneLifecycleRecoveryTransportCoordinator.cs" Link="Progress/ZoneLifecycleRecoveryTransportCoordinator.cs" />
+    <Compile Include="$(Progress)/ZoneNormalCloseCoordinator.cs" Link="Progress/ZoneNormalCloseCoordinator.cs" />
+    <Compile Include="$(Progress)/ZoneOutboxAdmissionCoordinator.cs" Link="Progress/ZoneOutboxAdmissionCoordinator.cs" />
+    <Compile Include="$(Progress)/ZoneOutboxEventSender.cs" Link="Progress/ZoneOutboxEventSender.cs" />
+    <Compile Include="$(Progress)/ZoneOutboxLeaseClient.cs" Link="Progress/ZoneOutboxLeaseClient.cs" />
+    <Compile Include="$(Progress)/ZoneOutboxLifecycleRegistry.cs" Link="Progress/ZoneOutboxLifecycleRegistry.cs" />
+    <Compile Include="$(Progress)/ZoneOutboxRuntimeHost.cs" Link="Progress/ZoneOutboxRuntimeHost.cs" />
+    <Compile Include="$(Progress)/ZoneOutboxStorageLocator.cs" Link="Progress/ZoneOutboxStorageLocator.cs" />
+    <Compile Include="$(Progress)/ZonePlacementOutboxRuntime.cs" Link="Progress/ZonePlacementOutboxRuntime.cs" />
+    <Compile Include="$(Progress)/ZoneProgressEvent.cs" Link="Progress/ZoneProgressEvent.cs" />
+    <Compile Include="$(Progress)/ZoneProgressPersistenceWorker.cs" Link="Progress/ZoneProgressPersistenceWorker.cs" />
+    <Compile Include="$(Progress)/ZoneSourceRetirementCoordinator.cs" Link="Progress/ZoneSourceRetirementCoordinator.cs" />
+    <Compile Include="$(Progress)/ZoneTransferDrainCoordinator.cs" Link="Progress/ZoneTransferDrainCoordinator.cs" />
+    <Compile Include="$(Progress)/ZoneTransferSkillHandoffImportCoordinator.cs" Link="Progress/ZoneTransferSkillHandoffImportCoordinator.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RunOriginalFixtures)' == 'true'">
+    <Reference Include="nunit.framework"><HintPath>$(NunitFrameworkPath)</HintPath></Reference>
+    <!-- This mode runs the linked EditMode fixtures sequentially against their original NUnit assertions. -->
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneOutboxRuntimeHostLifecycleTests.cs" Link="Fixtures/ZoneOutboxRuntimeHostLifecycleTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneTransferSkillHandoffDirectTests.cs" Link="Fixtures/ZoneTransferSkillHandoffDirectTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneTransferDrainCoordinatorTests.cs" Link="Fixtures/ZoneTransferDrainCoordinatorTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneNormalCloseLeaseMaintenanceTests.cs" Link="Fixtures/ZoneNormalCloseLeaseMaintenanceTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneNormalCloseCoordinatorTests.cs" Link="Fixtures/ZoneNormalCloseCoordinatorTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneSourceRetirementCoordinatorTests.cs" Link="Fixtures/ZoneSourceRetirementCoordinatorTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneLifecycleRecoveryTransportCoordinatorTests.cs" Link="Fixtures/ZoneLifecycleRecoveryTransportCoordinatorTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneLifecycleAuthorityRuntimeTests.cs" Link="Fixtures/ZoneLifecycleAuthorityRuntimeTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneGatherPermitRegistryTests.cs" Link="Fixtures/ZoneGatherPermitRegistryTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZonePlacementOutboxRuntimeTests.cs" Link="Fixtures/ZonePlacementOutboxRuntimeTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneOutboxAdmissionCoordinatorTests.cs" Link="Fixtures/ZoneOutboxAdmissionCoordinatorTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneLifecycleRecoveryDiscoveryTests.cs" Link="Fixtures/ZoneLifecycleRecoveryDiscoveryTests.cs" />
+    <Compile Include="$(UnityAssets)/Tests/EditMode/ZoneOutboxEventSenderTests.cs" Link="Fixtures/ZoneOutboxEventSenderTests.cs" />
+  </ItemGroup>
+</Project>

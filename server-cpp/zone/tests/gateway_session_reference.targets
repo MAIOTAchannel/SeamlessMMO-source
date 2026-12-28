@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'E2ETests'">
+    <Compile Include="$(MSBuildThisFileDirectory)gateway_session_reference.cs" />
+  </ItemGroup>
+</Project>

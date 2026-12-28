@@ -1,0 +1,56 @@
+# デプロイ設定（Docker Compose / Kustomize / Agones / CI の deploy 手順）の静的検証。
+# どちらのスクリプトも resource の apply やコンテナ起動はせず、`docker compose config` と
+# `kubectl kustomize` で描画した結果だけを検査する。backend-cicd の deploy もこの結果を待つ。
+name: deploy-config-ci
+
+on:
+  pull_request:
+    paths:
+      - 'deploy/**'
+      - 'docker-bake.hcl'
+      - 'backend/gateway/GatewayServer/skills.json'
+      - 'docs/operations-runbook.md'
+      - '.github/workflows/backend-cicd.yml'
+      - '.github/workflows/deploy-config-ci.yml'
+  push:
+    branches: [develop]
+    paths:
+      - 'deploy/**'
+      - 'docker-bake.hcl'
+      - 'backend/gateway/GatewayServer/skills.json'
+      - 'docs/operations-runbook.md'
+      - '.github/workflows/backend-cicd.yml'
+      - '.github/workflows/deploy-config-ci.yml'
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate deployment configuration
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check relay rule update confirmation
+        run: python -B -m unittest discover -s deploy/edge-relay/azure -p test_nsg_updater.py
+
+      - name: Tool versions
+        shell: powershell
+        run: |
+          docker compose version
+          kubectl version --client
+
+      - name: Stage6 deployment configuration
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File deploy/validate-stage6-deployment.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Stage6 CI and backup alignment
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File deploy/validate-stage6-ci-alignment.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,80 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>Seamless.LoadTest</AssemblyName>
+    <RootNamespace>Seamless.LoadTest</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Seamless.LiteNetLib.Bounded" Version="2.1.4-bounded-event-network.3" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.70.0" />
+    <PackageReference Include="Grpc.Net.Client.Web" Version="2.70.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.31.0" />
+    <!-- TestCluster は remote Gateway 用の共有バックエンド（Redis、PostgreSQL）を Testcontainers で起動する。 -->
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.15.0" />
+    <PackageReference Include="Testcontainers.Redis" Version="4.15.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.70.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- ローカル 1 台構成（docs/performance-cost-investigation_20260901.md 5.4 の案 A）で
+       3 サーバーを起動するため、ビルド依存にする。アセンブリは参照しない。 -->
+  <ItemGroup>
+    <ProjectReference Include="../AuthServer/AuthServer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../ZoneManagerServer/ZoneManagerServer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../GatewayServer/GatewayServer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../ProgressServer/ProgressServer.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- 起動する dll の場所を実行時に知るための埋め込み。E2ETests と同じ仕組み。 -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>AuthServerDll</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)../AuthServer/bin/$(Configuration)/net10.0/AuthServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ZoneManagerServerDll</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)../ZoneManagerServer/bin/$(Configuration)/net10.0/ZoneManagerServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GatewayRemoteServerDll</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)../GatewayServer/bin/$(Configuration)/net10.0/GatewayServer.dll</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ProgressServerDll</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)../ProgressServer/bin/$(Configuration)/net10.0/ProgressServer.dll</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- Auth ログインと ZoneManager へのゾーン登録に使うクライアント側の口。 -->
+  <ItemGroup>
+    <Protobuf Include="../../Protos/Auth/auth.proto" GrpcServices="Client" />
+    <Protobuf Include="../../Protos/ZoneManager/zone.proto" GrpcServices="Client" />
+    <Protobuf Include="../../Protos/ZoneManager/gateway.proto" GrpcServices="Client" />
+  </ItemGroup>
+
+  <!-- 制御パケットの定義は Gateway と 1 バイトもずれてはいけないので、実ソースをリンクする。
+       クラスタ起動は E2ETests の実装をそのまま流用する（二重管理を避けるため複製しない）。 -->
+  <ItemGroup>
+    <Compile Include="../GatewayServer/GatewayControlPackets.cs" Link="GatewayServer\GatewayControlPackets.cs" />
+    <Compile Include="../../../unity/Assets/_Shared/Scripts/Networking/LifecycleRecoveryWireProtocol.cs" Link="Shared/LifecycleRecoveryWireProtocol.cs" />
+    <Compile Include="../E2ETests/PortOwnership.cs" Link="E2ETests\PortOwnership.cs" />
+    <Compile Include="../E2ETests/ServerProcess.cs" Link="E2ETests\ServerProcess.cs" />
+    <Compile Include="../E2ETests/TestCluster.cs" Link="E2ETests\TestCluster.cs" />
+    <Compile Include="../E2ETests/RemoteProgressBackend.cs" Link="E2ETests\RemoteProgressBackend.cs" />
+    <Compile Include="../../Shared/ProgressCanonicalSchema.cs" Link="Shared\ProgressCanonicalSchema.cs" />
+    <Compile Include="../../Shared/ProgressCutoverSchema.cs" Link="Shared\ProgressCutoverSchema.cs" />
+    <Compile Include="../E2ETests/TestTimeouts.cs" Link="E2ETests\TestTimeouts.cs" />
+    <Compile Include="../../Shared/WindowsTimerResolution.cs" Link="Shared\WindowsTimerResolution.cs" />
+  </ItemGroup>
+
+</Project>

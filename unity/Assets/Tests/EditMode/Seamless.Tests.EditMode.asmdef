@@ -1,0 +1,9 @@
+{
+  "name": "Seamless.Tests.EditMode",
+  "references": ["Seamless.Shared", "Seamless.Server", "Seamless.Client", "SteamAudioUnity", "Unity.Behavior", "Unity.Behavior.SerializableGUID", "UnityEngine.TestRunner", "UnityEditor.TestRunner", "Unity.Addressables", "Unity.ResourceManager", "Unity.Addressables.Editor", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime", "Unity.TextMeshPro"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "LiteNetLib.dll", "Google.Protobuf.dll"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "autoReferenced": false
+}

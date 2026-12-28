@@ -1,0 +1,168 @@
+[
+  {
+    "name": "Ready cutover and authenticated consumers",
+    "sql": "UPDATE trade_proof.guild_cutover_state SET state='Ready',operation_id='00000000-0000-0000-0000-000000000504',source_manifest_sha256=repeat('a',64),batch_manifest_sha256=repeat('a',64),started_at='2026-01-01Z',ready_at='2026-01-01Z',updated_at='2026-01-01Z' WHERE id=1 AND state!='Ready';\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('alice',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('alice','auth-v3:00000000-0000-0000-0000-000000000010',1,'2026-01-01Z','00000000-0000-0000-0000-000000000010');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('alice',1,'00000000-0000-0000-0000-000000000010',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('bob',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('bob','auth-v3:00000000-0000-0000-0000-000000000011',1,'2026-01-01Z','00000000-0000-0000-0000-000000000011');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('bob',1,'00000000-0000-0000-0000-000000000011',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('cara',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('cara','auth-v3:00000000-0000-0000-0000-000000000012',1,'2026-01-01Z','00000000-0000-0000-0000-000000000012');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('cara',1,'00000000-0000-0000-0000-000000000012',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nINSERT INTO trade_proof.player_root(user_id,session_epoch) VALUES ('dan',1);\nINSERT INTO trade_proof.session_registration(user_id,session_id,session_epoch,created_at,auth_session_id) VALUES ('dan','auth-v3:00000000-0000-0000-0000-000000000013',1,'2026-01-01Z','00000000-0000-0000-0000-000000000013');\nINSERT INTO trade_proof.player_progress_consumer VALUES ('dan',1,'00000000-0000-0000-0000-000000000013',2,'00000000-0000-0000-0000-000000000009','gateway',3,'2026-01-01Z');\nBEGIN;\nINSERT INTO trade_proof.guild_state(guild_id,state,name,master_user_id,revision,next_join_order) VALUES('fixture-guild','Active','Fixture','dan',1,2);\nINSERT INTO trade_proof.guild_member(user_id,guild_id,join_order) VALUES('dan','fixture-guild',1);\nCOMMIT;"
+  },
+  {
+    "name": "Map the fixed guild ID",
+    "path": "/api/guild/own-snapshot",
+    "method": "POST",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "dan",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000013",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "TargetUserId": ""
+    },
+    "generated": {
+      "GuildId": "social-guild"
+    }
+  },
+  {
+    "name": "Create guild",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000200",
+      "Name": "  月🌙<&>+'\"\\  "
+    },
+    "generated": {
+      "GuildId": "social-guild"
+    }
+  },
+  {
+    "name": "Resend create",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000200",
+      "Name": "  月🌙<&>+'\"\\  "
+    },
+    "generated": {
+      "GuildId": "social-guild"
+    }
+  },
+  {
+    "name": "Explicit read-only recorded replay",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000200",
+      "Operation": "Create",
+      "Name": "  月🌙<&>+'\"\\  "
+    },
+    "generated": {
+      "GuildId": "social-guild"
+    }
+  },
+  {
+    "name": "Read own guild",
+    "method": "POST",
+    "path": "/api/guild/own-snapshot",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3
+    },
+    "generated": {
+      "GuildId": "social-guild"
+    }
+  },
+  {
+    "name": "Different input with same operation ID",
+    "method": "POST",
+    "path": "/api/guild/create",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000200",
+      "Name": "Different"
+    }
+  },
+  {
+    "name": "Corrupt the stored Create revision",
+    "sql": "UPDATE trade_proof.guild_command_result SET payload=jsonb_set(payload,'{Revision}','2'::jsonb) WHERE operation_id='00000000-0000-0000-0000-000000000200';"
+  },
+  {
+    "name": "Corrupted Create payload is never replayed",
+    "method": "POST",
+    "path": "/api/guild/recorded-command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "alice",
+      "SessionEpoch": 1,
+      "AuthSessionId": "00000000-0000-0000-0000-000000000010",
+      "ConsumerEpoch": 2,
+      "ConsumerClaimId": "00000000-0000-0000-0000-000000000009",
+      "GatewayInstanceId": "gateway",
+      "RoutingOwnerFencingToken": 3,
+      "OperationId": "00000000-0000-0000-0000-000000000200",
+      "Operation": "Create",
+      "Name": "  月🌙<&>+'\"\\  "
+    }
+  },
+  {
+    "name": "Corrupt result latches guild health unavailable",
+    "path": "/health/guild",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "name": "Use one timestamp per test database for nondeterministic social write times",
+    "sql": "DO $fixture$ DECLARE col record; BEGIN FOR col IN SELECT table_name,column_name FROM information_schema.columns WHERE table_schema='trade_proof' AND data_type='timestamp with time zone' AND table_name IN ('player_root','guild_state','guild_member','guild_command_result','friend_user_state','friend_pair','friend_command_result') LOOP EXECUTE format('UPDATE trade_proof.%I SET %I=%L WHERE %I IS NOT NULL',col.table_name,col.column_name,'2026-01-01Z',col.column_name); END LOOP; END $fixture$;"
+  }
+]

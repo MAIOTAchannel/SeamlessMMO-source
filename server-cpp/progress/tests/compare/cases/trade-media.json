@@ -1,0 +1,422 @@
+[
+  {
+    "name": "session None utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session text/plain utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session text/example+json utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/example+json"
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session application/+json utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/+json"
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session application/vnd.trade+json utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/vnd.trade+json"
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session ApPliCAtion/JSON; p=x; ChARSet=\"UtF-8\" utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "ApPliCAtion/JSON; p=x; ChARSet=\"UtF-8\""
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session application/json;charset=utf-16 utf-16-le",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf-16"
+    },
+    "bodyHex": "7b00220055007300650072004900640022003a002200200022002c002200530065007300730069006f006e004900640022003a002200740065007300740022007d00"
+  },
+  {
+    "name": "session application/json;charset=utf-16 utf-16",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf-16"
+    },
+    "bodyHex": "fffe7b00220055007300650072004900640022003a002200200022002c002200530065007300730069006f006e004900640022003a002200740065007300740022007d00"
+  },
+  {
+    "name": "session application/json;charset=utf-16BE utf-16-be",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf-16BE"
+    },
+    "bodyHex": "007b00220055007300650072004900640022003a002200200022002c002200530065007300730069006f006e004900640022003a002200740065007300740022007d"
+  },
+  {
+    "name": "session application/json;charset=iso-8859-1 latin1",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=iso-8859-1"
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session application/json;charset=bad utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=bad"
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session application/json; charset= utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset="
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session application/json;broken utf-8",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;broken"
+    },
+    "bodyHex": "7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session application/json utf-8-sig",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json"
+    },
+    "bodyHex": "efbbbf7b22557365724964223a2220222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "session text/plain empty",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "bodyHex": ""
+  },
+  {
+    "name": "session application/json; charset=bad empty",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=bad"
+    },
+    "bodyHex": ""
+  },
+  {
+    "name": "command None utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command text/plain utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command text/example+json utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/example+json"
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command application/+json utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/+json"
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command application/vnd.trade+json utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/vnd.trade+json"
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command ApPliCAtion/JSON; p=x; ChARSet=\"UtF-8\" utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "ApPliCAtion/JSON; p=x; ChARSet=\"UtF-8\""
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command application/json;charset=utf-16 utf-16-le",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf-16"
+    },
+    "bodyHex": "7b00220055007300650072004900640022003a00220069006e00760061006c00690064002000750073006500720022002c002200530065007300730069006f006e004900640022003a002200740065007300740022007d00"
+  },
+  {
+    "name": "command application/json;charset=utf-16 utf-16",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf-16"
+    },
+    "bodyHex": "fffe7b00220055007300650072004900640022003a00220069006e00760061006c00690064002000750073006500720022002c002200530065007300730069006f006e004900640022003a002200740065007300740022007d00"
+  },
+  {
+    "name": "command application/json;charset=utf-16BE utf-16-be",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf-16BE"
+    },
+    "bodyHex": "007b00220055007300650072004900640022003a00220069006e00760061006c00690064002000750073006500720022002c002200530065007300730069006f006e004900640022003a002200740065007300740022007d"
+  },
+  {
+    "name": "command application/json;charset=iso-8859-1 latin1",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=iso-8859-1"
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command application/json;charset=bad utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=bad"
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command application/json; charset= utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset="
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command application/json;broken utf-8",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;broken"
+    },
+    "bodyHex": "7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command application/json utf-8-sig",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json"
+    },
+    "bodyHex": "efbbbf7b22557365724964223a22696e76616c69642075736572222c2253657373696f6e4964223a2274657374227d"
+  },
+  {
+    "name": "command text/plain empty",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "text/plain"
+    },
+    "bodyHex": ""
+  },
+  {
+    "name": "command application/json; charset=bad empty",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json; charset=bad"
+    },
+    "bodyHex": ""
+  },
+  {
+    "name": "session None empty",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "bodyHex": ""
+  },
+  {
+    "name": "session '' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": ""
+    },
+    "bodyHex": "7b7d"
+  },
+  {
+    "name": "session 'APPLICATION/JSON; CHARSET=UtF-8' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "APPLICATION/JSON; CHARSET=UtF-8"
+    },
+    "bodyHex": "7b7d"
+  },
+  {
+    "name": "session 'application/json;charset=utf8' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf8"
+    },
+    "bodyHex": "7b7d"
+  },
+  {
+    "name": "session 'application/json;charset=windows-1252' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=windows-1252"
+    },
+    "bodyHex": "7b7d"
+  },
+  {
+    "name": "command None empty",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": null
+    },
+    "bodyHex": ""
+  },
+  {
+    "name": "command '' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": ""
+    },
+    "bodyHex": "7b7d"
+  },
+  {
+    "name": "command 'APPLICATION/JSON; CHARSET=UtF-8' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "APPLICATION/JSON; CHARSET=UtF-8"
+    },
+    "bodyHex": "7b7d"
+  },
+  {
+    "name": "command 'application/json;charset=utf8' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=utf8"
+    },
+    "bodyHex": "7b7d"
+  },
+  {
+    "name": "command 'application/json;charset=windows-1252' 7b7d",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare",
+      "Content-Type": "application/json;charset=windows-1252"
+    },
+    "bodyHex": "7b7d"
+  }
+]

@@ -1,0 +1,43 @@
+<mxfile host="drawio-skill" agent="diagram-ir" version="3.0.0">
+  <diagram id="system" name="System">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zonemanager" value="zonemanager seamless-zonemanager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1" data-model-id="zonemanager" data-kind="service" data-properties="{}" data-source-properties="{}" data-source-label="zonemanager&#10;seamless-zonemanager" data-provenance="{&quot;path&quot;:&quot;P:\\UnityProjects\\SeamlessMMO\\deploy\\docker\\docker-compose.yml&quot;,&quot;importer&quot;:&quot;compose&quot;}">
+          <mxGeometry x="60" y="80" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="progress" value="progress seamless-progress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1" data-model-id="progress" data-kind="service" data-properties="{}" data-source-properties="{}" data-source-label="progress&#10;seamless-progress" data-provenance="{&quot;path&quot;:&quot;P:\\UnityProjects\\SeamlessMMO\\deploy\\docker\\docker-compose.yml&quot;,&quot;importer&quot;:&quot;compose&quot;}">
+          <mxGeometry x="290" y="80" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="auth seamless-auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1" data-model-id="auth" data-kind="service" data-properties="{}" data-source-properties="{}" data-source-label="auth&#10;seamless-auth" data-provenance="{&quot;path&quot;:&quot;P:\\UnityProjects\\SeamlessMMO\\deploy\\docker\\docker-compose.yml&quot;,&quot;importer&quot;:&quot;compose&quot;}">
+          <mxGeometry x="520" y="80" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="gateway seamless-gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1" data-model-id="gateway" data-kind="gateway" data-properties="{}" data-source-properties="{}" data-source-label="gateway&#10;seamless-gateway" data-provenance="{&quot;path&quot;:&quot;P:\\UnityProjects\\SeamlessMMO\\deploy\\docker\\docker-compose.yml&quot;,&quot;importer&quot;:&quot;compose&quot;}">
+          <mxGeometry x="60" y="230" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="zoneserver" value="zoneserver seamless-zoneserver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1" data-model-id="zoneserver" data-kind="service" data-properties="{}" data-source-properties="{}" data-source-label="zoneserver&#10;seamless-zoneserver" data-provenance="{&quot;path&quot;:&quot;P:\\UnityProjects\\SeamlessMMO\\deploy\\docker\\docker-compose.yml&quot;,&quot;importer&quot;:&quot;compose&quot;}">
+          <mxGeometry x="290" y="230" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vol:auth-data" value="auth-data" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1" data-model-id="vol:auth-data" data-kind="database" data-properties="{}" data-source-properties="{}" data-source-label="auth-data" data-provenance="{&quot;path&quot;:&quot;P:\\UnityProjects\\SeamlessMMO\\deploy\\docker\\docker-compose.yml&quot;,&quot;importer&quot;:&quot;compose&quot;}">
+          <mxGeometry x="520" y="230" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-system-0" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="auth" target="vol:auth-data" data-model-id="auth--vol:auth-data" data-kind="relation" data-properties="{}" data-source-properties="{}" data-source-label="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-system-1" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="gateway" target="auth" data-model-id="gateway--auth" data-kind="relation" data-properties="{}" data-source-properties="{}" data-source-label="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-system-2" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="gateway" target="progress" data-model-id="gateway--progress" data-kind="relation" data-properties="{}" data-source-properties="{}" data-source-label="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-system-3" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="gateway" target="zonemanager" data-model-id="gateway--zonemanager" data-kind="relation" data-properties="{}" data-source-properties="{}" data-source-label="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-system-4" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="zoneserver" target="zonemanager" data-model-id="zoneserver--zonemanager" data-kind="relation" data-properties="{}" data-source-properties="{}" data-source-label="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

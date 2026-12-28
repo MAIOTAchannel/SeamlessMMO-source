@@ -1,0 +1,147 @@
+{
+  "result": "pass",
+  "verified_at": "2026-10-11T02:38:59.141883+00:00",
+  "plans": 24,
+  "markdown_files": 28,
+  "acceptance_criteria": 72,
+  "local_links_checked": 338,
+  "mandatory_edges": 70,
+  "conditional_edges": 20,
+  "staged_contracts": 90,
+  "mandatory_levels": [
+    [
+      5,
+      6,
+      8
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      11
+    ],
+    [
+      3,
+      9,
+      14,
+      17,
+      18,
+      19,
+      21
+    ],
+    [
+      10,
+      12,
+      16,
+      20,
+      22,
+      23
+    ],
+    [
+      13,
+      15,
+      24
+    ]
+  ],
+  "all_conditions_levels": [
+    [
+      5,
+      6,
+      8
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      4,
+      10,
+      17,
+      21
+    ],
+    [
+      11,
+      16,
+      20,
+      23
+    ],
+    [
+      3,
+      12,
+      13,
+      15,
+      18,
+      19,
+      24
+    ],
+    [
+      14,
+      22
+    ]
+  ],
+  "priority_counts": {
+    "P0": 5,
+    "P1": 10,
+    "P2": 8,
+    "P3": 1
+  },
+  "classification_counts": {
+    "具体化不足": 19,
+    "検討記録なし候補": 5
+  },
+  "review": "author_self_check",
+  "external_review": {
+    "initial": "changes required",
+    "second": "changes required",
+    "third": "changes required",
+    "fourth": "changes required",
+    "fifth": "changes required",
+    "sixth": "changes required",
+    "seventh": "changes required",
+    "eighth": "changes required",
+    "ninth": "approve",
+    "after_eighth_fixes": "approve",
+    "approval_scope": "planning documents only",
+    "approval_source": "user-provided ninth Claude review",
+    "runtime_acceptance": "not_run"
+  },
+  "existing_tracked_changes_preserved": true,
+  "mermaid_validation": "source/edge consistency only; rendered preview not checked",
+  "implementation_tests": "not_run",
+  "errors": [],
+  "document_sha256": {
+    "00-roadmap.md": "af8a8a958c7520130bf11a80f97b527765adc5e46892725e1803601cc49e9ef8",
+    "01-admin-execution.md": "af565992dcb88b1acf7a94a29270e383753aca50417d556b954e585873c0ad3b",
+    "02-progress-workload-isolation.md": "1debeeb58a8ff0a7fd552b1ea86d1b17501dc269979be2dfc72d8d7ae8f98189",
+    "03-housing-dependencies.md": "ce6b9a05f47a01272a66013549d5a8eede781ab88f3054dd8d6cb03a1e6ae4bc",
+    "04-redis-role-isolation.md": "bacf447b997eab2e5ae5a6797894eb73b00c133018d6e03852c96754d3d9bd29",
+    "05-failure-behavior.md": "3ed4c70d375e386ff6505fe4e960071831a32fde19c3fd9519a8522f12591dbe",
+    "06-service-authorization.md": "cdf486461804cb3a0ca605cdbd800a291f2c5292dbf727e8b17b2714d31240d3",
+    "07-deployment-compatibility.md": "7ff56260c4371d0c8242ec443f09e398dfb53539da09a7d04c8440bc7386baa9",
+    "08-measurement-and-boundaries.md": "4bb3836688cc891569a0015791fc0ae14b0e9db34de5ed51b37e301143c09444",
+    "09-social-ownership.md": "1a85a2d2067c7edfa217a5253fbbafdb32c7ee7b8ae768653ff5622c0268ce55",
+    "10-block-and-visibility.md": "a28abf29aae8fbf0c74c75e7dcd0e5dd25bd95f4e21e6dd48d85c9fe8d62a8b1",
+    "11-account-deletion-revocation.md": "997fc1e99d59398f3c5c94fdf7966efd1d9f8b84bc509580ab4ca46d9358b826",
+    "12-account-character-names.md": "edeb72a22c3ba0fbca8170e0041915983f0e9acf82e068a808b8eb4d123d1dbb",
+    "13-offline-notifications.md": "2ef05750efa8f39f1600321c8c576e1a019f60d20bdcec932c6c184147691bf9",
+    "14-mail-and-attached-assets.md": "aec74172f0cf2e9bf9f8119387a086fa26104aba1b691892961720e59b5c6ed9",
+    "15-party-finder-matchmaking.md": "811d13a07507561c10c0db15171292dc264de7fa47eece1b8c20391bc9e84808",
+    "16-login-queue-admission.md": "b10b67860402c0274339cdaf496b858f0587db8285fbb7037a14fd95eef8e084",
+    "17-world-instance-resources.md": "103dac44e85e6b5a240fc2ec31fa06480de2d7f0e234780b2cc8efb8ae465b1c",
+    "18-market-projection-history.md": "3819c9e349f9fc0ae6241862eedb645f9fb13336b2983edab5115ea75f54eb89",
+    "19-analytics-audit-sanctions.md": "ac7864f8afcc52ce447ea6c4c37dc798360a960efc7c2ed6d435da60568ce08d",
+    "20-durable-scheduling.md": "ab35ebe23df6526317a3ef3651b29b94d872ed381afc1d50eef569050d7ed63d",
+    "21-catalog-activation.md": "fc58be9e6219ffc8782886a849df0467e836d87a1a998a1a372d84a2cc297fe7",
+    "22-ranking-settlement.md": "ad3785506b115b72ff56543e13aecd19d566cc8f6d0adbe882ac051f109db19a",
+    "23-content-delivery.md": "a801344a2be43508c20446eee6adf3ed495756d18b97cf0182e4aa3de701a1d9",
+    "24-voice-authorization.md": "1396c1c77a90a8d00d6dc7668dad36d892672aace0b3735094cd46db2da643e2",
+    "claude-review-response.md": "00bc8f7464411bf3f61906044225a6cfc50452b3878d7ed8bb03e394cef8be71",
+    "README.md": "a4fa7a35aac021ba33949cf3f63d536ab7ee54007563ce57dd7da6e2fa5f5476",
+    "review.md": "be267e5b1aac2c286ad8c036491137f0635f7060a881274080efa5b52597f15a"
+  }
+}

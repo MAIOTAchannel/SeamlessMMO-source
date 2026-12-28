@@ -1,0 +1,85 @@
+{
+  "scope": "Planning payload and evidence files; excludes manifest and final validation to avoid self-reference",
+  "files": [
+    {
+      "path": "01-baseline.md",
+      "sha256": "99ed5eb540249c9a8fcfbee5ed8e4e5e64a49fe003e1e0a40f73d62aaf3afcea",
+      "bytes": 7011
+    },
+    {
+      "path": "02-contracts.md",
+      "sha256": "a58c413f83167a58cf9d62a1519c55ba2860ad17a737d6c8f55d2addd21ae384",
+      "bytes": 10758
+    },
+    {
+      "path": "03-operations.md",
+      "sha256": "56099a5413fa882322a5e592c0fa11d8cb0e4acd51b21c78bc1085ef717efc91",
+      "bytes": 10422
+    },
+    {
+      "path": "04-delivery.md",
+      "sha256": "cf6e1c657a0aec7bd0b86da8844059d0205bf2b2b113a77d7e48dcfac0f2bd5b",
+      "bytes": 13349
+    },
+    {
+      "path": "architecture.d2",
+      "sha256": "ab5d1ed72e71b53cdda1f7480a067ac7ea98461183a7fdd52e22e63936f653a2",
+      "bytes": 2225
+    },
+    {
+      "path": "architecture.png",
+      "sha256": "c567f468362acb8b70bdb1325413a1bdc16e6c8c147f64465234cc7b4191c064",
+      "bytes": 570940
+    },
+    {
+      "path": "architecture.svg",
+      "sha256": "cd4da4b84dcc3a44a6fd64b29c080ea4a07a6a3ea1cbbc9ab6cd3e47feabb326",
+      "bytes": 32274
+    },
+    {
+      "path": "baseline-git-status.txt",
+      "sha256": "874620358162d55ee1f345d2cc429f3dc3c8d867856aa2058653a0c55c18bca4",
+      "bytes": 4813
+    },
+    {
+      "path": "baseline-head.txt",
+      "sha256": "403fcea0daaf563bfd574d4ac39103cc53e736a97317517b6c511db8d066742d",
+      "bytes": 42
+    },
+    {
+      "path": "document-brief.json",
+      "sha256": "cd53b15b96a022ffd368f5473bfe8ca223ada35828a4896de9e6a44c5f9e51cb",
+      "bytes": 1882
+    },
+    {
+      "path": "goal-objective.md",
+      "sha256": "c010ddd531e80ec1f7778a0e22913af000dde50f1b078e2ccd35cd72b4fe3ed8",
+      "bytes": 12367
+    },
+    {
+      "path": "README.md",
+      "sha256": "3a7781903920e55488df6d834827f7b21a02c9113a4665ab6f9e66fe263cd6c7",
+      "bytes": 3176
+    },
+    {
+      "path": "review-result.md",
+      "sha256": "0994957c2dfade5b18f976f76f28d2dbfe837eba9fe52a7e981be759ddd2feba",
+      "bytes": 2388
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "e94f0169ccf7e4e21a7898995ce1722089338bc156c9f579ae368b545b97e086",
+      "bytes": 5126
+    },
+    {
+      "path": "validation-initial.json",
+      "sha256": "3c6fd79f88a84151d3c00989566583d3785aec542b2dbc672f48e67c1c4c3c44",
+      "bytes": 3539
+    },
+    {
+      "path": "verification.md",
+      "sha256": "9b32076e1469ec4bc10b8d6cd30c0658731872200050c1afeb2af4759139fab9",
+      "bytes": 4839
+    }
+  ]
+}

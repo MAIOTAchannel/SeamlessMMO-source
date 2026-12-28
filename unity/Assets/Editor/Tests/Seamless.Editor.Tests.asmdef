@@ -1,0 +1,21 @@
+{
+  "name": "Seamless.Editor.Tests",
+  "references": [
+    "Seamless.Editor",
+    "Seamless.Shared",
+    "Seamless.Server",
+    "Seamless.Client",
+    "com.unity.animations.springbone",
+    "UnityEngine.UI",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Unity.Addressables.Editor",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "LiteNetLib.dll"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "autoReferenced": false
+}

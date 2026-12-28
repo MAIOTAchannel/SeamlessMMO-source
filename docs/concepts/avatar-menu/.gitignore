@@ -1,0 +1,6 @@
+node_modules/
+frames/
+stills/
+package-lock.json
+NotoSansJP-*.otf
+__pycache__/

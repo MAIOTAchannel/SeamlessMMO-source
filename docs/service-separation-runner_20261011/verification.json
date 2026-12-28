@@ -1,0 +1,45 @@
+{
+  "status": "pass_for_scoped_implementation_and_setup",
+  "scope": "setup/preflight only; no M02 calibration or W0 runtime acceptance",
+  "protected_file_count": 406,
+  "changed_protected_files": [],
+  "head_unchanged": true,
+  "controller_unit_tests": {
+    "passed": 24,
+    "reported_by": "implementer authorization_contract",
+    "independent_review": "w0_review; no tests rerun by reviewer"
+  },
+  "probe_unit_tests": {
+    "passed": 31,
+    "failed": 0,
+    "trx": "probe-unit-v4-final/h2005_MAIN_2026-10-11_12_42_25_net10.0.trx"
+  },
+  "normal_setup": "pass runs/normal-setup-02; FakeZone/TestGameClient; actual Unity client not run",
+  "m02_setup": "valid runs/m02-setup-v4/setup/result.json",
+  "resource_preflight": {
+    "status": "invalid",
+    "quiet_window_samples": 30,
+    "unique_invalid_reasons": [
+      "container_memory_disk_and_cpu_residual_unattributed",
+      "process_cpu_observation_missing",
+      "process_residency_changed",
+      "wsl_vm_cpu_memory_attribution_unavailable"
+    ],
+    "attributed": false
+  },
+  "cleanup": {
+    "owned_container_removed": true,
+    "invocation_preexisting_still_running": true,
+    "new_running_ids": []
+  },
+  "calibration": {
+    "status": "not_run",
+    "valid_runs": 0,
+    "blocking": [
+      "actual_resource_and_continuous_SQL_wait_attribution_unknown",
+      "scoped_05_06_fault_acceptance_pending"
+    ]
+  },
+  "build_closure": "source-input-v4.json / build-closure-v4.json / consumed-snapshot-v4.zip",
+  "commits": "not_performed"
+}

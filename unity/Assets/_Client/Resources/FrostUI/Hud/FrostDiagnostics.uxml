@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="diagnostics" class="frost-diagnostics frost-hud-text frost-hidden" picking-mode="Ignore">
+        <ui:Label name="diagnostics-text" class="frost-diagnostics__text" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

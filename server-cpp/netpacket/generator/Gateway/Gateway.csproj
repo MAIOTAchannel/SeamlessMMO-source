@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Definitions.props" />
+  <ItemGroup>
+    <Compile Include="$(Repo)backend/gateway/GatewayServer/GatewayControlPackets.cs;$(Repo)backend/gateway/GatewayServer/TradeProofPackets.cs" Link="Packets/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="RecordSources" AfterTargets="Build">
+    <WriteLinesToFile File="$(TargetPath).sources" Lines="@(Compile->'%(FullPath)')" Overwrite="true" />
+  </Target>
+</Project>

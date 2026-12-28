@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>annotations</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Vendor/Vendor.csproj" />
+    <Compile Include="$(Repo)backend/Shared/LifecycleRecoveryContracts.cs;$(Repo)unity/Assets/_Shared/Scripts/Admin/AdminContracts.cs;$(Repo)unity/Assets/_Shared/Scripts/Networking/LifecycleRecoveryWireProtocol.cs" Link="Support/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
+
+

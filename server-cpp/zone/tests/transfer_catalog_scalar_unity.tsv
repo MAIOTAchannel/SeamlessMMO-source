@@ -1,0 +1,15 @@
+Nw==	integerId	eyJza2lsbHMiOlt7ImlkIjo3LCJjb29sZG93blNlY29uZHMiOjF9XX0=	1	1000
+Ny41	decimalId	eyJza2lsbHMiOlt7ImlkIjo3LjUsImNvb2xkb3duU2Vjb25kcyI6MX1dfQ==	1	-1
+dHJ1ZQ==	boolId	eyJza2lsbHMiOlt7ImlkIjp0cnVlLCJjb29sZG93blNlY29uZHMiOjF9XX0=	1	1000
+bnVsbA==	nullId	eyJza2lsbHMiOlt7ImlkIjpudWxsLCJjb29sZG93blNlY29uZHMiOjF9XX0=	0	-1
+e30=	objectId	eyJza2lsbHMiOlt7ImlkIjp7fSwiY29vbGRvd25TZWNvbmRzIjoxfV19	0	-1
+W10=	arrayId	eyJza2lsbHMiOlt7ImlkIjpbXSwiY29vbGRvd25TZWNvbmRzIjoxfV19	0	-1
+YQ==	nonnumeric	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6ImFiYyJ9XX0=	1	0
+YQ==	emptyText	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6IiJ9XX0=	1	0
+YQ==	spaces	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6IiAyICJ9XX0=	1	0
+YQ==	leadingPlus	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6IisyIn1dfQ==	1	2000
+YQ==	suffix	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6IjJ4In1dfQ==	1	2000
+YQ==	overflow	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6IjFlOTk5In1dfQ==	1	1000
+YQ==	nan	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6Ik5hTiJ9XX0=	1	0
+YQ==	object	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6e319XX0=	1	0
+YQ==	array	eyJza2lsbHMiOlt7ImlkIjoiYSIsImNvb2xkb3duU2Vjb25kcyI6W119XX0=	1	0

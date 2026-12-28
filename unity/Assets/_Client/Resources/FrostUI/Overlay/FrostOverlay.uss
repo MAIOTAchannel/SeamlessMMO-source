@@ -1,0 +1,127 @@
+/* 画面中央のオーバーレイ（ショップ・合成・確認ダイアログ共通） */
+.frost-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(27, 42, 61, 0.36);
+}
+
+.frost-overlay__panel {
+    width: 720px;
+    max-height: 78%;
+    padding: 28px 36px 24px 36px;
+    border-width: 1px;
+    border-color: var(--frost-line);
+    flex-direction: column;
+}
+
+.frost-overlay__panel--confirm {
+    width: 480px;
+}
+
+.frost-overlay__head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.frost-overlay__scroll {
+    flex-grow: 1;
+    max-height: 480px;
+    margin-top: 8px;
+}
+
+.frost-overlay__list {
+    flex-direction: column;
+}
+
+.frost-overlay__section {
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--frost-ink-2);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-overlay__row-left {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.frost-overlay__row-title {
+    font-size: 16px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}
+
+.frost-overlay__row-sub {
+    font-size: 13px;
+    color: var(--frost-ink-2);
+    white-space: normal;
+}
+
+.frost-overlay__row-price {
+    font-size: 16px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+    margin-left: 16px;
+}
+
+.frost-overlay__footer {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top-width: 1px;
+    border-color: var(--frost-line);
+}
+
+/* ---- 確認ダイアログ (F9) ---- */
+.frost-confirm__body {
+    margin-top: 12px;
+    font-size: 16px;
+    color: var(--frost-ink);
+    white-space: normal;
+}
+
+.frost-confirm__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.frost-confirm__btn {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 14px;
+    margin-left: 10px;
+    margin-top: 6px;
+    background-color: var(--frost-paper);
+    border-width: 1px;
+    border-color: var(--frost-line);
+    color: var(--frost-ink);
+}
+
+.frost-confirm__btn--primary {
+    border-width: 2px;
+    border-color: var(--frost-accent);
+}
+
+.frost-confirm__btn:focus {
+    border-width: 2px;
+    border-color: var(--frost-accent);
+}
+
+.frost-confirm__btn-label {
+    margin-left: 8px;
+    font-size: 15px;
+    color: var(--frost-ink);
+    -unity-font-definition: url("project://database/Assets/_Client/Fonts/NotoSansJP-Bold UITK.asset");
+}

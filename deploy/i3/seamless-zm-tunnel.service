@@ -1,0 +1,16 @@
+[Unit]
+Description=SeamlessMMO ZoneManager SSH Tunnel (i3 -> Pi)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=maiota
+Group=maiota
+EnvironmentFile=/home/maiota/seamless/zm-tunnel.env
+ExecStart=/usr/bin/ssh -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -i ${PI_SSH_KEY} -L 127.0.0.1:${LOCAL_PORT}:${ZM_CLUSTER_IP}:${REMOTE_PORT} ${PI_USER}@${PI_HOST}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

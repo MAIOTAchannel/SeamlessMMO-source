@@ -1,0 +1,99 @@
+# 第7段階 一般公開 — 公開ドメイン(maiotanet.work)での Auth Ingress（cert-manager / Let's Encrypt DNS-01）
+#
+# これは**適用待ちの確定ドラフト**（.example は手動適用の明示。自動 apply させない）。ドメイン・メール・
+# サブドメイン・接続キーはユーザー承認済み。適用前に cert-manager 導入と Cloudflare API トークンの
+# Secret 化（下記）を済ませ、独立レビューのうえユーザーが適用する。
+# 既存の LAN 用 deploy/k8s/auth.yaml の auth-ingress（host: auth.mmo.lan / secret: auth-tls）を
+# 公開用に併設/置換する位置づけ。公開するのは Auth の HTTPS(443) のみ。
+#
+# ドメイン: Cloudflare 管理の maiotanet.work。想定サブドメイン（確定前の提案）:
+#   auth.maiotanet.work … Auth(HTTPS/443)
+#   gw.maiotanet.work   … Gateway(ゲーム UDP/9050)
+#
+# Cloudflare の注意（重要）:
+#   - ゲームの UDP(9050) は Cloudflare 無料プランではプロキシできない。gw.maiotanet.work の A レコードは
+#     **DNS only（グレー雲）**にして自宅グローバルIPへ向け、ルーターで UDP 9050 を Pi(192.168.0.71) へ転送する。
+#   - auth も **DNS only（グレー雲）**を既定にする（下の Let's Encrypt on Traefik の構成と一致）。
+#     Cloudflare プロキシ(オレンジ雲)で TLS を終端する運用も可能だが、その場合はこの cert-manager 発行ではなく
+#     Cloudflare 側の証明書＋オリジン証明書の構成になるため、別途検討する。
+#   - 動的IPなので、Cloudflare API での DDNS（A レコード自動更新。ddclient / cloudflare-ddns 等）で追従させる。
+#
+# 前提（一度だけ手動セットアップ）:
+#   1. cert-manager を導入する（k3s 同梱ではない。公式マニフェストで install）。
+#   2. Cloudflare API トークン（権限: Zone.DNS = Edit、対象 zone: maiotanet.work）を作り、Secret 化:
+#        kubectl -n cert-manager create secret generic cloudflare-api-token \
+#          --from-literal=api-token=<CLOUDFLARE_API_TOKEN>
+#      ※ トークンは秘密情報。リポジトリや manifest に書かない。
+#   3. maiotanet.work の DNS(auth/gw) を自宅グローバルIPへ（DNS only / 動的IPは DDNS）。
+#   4. ルーターで TCP 443 → Pi の Traefik、UDP 9050 → Pi:9050 を転送。
+#   5. まず letsencrypt-staging で発行テスト → 本番 letsencrypt-prod へ切替（レート制限回避）。
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-staging
+spec:
+  acme:
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    email: admin@example.com             # 証明書失効等の通知先（ユーザー指定）
+    privateKeySecretRef:
+      name: letsencrypt-staging-account-key
+    solvers:
+      # DNS-01（Cloudflare）: 80/tcp を開けずに発行でき、CGNAT でも発行できる。
+      - dns01:
+          cloudflare:
+            apiTokenSecretRef:
+              name: cloudflare-api-token
+              key: api-token
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: admin@example.com
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+    solvers:
+      - dns01:
+          cloudflare:
+            apiTokenSecretRef:
+              name: cloudflare-api-token
+              key: api-token
+---
+# 公開用 Auth Ingress。cert-manager が auth.maiotanet.work の証明書を自動発行し auth-public-tls に格納する。
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: auth-ingress-public
+  labels:
+    app: seamless-auth
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod   # 検証段階は letsencrypt-staging にする
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - auth.maiotanet.work         # 公開 Auth ドメイン（LAN の auth.mmo.lan ではない）
+      secretName: auth-public-tls     # cert-manager が作成・更新する。手動では作らない
+  rules:
+    - host: auth.maiotanet.work
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: auth                # 既存 ClusterIP Service（7070）をそのまま使う
+                port:
+                  number: 7070
+# 注意:
+# - 公開後は LAN 用 auth-ingress（auth.mmo.lan / auth-tls）と本 Ingress が両立する。LAN からは従来どおり、
+#   外部からは auth.maiotanet.work で入る。公開を畳むときは本 Ingress と DNS/ポートを戻す。
+# - Progress(7080)/ZoneManager(7060)/metrics(9184)/Redis(6379)/Postgres(5432) には公開 route を足さない
+#   （networkpolicies.yaml の内部限定を維持）。
+# - クライアントは auth.maiotanet.work を公開 CA で検証する。証明書ピン留め
+#   (authServerPinnedCertSha256 / -authCertSha256) は公開ビルドでは空にする。

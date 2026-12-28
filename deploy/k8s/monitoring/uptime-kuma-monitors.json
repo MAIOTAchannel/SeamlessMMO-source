@@ -1,0 +1,33 @@
+{
+  "version": "1.23.16",
+  "notificationList": [],
+  "monitorList": [
+    {
+      "name": "Auth (/api/auth/stats)",
+      "type": "http", "method": "GET",
+      "url": "http://auth.default.svc.cluster.local:7070/api/auth/stats",
+      "interval": 60, "retryInterval": 60, "resendInterval": 0,
+      "maxretries": 1, "maxredirects": 10, "timeout": 48,
+      "upsideDown": false, "ignoreTls": false, "invertKeyword": false, "expiryNotification": false,
+      "accepted_statuscodes": ["200-299"], "tags": [], "notificationIDList": {}
+    },
+    {
+      "name": "ZoneManager (/api/zones)",
+      "type": "http", "method": "GET",
+      "url": "http://zonemanager.default.svc.cluster.local:7060/api/zones",
+      "interval": 60, "retryInterval": 60, "resendInterval": 0,
+      "maxretries": 1, "maxredirects": 10, "timeout": 48,
+      "upsideDown": false, "ignoreTls": false, "invertKeyword": false, "expiryNotification": false,
+      "accepted_statuscodes": ["200-299"], "tags": [], "notificationIDList": {}
+    },
+    {
+      "name": "Gateway (/metrics)",
+      "type": "http", "method": "GET",
+      "url": "http://gateway-metrics.default.svc.cluster.local:9184/metrics",
+      "interval": 60, "retryInterval": 60, "resendInterval": 0,
+      "maxretries": 1, "maxredirects": 10, "timeout": 48,
+      "upsideDown": false, "ignoreTls": false, "invertKeyword": false, "expiryNotification": false,
+      "accepted_statuscodes": ["200-299"], "tags": [], "notificationIDList": {}
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=SeamlessMMO Loki Log Store (loopback only, dedicated fixed-size volume)
+After=docker.service local-fs.target
+Requires=docker.service
+RequiresMountsFor=/var/lib/seamless-loki
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+ExecStartPre=-/usr/bin/docker rm -f seamless-loki
+ExecStart=/usr/bin/docker run --rm --name seamless-loki \
+  --memory=512m --memory-swap=512m \
+  --log-opt max-size=10m --log-opt max-file=3 \
+  -p 127.0.0.1:3100:3100 \
+  -v /var/lib/seamless-loki:/loki \
+  -v /etc/seamless/loki-config.yaml:/etc/loki/local-config.yaml:ro \
+  grafana/loki:3.7.10 -config.file=/etc/loki/local-config.yaml
+ExecStop=/usr/bin/docker stop seamless-loki
+
+[Install]
+WantedBy=multi-user.target

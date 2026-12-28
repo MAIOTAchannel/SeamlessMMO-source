@@ -1,0 +1,20 @@
+find_package(Boost REQUIRED COMPONENTS json url)
+find_package(OpenSSL REQUIRED)
+find_package(Protobuf REQUIRED)
+find_package(Threads REQUIRED)
+add_library(seamless_common
+    src/config.cpp src/crypto.cpp src/auth_token.cpp src/log.cpp
+    src/http.cpp src/http_client.cpp src/grpc_web.cpp src/metrics.cpp src/process_metrics.cpp src/shutdown.cpp)
+target_include_directories(seamless_common PUBLIC include)
+target_link_libraries(seamless_common PUBLIC Boost::json Boost::url OpenSSL::SSL OpenSSL::Crypto
+    protobuf::libprotobuf Threads::Threads PRIVATE seamless_warnings)
+if(SEAMLESS_BUILD_TESTS)
+    add_executable(seamless_common_tests tests/common_test.cpp tests/grpc_web_compat_test.cpp)
+    target_sources(seamless_common_tests PRIVATE tests/metrics_init_test.cpp)
+    target_link_libraries(seamless_common_tests PRIVATE seamless_common GTest::gtest_main seamless_warnings)
+    gtest_discover_tests(seamless_common_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 30)
+    target_sources(seamless_common_tests PRIVATE tests/log_nested_test.cpp tests/http_limits_test.cpp)
+    target_sources(seamless_common_tests PRIVATE tests/dotnet_dictionary_test.cpp)
+    add_executable(seamless_common_interop tests/interop/peer.cpp)
+    target_link_libraries(seamless_common_interop PRIVATE seamless_common seamless_warnings)
+endif()

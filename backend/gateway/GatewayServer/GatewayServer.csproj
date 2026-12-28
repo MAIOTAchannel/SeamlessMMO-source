@@ -1,0 +1,91 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- KestrelMetricServer(/metrics) を使うため ASP.NET Core 共有フレームワークを参照する。
+       これに合わせて Dockerfile のランタイムベースを aspnet:10.0 にしている。 -->
+  <ItemGroup>
+    <Compile Include="..\..\Shared\PrivateRuntimeControl.cs" Link="Shared\PrivateRuntimeControl.cs" />
+    <Compile Include="..\..\Shared\StructuredEventLog.cs" Link="Shared\StructuredEventLog.cs" />
+    <ProjectReference Include="..\ProgressDomain\ProgressDomain.csproj" />
+    <Compile Include="..\..\Shared\LifecycleRecoveryContracts.cs" Link="Shared\LifecycleRecoveryContracts.cs" />
+    <Compile Include="..\..\Shared\LifecycleRecoveryRequestLimits.cs" Link="Shared\LifecycleRecoveryRequestLimits.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="ItemCatalog.cs" />
+    <Compile Remove="InventoryService.cs" />
+    <Compile Remove="StatusService.cs" />
+    <Compile Remove="QuestCatalog.cs" />
+    <Compile Remove="QuestService.cs" />
+    <Compile Remove="CompendiumService.cs" />
+    <Compile Remove="SkillCatalog.cs" />
+    <Compile Remove="SkillService.cs" />
+    <Compile Remove="GatherService.cs" />
+    <Compile Remove="Persistence\PlayerProgressSnapshot.cs" />
+    <!-- ProgressDomain owns the shared progress domain models and persistence contracts. -->
+    <Compile Remove="Persistence\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Seamless.LiteNetLib.Bounded" Version="2.1.4-bounded-event-network.3" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.70.0" />
+    <PackageReference Include="Grpc.Net.Client.Web" Version="2.70.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.31.0" />
+    <PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
+    <!-- #29-4 の短命な共有状態（所有権リース・presence・pub/sub）だけは Redis に置く。
+         未指定では読み込まないため、従来の単一 Gateway は Redis を必要としない。 -->
+    <PackageReference Include="StackExchange.Redis" Version="2.10.1" />
+    <PackageReference Include="Grpc.Tools" Version="2.70.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\..\Protos\ZoneManager\gateway.proto" GrpcServices="Client" />
+    <Compile Include="..\..\Shared\AuthTokenCodec.cs" Link="Shared\AuthTokenCodec.cs" />
+    <Compile Include="..\..\Shared\TradeContracts.cs" Link="Shared\TradeContracts.cs" />
+    <Compile Include="..\..\Shared\ProgressionContracts.cs" Link="Shared\ProgressionContracts.cs" />
+    <Compile Include="..\..\Shared\FriendContracts.cs" Link="Shared\FriendContracts.cs" />
+    <Compile Include="..\..\Shared\NormalProgressCommandHash.cs" Link="Shared\NormalProgressCommandHash.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\StarterTownGameplayCatalog.cs" Link="Shared\StarterTownGameplayCatalog.cs" />
+    <Compile Include="..\..\Shared\ZonePlacementSwitchCanonical.cs" Link="Shared\ZonePlacementSwitchCanonical.cs" />
+    <Compile Include="..\..\Shared\ZoneProgressEventSavedBytesCodec.cs" Link="Shared\ZoneProgressEventSavedBytesCodec.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\BoundedEventChannelPolicy.cs" Link="Shared\BoundedEventChannelPolicy.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\LifecycleRecoveryWireProtocol.cs" Link="Shared\LifecycleRecoveryWireProtocol.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Networking\ZoneCoordinateFrame.cs" Link="Shared\ZoneCoordinateFrame.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Admin\AdminContracts.cs" Link="Shared\AdminContracts.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Packets\MovementPackets.cs" Link="Shared\MovementPackets.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Packets\EntityPackets.cs" Link="Shared\EntityPackets.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Packets\StarterTownServicePackets.cs" Link="Shared\StarterTownServicePackets.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Packets\CombatPackets.cs" Link="Shared\CombatPackets.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\Admin\AdminPackets.cs" Link="Shared\AdminPackets.cs" />
+  </ItemGroup>
+
+  <!-- クエストカタログ。既定の QUEST_CATALOG_PATH は実行ディレクトリ相対の quests.json なので、
+       発行物と同じ場所へ置く（コンテナでは /app に入る）。 -->
+  <ItemGroup>
+    <Content Include="quests.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- アイテムカタログ。既定の ITEM_CATALOG_PATH は実行ディレクトリ相対の items.json なので、
+       発行物と同じ場所へ置く（コンテナでは /app に入る）。 -->
+  <ItemGroup>
+    <Content Include="items.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- スキルカタログ。既定の SKILL_CATALOG_PATH は実行ディレクトリ相対の skills.json。 -->
+  <ItemGroup>
+    <Content Include="skills.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

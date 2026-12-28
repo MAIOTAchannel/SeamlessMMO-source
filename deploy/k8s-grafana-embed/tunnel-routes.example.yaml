@@ -1,0 +1,9 @@
+# Cloudflare Tunnel（cloudflared）公開ホスト名設定案（R7）
+# 既存の seamless-panel 内 cloudflared と同じ Tunnel に、Grafana 用の Public Hostname を追加する。
+# 実際の Tunnel 設定は Cloudflare Zero Trust ダッシュボードまたは cloudflared 設定で管理する。
+
+tunnel_public_hostnames:
+  - hostname: "mmopanel.maiotanet.work"
+    service: "http://control-panel.seamless-panel.svc.cluster.local:8081"
+  - hostname: "grafana.maiotanet.work"
+    service: "http://kube-prom-grafana.monitoring.svc.cluster.local:80"

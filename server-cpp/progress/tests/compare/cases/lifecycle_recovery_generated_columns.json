@@ -1,0 +1,26 @@
+{
+  "trade_proof.player_lifecycle_recovery_claim": {
+    "created_at": "claim-created",
+    "updated_at": "claim-updated"
+  },
+  "trade_proof.player_lifecycle_recovery_completion": {
+    "completed_at": "recovery-completed"
+  },
+  "trade_proof.reward_event_result": {
+    "created_at": "event-created",
+    "payload.Player.Inventory.*.StackId": "stack"
+  },
+  "trade_proof.player_zone_switch_result": {
+    "created_at": "switch-created"
+  },
+  "trade_proof.inventory_stack": {
+    "stack_id": "stack"
+  },
+  "trade_proof.player_progress_outbox": {
+    "outbox_id": "outbox",
+    "created_at": "outbox-created"
+  },
+  "trade_proof.normal_command_result": {
+    "created_at": "normal-created"
+  }
+}

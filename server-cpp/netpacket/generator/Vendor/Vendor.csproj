@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>LITENETLIB_UNSAFE</DefineConstants>
+    <NoWarn>$(NoWarn);CS0162</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Repo)third_party/Seamless.LiteNetLib.Bounded/LiteNetLib/**/*.cs" Exclude="$(Repo)third_party/Seamless.LiteNetLib.Bounded/LiteNetLib/**/obj/**/*.cs" LinkBase="LiteNetLib" />
+  </ItemGroup>
+</Project>

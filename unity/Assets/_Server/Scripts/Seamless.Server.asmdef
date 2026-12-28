@@ -1,0 +1,1 @@
+{ "name": "Seamless.Server", "references": ["Seamless.Shared", "Unity.Behavior", "Unity.Behavior.SerializableGUID"], "autoReferenced": true }

@@ -1,0 +1,86 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "session unauthorized",
+    "body": {},
+    "headers": {}
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "session malformed",
+    "body": "{",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "session missing user",
+    "body": {},
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "session wrong user type",
+    "body": {
+      "UserId": false
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "session overlong user",
+    "body": {
+      "UserId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "canonical registration",
+    "body": {
+      "UserId": "trade-test",
+      "SessionId": "a"
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "canonical registration retransmission",
+    "body": {
+      "UserId": "trade-test",
+      "SessionId": "a"
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/progress/session",
+    "name": "registration unknown property",
+    "body": {
+      "UserId": "trade-test",
+      "SessionId": "a",
+      "Extra": 1
+    },
+    "headers": {
+      "X-Progress-Secret": "compare"
+    }
+  }
+]

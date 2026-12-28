@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Shared\PrivateRuntimeControl.cs" Link="Shared\PrivateRuntimeControl.cs" />
+    <Compile Include="..\..\Shared\StructuredEventLog.cs" Link="Shared\StructuredEventLog.cs" />
+    <ProjectReference Include="..\ProgressDomain\ProgressDomain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Shared\TradeContracts.cs" Link="TradeContracts.cs" />
+    <Compile Include="..\..\Shared\ProgressionContracts.cs" Link="ProgressionContracts.cs" />
+    <Compile Include="..\..\Shared\FriendContracts.cs" Link="FriendContracts.cs" />
+    <Compile Include="..\..\Shared\NormalProgressCommandHash.cs" Link="NormalProgressCommandHash.cs" />
+    <Compile Include="..\..\..\unity\Assets\_Shared\Scripts\StarterTownGameplayCatalog.cs" Link="StarterTownGameplayCatalog.cs" />
+    <Compile Include="..\..\Shared\ZonePlacementSwitchCanonical.cs" Link="ZonePlacementSwitchCanonical.cs" />
+    <Compile Include="..\..\Shared\ProgressCutoverSchema.cs" Link="ProgressCutoverSchema.cs" />
+    <Compile Include="..\..\Shared\ProgressCanonicalSchema.cs" Link="ProgressCanonicalSchema.cs" />
+    <Compile Include="..\..\Shared\ProgressSchemaInspector.cs" Link="ProgressSchemaInspector.cs" />
+    <Compile Include="..\..\Shared\ProgressItemAuditSchemaMigration.cs" Link="ProgressItemAuditSchemaMigration.cs" />
+    <Compile Include="..\..\Shared\LifecycleRecoveryContracts.cs" Link="LifecycleRecoveryContracts.cs" />
+    <Compile Include="..\..\Shared\LifecycleRecoveryRequestLimits.cs" Link="LifecycleRecoveryRequestLimits.cs" />
+    <Compile Include="..\..\Shared\ZoneProgressEventSavedBytesCodec.cs" Link="ZoneProgressEventSavedBytesCodec.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="reward-catalog.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\GatewayServer\items.json" Link="items.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\GatewayServer\quests.json" Link="quests.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\GatewayServer\skills.json" Link="skills.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

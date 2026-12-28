@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage6 verified four Zone identity evidence",
+  "type": "array",
+  "minItems": 4,
+  "maxItems": 4,
+  "items": {
+    "type": "object",
+    "required": ["Id", "Name", "MetricsUri", "ProcessId", "ProcessStartUtc", "BuildSha256", "BootLifecycleId", "ZoneManagerId", "RuntimeGeneration"],
+    "properties": {
+      "Id": {"type": "integer", "enum": [21, 22, 23, 24]},
+      "Name": {"type": "string", "enum": ["StarterTown", "StarterTownWest", "StarterTownEast", "StarterTownSouth"]},
+      "MetricsUri": {"type": "string", "format": "uri"},
+      "ProcessId": {"type": "integer", "minimum": 1},
+      "ProcessStartUtc": {"type": "string", "format": "date-time"},
+      "BuildSha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+      "BootLifecycleId": {"type": "string", "minLength": 1, "maxLength": 128},
+      "ZoneManagerId": {"type": "string", "format": "uuid"},
+      "RuntimeGeneration": {"type": "integer", "minimum": 1}
+    }
+  }
+}

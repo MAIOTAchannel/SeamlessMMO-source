@@ -1,0 +1,31 @@
+[Unit]
+Description=SeamlessMMO ZoneServer (%i)
+After=network-online.target seamless-zm-tunnel.service
+Wants=network-online.target seamless-zm-tunnel.service
+
+[Service]
+Type=simple
+User=maiota
+Group=maiota
+WorkingDirectory=/home/maiota/seamless
+ExecStart=/home/maiota/seamless/zone-launch %i
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# 標準出力・標準エラーは journald へ送る（-logFile の切替は ~/seamless/zonectl.conf で行う）
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=seamless-zone-%i
+# journald の流量制限（既定 RateLimitIntervalSec=30s / RateLimitBurst=10000、空きディスクに応じて数倍に
+# 引き上げられる）を、このユニットだけ十分に緩める。Full の Zone.TickPosition は対象者 1 人あたり毎秒 30 行
+# （上限 10 人で 30 秒に 9000 行）、さらに戦闘のイベント行と通常ログが加わるため、既定のままでは超過分が
+# 捨てられ（journald は "Suppressed N messages" とだけ残す）、Fluent Bit が拾えない。
+# LogRateLimitIntervalSec=0 は「未設定」と同じ扱いになり journald の既定が効いたまま（systemd 255 で確認）なので、
+# 上限を大きな値で明示する。容量の上限は journald.conf の SystemMaxUse 側で掛ける（deploy/i3/README.md 4b）。
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=1000000
+
+[Install]
+WantedBy=multi-user.target

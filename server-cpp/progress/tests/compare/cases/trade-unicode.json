@@ -1,0 +1,49 @@
+[
+  {
+    "name": "session returns Japanese and emoji in Player.UserId",
+    "method": "POST",
+    "path": "/api/progress/session",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "月の商人🌙",
+      "SessionId": "session-A"
+    },
+    "generated": {
+      "Response.Player.Stacks.0.StackId": "stack"
+    }
+  },
+  {
+    "name": "GetPlayer returns the same Unicode user and stack",
+    "method": "POST",
+    "path": "/api/progress/command",
+    "headers": {
+      "X-Progress-Secret": "compare"
+    },
+    "body": {
+      "UserId": "月の商人🌙",
+      "SessionEpoch": 1,
+      "Command": {
+        "Operation": "GetPlayer"
+      }
+    },
+    "generated": {
+      "Player.Stacks.0.StackId": "stack"
+    }
+  },
+  {
+    "name": "bind epoch expiry",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,epoch),'expires',expires_at)::text FROM trade_proof.command_epoch ORDER BY user_id,epoch",
+    "generated": {
+      "expires": "command-epoch-expiry"
+    }
+  },
+  {
+    "name": "bind session registration time",
+    "sql": "SELECT jsonb_build_object('key',jsonb_build_array(user_id,session_id),'created',created_at)::text FROM trade_proof.session_registration ORDER BY user_id,session_id",
+    "generated": {
+      "created": "session-registration-time"
+    }
+  }
+]
